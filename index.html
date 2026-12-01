@@ -152,6 +152,8 @@ main{margin-left:230px;padding:34px 40px 48px}
 .kbg{font-size:15px;color:var(--mut)}
 .inp{flex:1 1 200px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:#0b0c0f;font-size:16px}
 .steps{margin:0;padding-left:22px;display:grid;gap:8px;line-height:1.45}
+.vbox.meter.live .wave i{animation:none;opacity:.95;transition:height .08s linear}
+.vzp audio{width:100%;margin:2px 0 4px}
 .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .goal{display:grid;justify-items:start;align-content:start;gap:8px;padding:14px;min-height:44px;border-radius:16px;border:1px solid var(--ln);background:var(--s2);text-align:left;font-weight:700;line-height:1.25}
 .goal svg{width:22px;height:22px;color:var(--rec2)}
@@ -490,9 +492,9 @@ const QUIZ=[
 {q:'Quieres terminar la plática.',o:['Bueno, ya me voy.','Me dio mucho gusto platicar contigo. ¿Te mando mi número para lo de tu casa?','Ok, bye.'],c:1,why:'Agradece y propone un siguiente paso.'},
 {q:'Terminas de explicar algo.',o:['¿Me entiendes?','¿Qué parte quieres que te explique mejor?','¿Sí o no?'],c:1,why:'Invita a preguntar sin hacer sentir mal a la otra persona.'}];
 const MIS=['En tu próxima llamada, haz 3 preguntas antes de decir el precio.','Saluda a 3 personas viéndolas a los ojos y diciendo su nombre.','Usa la palabra del día con alguien en una conversación real.','Cuenta cuántas veces dices "este" en una conversación. Solo cuéntalas.','En tu siguiente cita, di el nombre del cliente 3 veces.','Cierra una conversación de venta proponiendo día y hora.','Graba un audio de WhatsApp de 30 segundos sin muletillas y escúchalo antes de mandarlo.','Cuando digas el precio de una casa, dilo más lento y haz una pausa después.','Haz un cumplido sincero y específico a alguien.','En clase, haz una pregunta o un comentario en voz alta.','Escucha sin interrumpir y repite lo que entendiste antes de responder.','Cambia "creo que" por "le recomiendo" todo el día.','Lee en voz alta 5 minutos, marcando bien las pausas.','Antes de contestarle a un cliente, respira y haz una pausa de un segundo.','Cuenta en un minuto la historia de un cliente que ayudaste.','Pide algo con seguridad (un favor, un precio o un plazo) sin justificarte de más.','En tu próximo video o estado, engancha en los primeros 3 segundos.','En tu próxima conversación importante, párate derecho y con los hombros atrás.','Relee tu última conversación con un cliente y escribe una mejor respuesta.','En la comida, cuenta en 30 segundos algo que aprendiste hoy.','Inicia una plática con alguien nuevo usando una pregunta abierta.','Pregúntale a alguien cómo le fue hoy y haz dos preguntas de seguimiento.','Explícale a alguien algo de tu trabajo en 3 pasos.','Contesta todas tus llamadas de hoy con: "Buenas tardes, habla Bryan".','Termina hoy una plática proponiendo un siguiente paso concreto.'];
-const SKL=[['fluidez','Fluidez'],['ritmo','Ritmo'],['vocabulario','Vocabulario'],['seguridad','Seguridad'],['claridad','Claridad'],['persuasion','Persuasión'],['diccion','Dicción'],['conexion','Conexión']];
+const SKL=[['fluidez','Fluidez'],['ritmo','Ritmo'],['vocabulario','Vocabulario'],['seguridad','Seguridad'],['claridad','Claridad'],['persuasion','Persuasión'],['diccion','Dicción'],['conexion','Conexión'],['voz','Voz y tono']];
 const SKN=dict(Object.fromEntries(SKL));
-const WEAKEX=dict({fluidez:'tudia',ritmo:'lectura',vocabulario:'prohibidas',seguridad:'opina',claridad:'simple',persuasion:'cara',diccion:'diccion',conexion:'abre'});
+const WEAKEX=dict({fluidez:'tudia',ritmo:'lectura',vocabulario:'prohibidas',seguridad:'opina',claridad:'simple',persuasion:'cara',diccion:'diccion',conexion:'abre',voz:'lectura'});
 const LV=[['Principiante',0],['Aprendiz',100],['Conversador',250],['Comunicador',450],['Persuasivo',700],['Vendedor',1000],['Negociador',1400],['Líder',1900],['Orador',2500],['Maestro',3200]];
 const SLOTS=[{h:'8:00',lab:'Calentamiento',pool:['diccion','lectura','fluido','formal']},{h:'12:00',lab:'Explicar claro',pool:['tres','ejemplo','directo','resume','simple']},{h:'15:00',lab:'Ventas',pool:['pitch','cara','pensar','cita','califica','lona','historia','llamada','audio']},{h:'18:00',lab:'Simulador',sim:true,pool:['abre','hilo','cierra','presentate']},{h:'21:30',lab:'Conversar',pool:['abre','hilo','cierra','opina','sorpresa','tudia','prohibidas','presentate','gancho','proyecto','palabra']}];
 
@@ -633,6 +635,8 @@ function fixD(o){
     const it={id:x.id.slice(0,40),t:x.t,tipo:String(x.tipo||'ej'),ex:String(x.ex||''),tit:String(x.tit||''),sit:String(x.sit||''),sk,score:clamp(Math.round(+x.score||0),0,100),xp:clamp(Math.round(+x.xp||0),0,100),secs:num(x.secs),words:num(x.words),wpm:num(x.wpm),fpm:num(x.fpm),acc:num(x.acc),pb:num(x.pb)};
     if(typeof x.txt==='string')it.txt=x.txt.slice(0,2500);
     if(Array.isArray(x.miss))it.miss=x.miss.filter(w=>typeof w==='string').slice(0,8);
+    if(x.vz&&typeof x.vz==='object'){const z={};for(const k of ['score','pau','vol','ent','ratio','pauses','longP','speech','total','mean','sd','drop','psd','pmed']){const v=x.vz[k];z[k]=v==null||!Number.isFinite(+v)?null:+v}it.vz=z}
+    if(x.rec)it.rec=true;if(Number.isFinite(+x.awpm))it.awpm=+x.awpm;
     if(x.ai&&typeof x.ai==='object'){const a=cleanAI(x.ai);if(a)it.ai=a}
     return it});
   if(o.arch&&typeof o.arch==='object'){d.arch.xp=Math.max(0,+o.arch.xp||0);d.arch.n=Math.max(0,+o.arch.n||0)}
@@ -716,21 +720,22 @@ function voiceBox(root,opt){
   o.final=t=>{if(!t)return;let s=String(t);if(!area.value.trim())s=s.replace(/^\s+/,'');area.value+=s;live.textContent='';o.seen();area.scrollTop=area.scrollHeight};
   o.ui=s=>{const on=s==='listening'||s==='starting'||s==='finishing';root.classList.toggle('live',s==='listening');ost.textContent=({starting:'Conectando…',listening:'Escuchando',finishing:'Terminando…'})[s]||'Listo';mic.innerHTML=on?I.stop:I.mic;mic.setAttribute('aria-label',on?'Pausar':(o.typing?'Escribir o dictar con el teclado':'Hablar'));area.readOnly=on};
   o.state=(s,r)=>{if(o.dead)return;o.ui(s);if(s==='listening')o.listening=true;
-    if(s==='idle'){o.listening=false;o.close();live.textContent='';
+    if(s==='idle'){o.listening=false;o.close();live.textContent='';if(REC.root===root)REC.pause();
       if(r==='not_granted'){V.denied=true;toast('Falta el permiso del micrófono.');o.mode()}
       else if(r==='unavailable'){if(V.lang){V.lang=null;toast('Toca otra vez para hablar')}else{V.denied=true;o.mode()}}
       else if(r==='hidden')toast('Se pausó. Toca el botón para seguir.');
       else if(r==='rate_limited')toast('Espera un momento y vuelve a intentar.');
       else if(r==='upstream_error')toast('Falló el dictado. Intenta otra vez.');}};
   o.mode=()=>{if(o.dead)return;o.typing=!V.D||V.denied||o.force;root.classList.toggle('kb',o.typing);
-    hint.innerHTML=o.typing&&V.denied?micHelp():o.typing?(IOS?'Toca el botón rojo y luego el <b>micrófono del teclado</b>. Habla normal: el texto aparece solo y tu coach te califica.':'Toca el cuadro y dicta con tu teclado (tecla Windows + H) o escribe.'):'Toca el botón rojo y habla. La primera vez te pide permiso del micrófono: dale <b>Permitir</b>. Tócalo otra vez para pausar.';
+    hint.innerHTML=o.typing&&V.denied?micHelp():o.typing?(IOS?'Toca el botón rojo y luego el <b>micrófono del teclado</b>. Habla normal: el texto aparece solo y tu coach te califica.':'Toca el cuadro y dicta con tu teclado (tecla Windows + H) o escribe.'):'Toca el botón rojo y habla. La primera vez te pide permiso del micrófono: dale <b>Permitir</b>. Tócalo otra vez para pausar.'+(REC.ok&&REC.on()&&!opt.sim?' Se graba tu voz para que te escuches y medir volumen, pausas y entonación.':'');
     area.placeholder=o.typing?'Toca aquí y dicta…':'Aquí aparece lo que dices…';
     tg.hidden=!(V.D&&!V.denied);tg.textContent=o.force?'Usar dictado':'Usar teclado';o.ui('idle')};
   mic.addEventListener('click',()=>{
     if(o.typing){area.focus();root.classList.add('tipon');return}
-    if(V.cur===o&&V.D.active()){V.D.stop().catch(()=>{});return}
+    if(V.cur===o&&V.D.active()){V.D.stop().catch(()=>{});REC.pause();return}
     V.cur=o;
     const pr=V.lang?V.D.start({language:V.lang}):V.D.start();
+    if(!opt.sim)REC.begin(root);
     pr.catch(e=>{const c=e&&e.code;
       if(c==='unavailable'&&V.lang){V.lang=null;toast('Toca otra vez para hablar')}
       else if(c==='unavailable'||c==='not_granted'){V.denied=true;toast(c==='not_granted'?'Falta el permiso del micrófono.':'El micrófono directo no funciona aquí.');o.mode()}
@@ -745,8 +750,8 @@ function voiceBox(root,opt){
   area.addEventListener('blur',()=>root.classList.remove('tipon'));
   o.tick=setInterval(()=>{const s=o.listening&&o.t0?(o.total+performance.now()-o.t0)/1000:o.secs();tt.textContent=fmtT(s);if(bar){bar.style.width=Math.min(100,s/opt.dur*100)+'%';bar.style.background=s>opt.dur?'var(--mid)':'var(--ink)'}},300);
   o.stop=async()=>{if(V.D&&V.cur===o&&V.D.active()){try{await V.D.stop()}catch(e){}}o.close();o.listening=false;if(!o.dead)o.ui('idle')};
-  o.destroy=()=>{o.dead=true;clearInterval(o.tick);if(V.cur===o){if(V.D&&V.D.active())V.D.stop().catch(()=>{});V.cur=null}};
-  o.reset=()=>{area.value='';live.textContent='';o.total=0;o.t0=0;o.t1=0};
+  o.destroy=()=>{o.dead=true;clearInterval(o.tick);if(REC.root===root)REC.discard();if(V.cur===o){if(V.D&&V.D.active())V.D.stop().catch(()=>{});V.cur=null}};
+  o.reset=()=>{if(REC.root===root)REC.discard();area.value='';live.textContent='';o.total=0;o.t0=0;o.t1=0};
   o.mode();
   return o;
 }
@@ -816,11 +821,11 @@ function detailsHTML(it,a,ex){
 }
 function resHTML(it,a,ex){
   const st=ST.get(it.id)||'done',hasT=!!it.txt;
-  const notes={fluidez:a.nf?pl(a.nf,'muletilla','muletillas'):'Sin muletillas',ritmo:it.wpm?it.wpm+' palabras por minuto; ideal de 115 a 165':'',vocabulario:pl(a.nr,'palabra pro','palabras pro')+', '+pl(a.rep.length,'repetida','repetidas'),seguridad:pl(a.nw,'frase débil','frases débiles')+', '+pl(a.ns,'firme','firmes'),claridad:'Según tu coach',persuasion:it.ai?'Según tu coach':'Preguntas, beneficios y cierre',diccion:it.acc!=null?it.acc+'% se entendió':''};
+  const notes={fluidez:a.nf?pl(a.nf,'muletilla','muletillas'):'Sin muletillas',ritmo:it.wpm?it.wpm+' palabras por minuto; ideal de 115 a 165'+(it.awpm?' ('+it.awpm+' mientras hablas)':''):'',vocabulario:pl(a.nr,'palabra pro','palabras pro')+', '+pl(a.rep.length,'repetida','repetidas'),seguridad:pl(a.nw,'frase débil','frases débiles')+', '+pl(a.ns,'firme','firmes'),claridad:'Según tu coach',persuasion:it.ai?'Según tu coach':'Preguntas, beneficios y cierre',diccion:it.acc!=null?it.acc+'% se entendió':'',voz:'Volumen, pausas y entonación'};
   const rows=SKL.filter(([k])=>it.sk&&it.sk[k]!=null).map(([k,l])=>'<div class="sk"><span><b>'+l+'</b>'+(hasT&&notes[k]?'<small>'+esc(notes[k])+'</small>':'')+'</span><span class="bar"><b data-w="'+it.sk[k]+'" style="background:'+tier(it.sk[k])+'"></b></span><span class="v">'+it.sk[k]+'</span></div>').join('');
   let h='<section class="card"><div class="resg">'+gaugeHTML(it.score)+'<div class="sks">'+rows+(st==='pending'?'<div class="sk"><span><b>Claridad y persuasión</b><small>Tu coach está evaluando</small></span><span class="bar"><b class="shimb"></b></span><span class="v">…</span></div>':'')+'</div></div>'
   +'<div class="row">'+(it.xp?'<span class="chip">'+I.star+'+'+it.xp+' XP</span>':'')+(it.pb>0&&it.score>it.pb?'<span class="chip okc">Nuevo récord personal</span>':'')+(it.secs?'<span class="chip">'+fmtT(it.secs)+' hablando</span>':'')+(it.words?'<span class="chip">'+it.words+' palabras</span>':'')+'</div></section>';
-  if(it.tipo!=='diccion')h+=coachHTML(it,st);
+  h+=vozHTML(it);if(it.tipo!=='diccion')h+=coachHTML(it,st);
   if(hasT)h+=detailsHTML(it,a,ex);
   if(hasT)h+='<details class="card tr"><summary><b>Lo que dijiste</b>'+I.chev+'</summary><p class="legend sm"><mark class="mf">muletilla</mark><mark class="mw">frase débil</mark><mark class="mp">palabra pobre</mark><mark class="mr">palabra pro</mark></p><p class="trx">'+hl(it.txt,a)+'</p></details>';
   return h;
@@ -877,7 +882,7 @@ function paintRes(){
   const box=$('#sbox');if(!box||!SES||!SES.it)return;
   const it=SES.it,a=SES.a||analizar(it.txt||'',it.secs||0,{prohib:SES.ex.prohib,cat:SES.ex.cat});
   box.innerHTML=resHTML(it,a,SES.ex)+'<div class="row"><button class="btn pri" data-act="rep">'+I.mic+'Repetir y mejorar</button>'+(SES.ex.vars.length>1?'<button class="btn" data-act="otra">Otra situación</button>':'')+'<button class="btn ghost" data-act="libback">Otro ejercicio</button></div>';
-  anim(box);
+  anim(box);fillAudio(it);
 }
 function openEx(id,sit){
   const ex=EXM[id];if(!ex)return;
@@ -887,7 +892,7 @@ function openEx(id,sit){
 }
 async function finishEx(){
   if(!SES||!SES.vb||SES.busy)return;
-  const S=SES;S.busy=true;await S.vb.stop();S.busy=false;
+  const S=SES;S.busy=true;await S.vb.stop();const RV=await REC.finish();S.busy=false;
   if(SES!==S||!S.vb)return;
   const ex=S.ex,txt=S.vb.area.value.trim().slice(0,2500),secs=S.vb.secs();
   if(tokens(txt).length<5){toast(ex.type==='diccion'?'Léelo completo en voz alta.':'Habla un poco más para poder evaluarte.');return}
@@ -895,6 +900,8 @@ async function finishEx(){
   const it={id:uid(),t:Date.now(),tipo:ex.type==='diccion'?'diccion':'ej',ex:ex.id,tit:ex.tit,sit:String(ex.id==='palabra'?wordOfDay().p:S.sit).slice(0,300),secs:Math.round(secs),words:a.n,wpm:a.wpm,fpm:a.fpm,txt,pb:bestOf(ex.id)};
   if(ex.type==='diccion'){const d=dicc(S.sit,txt);it.acc=Math.round(d.acc*100);it.miss=d.miss;it.sk={diccion:it.acc};if(a.sc.ritmo!=null)it.sk.ritmo=a.sc.ritmo}
   else it.sk=skillsFrom(a,null,ex);
+  if(RV&&RV.stats){it.vz=RV.stats;it.sk.voz=RV.stats.score;if(RV.stats.speech>=5&&a.n)it.awpm=Math.round(a.n/(RV.stats.speech/60))}
+  if(RV&&RV.blob){it.rec=true;if(S.audio)URL.revokeObjectURL(S.audio);S.audio=URL.createObjectURL(RV.blob);AUD.put(it.id,RV.blob)}
   it.score=overall(it.sk);it.xp=xpFor(it);
   S.vb.destroy();S.vb=null;
   D.items.push(it);persist();
@@ -909,7 +916,7 @@ const errMsg=c=>c==='bad_key'?'Tu clave de Claude no funciona. Revísala en Ajus
 function coachPrompt(ex,it,a){
   const w=wordOfDay(),fl=Object.entries(a.C.f).map(([k,n])=>(a.disp['f'+k]||k)+' ×'+n).join(', ')||'ninguna';
   const extra=ex.id==='palabra'?'\nPalabra del día: "'+w.p+'" ('+w.d+'). Revisa si la usó bien y de forma natural.':ex.prohib?'\nPalabras prohibidas: bonito, padre, grande, cosa, muy, chido. Si dijo alguna, señálalo.':'';
-  return 'Eres un coach experto en oratoria, comunicación y ventas. Evalúa a Bryan: asesor inmobiliario en Ciudad Juárez, también vende lonas y estudia arquitectura. Quiere verse más seguro, hablar mejor, vender más y mejorar su vocabulario.\nSé honesto y exigente, como un buen entrenador: 10 es nivel profesional y 5 es promedio. No adules; si algo estuvo mal, dilo directo. Háblale de tú, en español de México, con frases cortas y concretas.\n\nEjercicio: '+ex.tit+'\nObjetivo: '+ex.ins+'\nSituación: '+it.sit+extra+'\nFíjate sobre todo en: '+ex.focus+'\nDatos medidos: '+it.secs+' s, '+it.words+' palabras'+(it.wpm?', '+it.wpm+' palabras por minuto':'')+', muletillas detectadas: '+fl+'.\nEl texto viene de un dictado por voz: puede tener errores de transcripción o faltarle puntuación. No lo califiques por ortografía.\n\nLo que dijo Bryan:\n"""\n'+it.txt+'\n"""\n\nResponde solo con un objeto JSON con esta forma:\n{"confianza":0,"claridad":0,"estructura":0,"vocabulario":0,"persuasion":0,"resumen":"una frase honesta de cómo le fue","bien":["algo concreto que hizo bien"],"mejorar":[{"que":"qué cambiar","di":"la frase exacta que pudo decir"}],"version":"cómo lo diría un gran orador y vendedor, con el mismo contenido, máximo 80 palabras","palabras":[{"p":"palabra útil para este tema","ej":"frase de ejemplo"}],"reto":"un reto corto para su siguiente práctica"}\nCalificaciones de 0 a 10. "bien": máximo 2. "mejorar": máximo 3. "palabras": exactamente 2.';
+  return 'Eres un coach experto en oratoria, comunicación y ventas. Evalúa a Bryan: asesor inmobiliario en Ciudad Juárez, también vende lonas y estudia arquitectura. Quiere verse más seguro, hablar mejor, vender más y mejorar su vocabulario.\nSé honesto y exigente, como un buen entrenador: 10 es nivel profesional y 5 es promedio. No adules; si algo estuvo mal, dilo directo. Háblale de tú, en español de México, con frases cortas y concretas.\n\nEjercicio: '+ex.tit+'\nObjetivo: '+ex.ins+'\nSituación: '+it.sit+extra+'\nFíjate sobre todo en: '+ex.focus+'\nDatos medidos: '+it.secs+' s, '+it.words+' palabras'+(it.wpm?', '+it.wpm+' palabras por minuto':'')+', muletillas detectadas: '+fl+'.'+(it.vz?'\nDatos de su voz medidos del audio: '+vozTxt(it.vz)+'. Comenta también su volumen, pausas y entonación.':'')+'\nEl texto viene de un dictado por voz: puede tener errores de transcripción o faltarle puntuación. No lo califiques por ortografía.\n\nLo que dijo Bryan:\n"""\n'+it.txt+'\n"""\n\nResponde solo con un objeto JSON con esta forma:\n{"confianza":0,"claridad":0,"estructura":0,"vocabulario":0,"persuasion":0,"resumen":"una frase honesta de cómo le fue","bien":["algo concreto que hizo bien"],"mejorar":[{"que":"qué cambiar","di":"la frase exacta que pudo decir"}],"version":"cómo lo diría un gran orador y vendedor, con el mismo contenido, máximo 80 palabras","palabras":[{"p":"palabra útil para este tema","ej":"frase de ejemplo"}],"reto":"un reto corto para su siguiente práctica"}\nCalificaciones de 0 a 10. "bien": máximo 2. "mejorar": máximo 3. "palabras": exactamente 2.';
 }
 async function runCoach(it,a,ex){
   ST.set(it.id,'pending');ERR.delete(it.id);if(SES&&SES.it===it)paintRes();
@@ -919,7 +926,7 @@ async function runCoach(it,a,ex){
   try{
     const o=await AI.json(coachPrompt(ex,it,a),{modelTier:'default',signal:ctl.signal});
     const ai=cleanAI(o);if(!ai)throw{code:'invalid_json'};
-    it.ai=ai;it.sk=skillsFrom(a,ai,ex);it.score=overall(it.sk);it.xp=xpFor(it);ST.delete(it.id);persist();
+    it.ai=ai;it.sk=skillsFrom(a,ai,ex);if(it.vz&&it.vz.score!=null)it.sk.voz=it.vz.score;it.score=overall(it.sk);it.xp=xpFor(it);ST.delete(it.id);persist();
   }catch(e){const c=e&&e.code;
     if(c==='cancelled')ST.set(it.id,'none');
     else if(DEAD.includes(c)){AI=null;AIst='no';ST.set(it.id,'off')}
@@ -942,7 +949,7 @@ function rSimChat(){
   +'<div class="chat" id="chat" aria-live="polite"></div><div id="simres" class="stack"></div><div id="cmpw"></div></div>';
   paintChat();
   if(SIM.res)paintSimRes();
-  else{$('#cmpw').innerHTML=boothHTML(0,'Enviar',true);SIM.vb=voiceBox($('#cmpw .booth'),{dur:9999});updSimBtns()}
+  else{$('#cmpw').innerHTML=boothHTML(0,'Enviar',true);SIM.vb=voiceBox($('#cmpw .booth'),{dur:9999,sim:1});updSimBtns()}
 }
 function paintChat(){
   const c=$('#chat');if(!c||!SIM)return;
@@ -1096,7 +1103,7 @@ function openItem(id){
   $('#sheet').innerHTML='<div class="row sb" style="flex-wrap:nowrap;align-items:flex-start"><div><p class="mut sm">'+DIAS[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())+'</p><h2>'+esc(it.tit)+'</h2></div><button class="btn ghost ic" data-act="close" aria-label="Cerrar">'+I.x+'</button></div>'
   +(it.sit?'<p class="mut">'+esc(it.sit)+'</p>':'')+resHTML(it,a,ex)+(it.txt?'':'<p class="mut sm">El detalle completo se guarda en tus últimas 25 sesiones.</p>')
   +(ex?'<div class="row"><button class="btn pri" data-ex="'+ex.id+'">'+I.mic+'Practicar otra vez</button></div>':'');
-  $('#ov').classList.add('on');$('#sheet').scrollTop=0;anim($('#sheet'));
+  $('#ov').classList.add('on');$('#sheet').scrollTop=0;anim($('#sheet'));fillAudio(it);
 }
 function closeOv(){$('#ov').classList.remove('on')}
 
@@ -1104,7 +1111,7 @@ function closeOv(){$('#ov').classList.remove('on')}
 const R={hoy:rHoy,practicar:rPract,sim:rSim,aprender:rApr,progreso:rProg};
 function render(v){try{R[v]()}catch(e){console.error(e);$('#v-'+v).innerHTML='<p class="card">Algo falló al mostrar esta sección. Recarga la página.</p>'}}
 function go(v,force){
-  if(V.cur&&V.D&&V.D.active())V.D.stop().catch(()=>{});
+  if(V.cur&&V.D&&V.D.active()){V.D.stop().catch(()=>{});REC.pause()}
   CUR=v;
   $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -1158,7 +1165,7 @@ document.addEventListener('click',e=>{
   if(ds.item){openItem(ds.item);return}
   if(ds.act&&ACT[ds.act])ACT[ds.act](b);
 });
-document.addEventListener('change',e=>{if(e.target.id==='voz'){VOZ=e.target.checked;try{localStorage.setItem('hablapro.voz',VOZ?'1':'0')}catch(_){}if(!VOZ&&TTS&&TTS.active&&TTS.active())TTS.stop().catch(()=>{})}});
+document.addEventListener('change',e=>{if(e.target.id==='recv'){try{localStorage.setItem('hablapro.rec',e.target.checked?'1':'0');if(e.target.checked)localStorage.removeItem('hablapro.recx')}catch(_){}toast(e.target.checked?'Grabación activada':'Grabación apagada')}if(e.target.id==='voz'){VOZ=e.target.checked;try{localStorage.setItem('hablapro.voz',VOZ?'1':'0')}catch(_){}if(!VOZ&&TTS&&TTS.active&&TTS.active())TTS.stop().catch(()=>{})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on')){e.preventDefault();closeOv()}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.matches('textarea')){if(SIM&&SIM.vb&&e.target===SIM.vb.area)simSend();else if(SES&&SES.vb&&e.target===SES.vb.area)finishEx()}});
 document.addEventListener('focusin',e=>{if(e.target.matches('textarea'))document.body.classList.add('typing')});
 document.addEventListener('focusout',e=>{if(e.target.matches('textarea'))document.body.classList.remove('typing')});
@@ -1199,7 +1206,7 @@ function makeSR(){
     r.onstart=()=>{on=true;emit('listening')};
     r.onresult=e=>{sess=collect(e.results);if(hP)hP({text:sess})};
     r.onerror=e=>{err=(e&&e.error)||'error'};
-    r.onend=()=>{flush();on=false;
+    r.onend=()=>{if(err&&(err==='audio-capture'||err==='aborted')&&!byUs&&REC.active)REC.conflict();flush();on=false;
       if(want&&(!err||err==='no-speech')){try{err='';restarted=true;rec=make();rec.start();return}catch(x){}}
       const map={'not-allowed':'not_granted','service-not-allowed':'unavailable','audio-capture':'not_granted','network':'upstream_error'};
       let reason=byUs||!err||err==='aborted'||err==='no-speech'?'stopped':(map[err]||'upstream_error');
@@ -1239,7 +1246,7 @@ function settingsHTML(){
   +'<p class="sm '+(KEYV?'okt':'mut')+'" style="margin-top:8px">'+(KEYV?I.check+' Coach con IA activo en la app':'Sin clave: usa Evaluar en Claude')+'</p>'
   +(KEYV?'<div class="seg" role="group" aria-label="Modelo" style="margin-top:10px">'+[['claude-haiku-5-5','Rápido y barato'],['claude-sonnet-5-5','Más preciso']].map(([m,l])=>'<button class="'+(MODEL===m?'on':'')+'" data-act="model" data-m="'+m+'">'+l+'</button>').join('')+'</div>':'')+'</div>'
   +(TTS?'<div><h4>Voz</h4><label class="sw"><input type="checkbox" id="voz"'+(VOZ?' checked':'')+'> Escuchar al cliente en voz alta</label></div>':'')
-  +'<div><h4>Micrófono</h4><p class="mut sm">'+(IOS?'Para que Safari no te pregunte cada vez: toca aA, luego Configuración del sitio web, Micrófono, Permitir.':'Si tu navegador pregunta por el micrófono, dale Permitir.')+'</p></div>'
+  +(REC.ok?'<div><h4>Grabar mi voz</h4><label class="sw"><input type="checkbox" id="recv"'+(REC.on()?' checked':'')+'> Grabar para escucharme y medir volumen, pausas y entonación</label></div>':'')+'<div><h4>Micrófono</h4><p class="mut sm">'+(IOS?'Para que Safari no te pregunte cada vez: toca aA, luego Configuración del sitio web, Micrófono, Permitir.':'Si tu navegador pregunta por el micrófono, dale Permitir.')+'</p></div>'
   +'<div><h4>Respaldo de tu progreso</h4><p class="mut sm">Tu progreso se guarda en este teléfono. Copia un respaldo de vez en cuando y guárdalo en tus notas.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="bkcopy">Copiar respaldo</button><button class="btn ghost" data-act="bkrest">Restaurar</button></div><textarea id="bk" class="tx" hidden aria-label="Respaldo"></textarea></div>'
   +'</section>';
 }
@@ -1250,7 +1257,7 @@ function openClaude(prompt){
 }
 function coachTextPrompt(ex,it,a){
   const fl=Object.entries(a.C.f).map(([k,n])=>(a.disp['f'+k]||k)+' ×'+n).join(', ')||'ninguna';
-  return 'Eres mi coach de oratoria, comunicación y ventas. Soy Bryan: asesor inmobiliario en Ciudad Juárez, también vendo lonas y estudio arquitectura. Quiero verme más seguro, hablar mejor, vender más y mejorar mi vocabulario. Sé honesto y exigente, sin adularme. Respóndeme corto, en español de México.\n\nEjercicio: '+(ex?ex.tit:it.tit)+(ex?'\nObjetivo: '+ex.ins:'')+'\nSituación: '+it.sit+'\nDatos: '+(it.secs||0)+' s, '+(it.words||0)+' palabras'+(it.wpm?', '+it.wpm+' palabras por minuto':'')+', muletillas: '+fl+'.\nEl texto viene de dictado por voz y puede tener errores de transcripción.\n\nLo que dije:\n"""\n'+(it.txt||'')+'\n"""\n\nDame: 1) calificación del 0 al 10 en confianza, claridad, estructura, vocabulario y persuasión; 2) dos cosas que hice bien; 3) tres cosas a mejorar, cada una con la frase exacta que pude decir; 4) cómo lo diría un gran vendedor (máximo 80 palabras); 5) un reto para mi siguiente práctica.';
+  return 'Eres mi coach de oratoria, comunicación y ventas. Soy Bryan: asesor inmobiliario en Ciudad Juárez, también vendo lonas y estudio arquitectura. Quiero verme más seguro, hablar mejor, vender más y mejorar mi vocabulario. Sé honesto y exigente, sin adularme. Respóndeme corto, en español de México.\n\nEjercicio: '+(ex?ex.tit:it.tit)+(ex?'\nObjetivo: '+ex.ins:'')+'\nSituación: '+it.sit+'\nDatos: '+(it.secs||0)+' s, '+(it.words||0)+' palabras'+(it.wpm?', '+it.wpm+' palabras por minuto':'')+', muletillas: '+fl+'.'+(it.vz?'\nDatos de mi voz medidos del audio: '+vozTxt(it.vz)+'. Dime también cómo mejorar mi volumen, pausas y entonación.':'')+'\nEl texto viene de dictado por voz y puede tener errores de transcripción.\n\nLo que dije:\n"""\n'+(it.txt||'')+'\n"""\n\nDame: 1) calificación del 0 al 10 en confianza, claridad, estructura, vocabulario y persuasión; 2) dos cosas que hice bien; 3) tres cosas a mejorar, cada una con la frase exacta que pude decir; 4) cómo lo diría un gran vendedor (máximo 80 palabras); 5) un reto para mi siguiente práctica.';
 }
 function simTextPrompt(it){
   const sc=SCM[String(it.ex).replace('sim:','')];
@@ -1258,6 +1265,110 @@ function simTextPrompt(it){
 }
 function handoffSim(sc){
   openClaude(simRules(sc).replace('Empieza tú con tu primer mensaje.','Empieza tú con tu primer mensaje. Voy a hablarte por voz. Cuando yo diga "terminamos", sal del personaje y evalúame: calificación del 0 al 10 en confianza, claridad, persuasión y escucha; dos cosas que hice bien; tres cosas a mejorar con la frase exacta que pude decir; y si logré la meta.'));
+}
+function pitchOf(b,sr){
+  const n=b.length,minL=Math.floor(sr/400),maxL=Math.min(Math.floor(sr/70),n>>1),w=n-maxL;
+  let r0=0;for(let i=0;i<w;i++)r0+=b[i]*b[i];if(r0<=0)return 0;
+  let best=0,bl=0;
+  for(let L=minL;L<=maxL;L+=2){let r=0,rl=0;for(let i=0;i<w;i++){r+=b[i]*b[i+L];rl+=b[i+L]*b[i+L]}const c=r/Math.sqrt(r0*rl||1);if(c>best){best=c;bl=L}}
+  return best>.75&&bl?sr/bl:0;
+}
+function voiceStats(fr,dt){
+  if(!fr||fr.length<25)return null;
+  const dbs=fr.map(f=>f.db).sort((a,b)=>a-b),floor=dbs[Math.floor(dbs.length*.1)],thr=Math.max(floor+10,-58);
+  const on=fr.map(f=>f.db>thr),gap=Math.round(200/dt);
+  for(let i=0;i<on.length;i++){if(!on[i]){let j=i;while(j<on.length&&!on[j])j++;if(i>0&&j<on.length&&j-i<=gap)for(let k=i;k<j;k++)on[k]=true;i=j}}
+  const first=on.indexOf(true),last=on.lastIndexOf(true);if(first<0)return null;
+  let speech=0,run=0,pauses=0,longP=0;
+  for(let i=first;i<=last;i++){if(on[i]){if(run>=400){pauses++;if(run>=2000)longP++}run=0;speech+=dt}else run+=dt}
+  const total=(last-first+1)*dt;if(speech<3000)return null;
+  const avg=x=>x.reduce((a,b)=>a+b,0)/x.length;
+  const v=fr.filter((f,i)=>on[i]).map(f=>f.db),mean=avg(v),sd=Math.sqrt(avg(v.map(x=>(x-mean)**2)));
+  const k=Math.max(1,Math.floor(v.length/3)),drop=Math.round((avg(v.slice(0,k))-avg(v.slice(-k)))*10)/10;
+  const f0=fr.filter((f,i)=>on[i]&&f.f0>0).map(f=>f.f0).sort((a,b)=>a-b);
+  let psd=null,pmed=null;
+  if(f0.length>=15){pmed=f0[Math.floor(f0.length/2)];const st=f0.map(f=>12*Math.log2(f/pmed)).filter(x=>Math.abs(x)<=12);if(st.length>=10){const m=avg(st);psd=Math.round(Math.sqrt(avg(st.map(x=>(x-m)**2)))*10)/10}}
+  const ratio=speech/total,lpm=longP/Math.max(total/60000,.5);
+  let pau=100;if(ratio>.92)pau-=20;if(ratio<.55)pau-=25;if(lpm>1)pau-=Math.min(45,Math.round((lpm-1)*15));pau=clamp(pau,20,100);
+  let vol=100;if(drop>6)vol-=25;if(sd>9)vol-=15;if(mean<-45)vol-=20;vol=clamp(vol,20,100);
+  const ent=psd==null?null:psd<1.2?45:psd<2?70:psd<=5?100:80,parts=[pau,vol].concat(ent==null?[]:[ent]);
+  return{score:Math.round(avg(parts)),pau,vol,ent,ratio:Math.round(ratio*100),pauses,longP,speech:Math.round(speech/1000),total:Math.round(total/1000),mean:Math.round(mean),sd:Math.round(sd*10)/10,drop,psd,pmed:pmed?Math.round(pmed):null};
+}
+const REC={
+  ok:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder),
+  st:null,mr:null,chunks:[],ctx:null,an:null,buf:null,fr:[],timer:0,paused:false,active:false,root:null,mime:'',err:'',
+  on(){try{return localStorage.getItem('hablapro.rec')!=='0'&&localStorage.getItem('hablapro.recx')!=='1'}catch(e){return true}},
+  begin(root){
+    if(!this.ok||!this.on())return;
+    if(this.active){this.resume();return}
+    const me=this;me.active=true;me.paused=false;me.root=root;me.chunks=[];me.fr=[];me.err='';
+    const AC=window.AudioContext||window.webkitAudioContext;
+    try{if(AC){me.ctx=me.ctx||new AC();if(me.ctx.state==='suspended')me.ctx.resume()}}catch(e){me.ctx=null}
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(st=>{
+      if(!me.active||me.root!==root){st.getTracks().forEach(t=>t.stop());return}
+      me.st=st;
+      const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+      try{me.mr=ty?new MediaRecorder(st,{mimeType:ty}):new MediaRecorder(st)}catch(e){me.mr=new MediaRecorder(st)}
+      me.mime=me.mr.mimeType||ty||'audio/mp4';
+      me.mr.ondataavailable=e=>{if(e.data&&e.data.size)me.chunks.push(e.data)};
+      me.mr.start(1000);if(me.paused)try{me.mr.pause()}catch(e){}
+      if(me.ctx){try{const src=me.ctx.createMediaStreamSource(st);me.an=me.ctx.createAnalyser();me.an.fftSize=2048;src.connect(me.an);me.buf=new Float32Array(me.an.fftSize);me.timer=setInterval(()=>me.tick(),60)}catch(e){}}
+      root.classList.add('meter');
+    }).catch(e=>{me.err=(e&&e.name)||'error';me.active=false;if(me.err==='NotAllowedError')toast('Sin permiso para grabar tu voz. Solo se escribe el texto.')});
+  },
+  tick(){
+    if(!this.an||this.paused)return;
+    this.an.getFloatTimeDomainData(this.buf);const b=this.buf;let s=0;for(let i=0;i<b.length;i++)s+=b[i]*b[i];
+    const rms=Math.sqrt(s/b.length),db=rms>0?Math.max(-100,20*Math.log10(rms)):-100;
+    this.fr.push({db,f0:rms>.01?pitchOf(b,this.ctx.sampleRate):0});
+    const w=this.root&&this.root.querySelector('.wave');if(!w)return;
+    const lv=clamp((db+60)/50,0,1),is=w.children;
+    for(let i=0;i<is.length;i++)is[i].style.height=Math.round(10+lv*88*(.35+.65*Math.abs(Math.sin(i*1.7+this.fr.length*.9))))+'%';
+  },
+  pause(){if(!this.active)return;this.paused=true;try{if(this.mr&&this.mr.state==='recording')this.mr.pause()}catch(e){}},
+  resume(){if(!this.active)return;this.paused=false;try{if(this.mr&&this.mr.state==='paused')this.mr.resume()}catch(e){}},
+  async finish(){
+    const me=this;if(!me.active&&!me.mr)return null;
+    me.active=false;clearInterval(me.timer);
+    const mk=()=>me.chunks.length?new Blob(me.chunks,{type:me.mime}):null;let blob=null;
+    if(me.mr&&me.mr.state!=='inactive')blob=await new Promise(res=>{me.mr.onstop=()=>res(mk());try{me.mr.stop()}catch(e){res(mk())}setTimeout(()=>res(mk()),2500)});
+    else blob=mk();
+    const fr=me.fr;me.cleanup();
+    return{blob,stats:voiceStats(fr,60)};
+  },
+  discard(){this.active=false;clearInterval(this.timer);try{if(this.mr&&this.mr.state!=='inactive')this.mr.stop()}catch(e){}this.cleanup()},
+  conflict(){try{localStorage.setItem('hablapro.recx','1')}catch(e){}this.discard();toast('Tu teléfono no deja grabar y escribir a la vez. Apagué la grabación; toca otra vez el botón.')},
+  cleanup(){if(this.st)this.st.getTracks().forEach(t=>t.stop());this.st=null;this.mr=null;this.an=null;this.chunks=[];this.fr=[];if(this.root){this.root.classList.remove('meter');this.root.querySelectorAll('.wave i').forEach(i=>{i.style.height=''})}this.root=null}
+};
+const AUD={db:null,
+  open(){if(!this.db)this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('hablapro',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return this.db},
+  async put(id,blob){try{const d=await this.open(),buf=await blob.arrayBuffer();await new Promise((res,rej)=>{const t=d.transaction('audio','readwrite');t.objectStore('audio').put({t:Date.now(),type:blob.type,buf},id);t.oncomplete=res;t.onerror=()=>rej(t.error)});await this.prune()}catch(e){}},
+  async get(id){try{const d=await this.open();return await new Promise((res,rej)=>{const r=d.transaction('audio').objectStore('audio').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}catch(e){return null}},
+  async prune(){const d=await this.open();const all=await new Promise(res=>{const out=[],c=d.transaction('audio').objectStore('audio').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out.push([cur.key,cur.value.t]);cur.continue()}else res(out)};c.onerror=()=>res(out)});all.sort((a,b)=>b[1]-a[1]);const old=all.slice(10);if(old.length)await new Promise(res=>{const t=d.transaction('audio','readwrite');old.forEach(([k])=>t.objectStore('audio').delete(k));t.oncomplete=res;t.onerror=res})}
+};
+function vozTxt(z){return 'volumen '+(z.drop>6?'baja '+Math.round(z.drop)+' dB al final de lo que dice':'estable')+', '+z.pauses+' pausas ('+z.longP+' largas de más de 2 segundos), habló el '+z.ratio+'% del tiempo'+(z.psd!=null?', variación de tono de '+z.psd+' semitonos ('+(z.psd<1.2?'suena monótono':z.psd<2?'poco expresivo':'expresivo')+')':'')}
+function vozHTML(it){
+  const z=it.vz;if(!z&&!it.rec)return '';
+  const row=(l,v,n)=>v==null?'':'<div class="sk"><span><b>'+l+'</b><small>'+esc(n)+'</small></span><span class="bar"><b data-w="'+v+'" style="background:'+tier(v)+'"></b></span><span class="v">'+v+'</span></div>';
+  const tips=[];
+  if(z){
+    if(z.drop>6)tips.push('Bajas la voz al final. Termina tus frases con la misma fuerza con la que empiezas.');
+    if(z.ent!=null&&z.ent<=45)tips.push('Suenas plano. Sube la voz en lo importante y bájala al cerrar la frase.');
+    if(z.ratio>92)tips.push('Casi no haces pausas. Respira entre ideas: una pausa corta te hace sonar seguro.');
+    if(z.longP>1)tips.push('Te quedas callado mucho tiempo ('+z.longP+' silencios largos). Ordena tu idea antes de empezar.');
+    if(z.mean<-45)tips.push('Se te escucha bajito. Habla más fuerte o acerca el celular.');
+    if(!tips.length)tips.push('Tu voz suena estable y con buen ritmo. Sigue así.');
+  }else tips.push('No hubo suficiente voz para medir. Habla al menos 10 segundos.');
+  const aud=SES&&SES.it===it&&SES.audio?'<audio controls preload="metadata" src="'+esc(SES.audio)+'"></audio>':'';
+  return '<section class="card"><div class="ch"><span class="cav">'+I.mic+'</span><div><h3>Tu voz</h3><p class="mut sm">Escúchate y mira cómo sonaste</p></div></div>'
+  +'<div class="vzp" id="vzp-'+esc(it.id)+'">'+aud+'</div>'
+  +(z?'<div class="sks">'+row('Volumen',z.vol,z.drop>6?'Bajas '+Math.round(z.drop)+' dB al final':'Estable')+row('Pausas',z.pau,pl(z.pauses,'pausa','pausas')+', '+pl(z.longP,'larga','largas')+'; hablaste el '+z.ratio+'% del tiempo')+row('Entonación',z.ent,z.psd==null?'':(z.psd<1.2?'Tono plano: ':'Variación de ')+z.psd+' semitonos')+'</div>':'')
+  +'<ul class="li mj">'+tips.map(t=>'<li>'+I.arrow+'<span>'+esc(t)+'</span></li>').join('')+'</ul></section>';
+}
+function fillAudio(it){
+  if(!it||!it.rec)return;
+  const el=document.getElementById('vzp-'+it.id);if(!el||el.querySelector('audio'))return;
+  AUD.get(it.id).then(v=>{if(!v||el.querySelector('audio'))return;const u=URL.createObjectURL(new Blob([v.buf],{type:v.type||'audio/mp4'}));const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.src=u;el.appendChild(a)});
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 render('hoy');
