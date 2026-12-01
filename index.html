@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1013">
+<title>HablaPro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="HablaPro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE everyday training tool: a private coach, energetic but calm
+   IDEA a radio booth: the red record button, the VU meter, the "Al aire" light
+   PICTURE the booth card with the big record button and its waveform; results read on a VU gauge
+   COLOUR graphite ground, bone ink, record red accent; mint and yellow only for score tiers
+   TYPE Archivo expanded 800 for display, Archivo 400 to 650 for text
+   LAYOUT phone: one column with bottom tabs; laptop: left rail and two columns */
+:root{color-scheme:dark;--bg:#0f1013;--s1:#16171c;--s2:#1e2027;--s3:#2a2c35;--ln:#30333e;--ink:#f3efe8;--mut:#a9aab4;--rec:#ff4b33;--rec2:#ff7a5e;--ok:#46de9e;--mid:#ffcc5c;--blue:#93b6ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 440px at 88% -12%,rgba(255,75,51,.16),transparent 62%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{margin:0;font-weight:800;font-stretch:116%;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,6.2vw,46px)}
+h2{font-size:clamp(22px,3.6vw,27px)}
+h3{font-size:19px}
+h4{font-size:15px;font-stretch:100%;letter-spacing:0;margin:10px 0 4px;color:var(--mut);font-weight:700}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{flex:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+.big{font-size:18px;line-height:1.45}
+.tag{font-size:14px;font-weight:700;color:var(--rec2)}
+main{padding:22px max(16px,4vw) calc(104px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.view{display:none}
+.view.on{display:grid;gap:18px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.hd .chip{white-space:nowrap}
+.stack{display:grid;gap:16px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sb{justify-content:space-between}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:18px;display:grid;gap:12px;align-content:start}
+.card>.btn{justify-self:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--ln);background:var(--s2);font-weight:650;text-align:center;line-height:1.2}
+.btn svg{width:19px;height:19px}
+.btn:hover{background:var(--s3)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#141416}
+.btn.pri:hover{background:#fff}
+.btn.ghost{background:transparent}
+.btn.okb{border-color:var(--ok);color:var(--ok)}
+.btn.ic{padding:0;width:46px}
+.btn:disabled{opacity:.45;cursor:default}
+.linkb{background:none;border:0;padding:8px 4px;color:var(--blue);font-weight:650;min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--s2);border:1px solid var(--ln);font-size:14px;line-height:1.3;max-width:100%}
+.chip svg{width:16px;height:16px}
+.chip.f{border-color:rgba(255,122,94,.55)}
+.chip.w,.chip.i,.chip.p{border-color:rgba(255,204,92,.5)}
+.chip.s,.chip.r,.chip.okc{border-color:rgba(70,222,158,.5)}
+.chip.okc{color:var(--ok)}
+.chip.x,.chip.no{border-color:var(--rec);color:#ffb3a3}
+button.chip{min-height:42px}
+button.chip.on{background:var(--ink);color:#141416;border-color:var(--ink)}
+.back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--mut);font-weight:650;padding:8px 0;min-height:44px;justify-self:start}
+.back svg{width:20px;height:20px}
+.nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(15,16,19,.95);border-top:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav button{display:grid;justify-items:center;gap:2px;min-height:54px;padding:6px 2px;border:0;border-radius:12px;background:none;color:var(--mut);font-size:13px;font-stretch:86%;font-weight:650}
+.nav button svg{width:24px;height:24px}
+.nav button.on{color:var(--ink);background:var(--s2)}
+.brand{display:none;align-items:center;gap:10px;font-weight:800;font-stretch:116%;font-size:21px;padding:4px 10px 20px}
+.brand i{width:32px;height:32px;border-radius:50%;background:var(--rec);display:grid;place-items:center;color:#fff}
+.brand i svg{width:17px;height:17px}
+body.typing .nav{display:none}
+@media(min-width:900px){
+.nav{top:0;right:auto;width:230px;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;padding:24px 14px;border-top:0;border-right:1px solid var(--ln)}
+.nav button{display:flex;justify-content:flex-start;align-items:center;gap:12px;font-size:16px;font-stretch:100%;padding:10px 14px;min-height:48px}
+.brand{display:flex}
+body.typing .nav{display:grid}
+main{margin-left:230px;padding:34px 40px 48px}
+}
+.booth{position:relative;overflow:hidden;display:grid;gap:14px;border-radius:24px;border:1px solid var(--ln);background:linear-gradient(165deg,#1d1e25 0%,#131418 72%);padding:22px}
+.booth::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.3px);background-size:15px 15px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.booth>*{position:relative}
+.onair{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:8px;border:1px solid #4d2b26;color:#ffb3a3;font-weight:700;font-size:14px;background:rgba(255,75,51,.08)}
+.onair i{width:8px;height:8px;border-radius:50%;background:#7a3b31}
+.live .onair{color:#fff;background:var(--rec);border-color:var(--rec)}
+.live .onair i{background:#fff}
+.mic{position:relative;width:clamp(88px,26vw,112px);height:clamp(88px,26vw,112px);border-radius:50%;border:0;background:radial-gradient(circle at 34% 28%,#ff8d74,var(--rec) 52%,#b52d1b);box-shadow:0 0 0 9px rgba(255,75,51,.13),0 0 0 20px rgba(255,75,51,.06),inset 0 -6px 14px rgba(0,0,0,.25);display:grid;place-items:center;color:#fff;flex:none}
+.mic svg{width:40%;height:40%}
+.mic:active{transform:scale(.96)}
+.live .mic{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,75,51,.2),0 0 0 30px rgba(255,75,51,.07),inset 0 -6px 14px rgba(0,0,0,.25)}}
+.wave{display:flex;align-items:center;gap:4px;height:56px;overflow:hidden}
+.wave i{display:block;flex:none;width:5px;height:calc(var(--h) * .5);border-radius:3px;background:var(--rec2);opacity:.4}
+.live .wave i{opacity:.95;animation:wv .8s ease-in-out infinite alternate;animation-delay:calc(var(--d) * -.11s)}
+@keyframes wv{from{height:12%}to{height:var(--h)}}
+.herog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.herog h2{margin:0 0 6px}
+.xp{display:grid;gap:6px}
+.bar{display:block;height:10px;border-radius:5px;background:var(--s3);overflow:hidden}
+.bar b{display:block;height:100%;width:0;border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar.thin{height:6px}
+.how{border-top:1px solid var(--ln);padding-top:12px}
+.hoy{display:grid;gap:16px}
+@media(min-width:900px){.hoy{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}.hoy>.stack{grid-template-rows:auto 1fr}}
+.plan{display:grid;gap:2px;margin:0 -8px}
+.pl{display:grid;grid-template-columns:4.4em minmax(0,1fr) 30px;gap:12px;align-items:center;width:100%;padding:12px 8px;border:0;border-radius:14px;background:none;text-align:left}
+.pl:hover{background:var(--s2)}
+.pl .h{font-weight:800;font-stretch:112%;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl .t{display:grid;gap:2px}
+.pl .t .sm,.exc .ins{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center}
+.ck svg{width:16px;height:16px}
+.pl.done .ck{background:var(--ok);border-color:var(--ok);color:#0f1013}
+.pl.done .t b{color:var(--mut)}
+.wd .w{display:block;font-size:clamp(34px,6.5vw,46px);font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1.02;overflow-wrap:anywhere}
+.lib,.scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.exc{display:grid;gap:8px;align-content:start;text-align:left;padding:16px;border-radius:18px;border:1px solid var(--ln);background:var(--s1)}
+.exc:hover:not(:disabled){border-color:#4b4f5d;background:var(--s2)}
+.exc:disabled{opacity:.5;cursor:default}
+.exc>b{font-size:18px;font-stretch:108%;line-height:1.2}
+.weak{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#2a1714;color:#ffb3a3;font-weight:800;font-size:17px;flex:none}
+.av.lg{width:54px;height:54px;font-size:21px}
+.ses{display:grid;gap:18px}
+@media(min-width:960px){.ses{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.ses>.stack{position:sticky;top:24px}}
+.sit .big{font-weight:600}
+.tip{display:flex;gap:8px;align-items:flex-start;color:var(--mut);font-size:15px}
+.tip svg{width:18px;height:18px;color:var(--mid);margin-top:2px}
+.mrow{display:flex;align-items:center;gap:18px}
+.mrow .wave{flex:1}
+.tm{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.tm b{color:var(--ink);font-size:18px}
+.tbar{height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
+.tbar b{display:block;height:100%;width:0;background:var(--ink);transition:width .3s linear}
+.tx{width:100%;min-height:140px;resize:vertical;padding:14px;border-radius:14px;border:1px solid var(--ln);background:#0b0c0f;font-size:16px;line-height:1.5}
+.livep{color:var(--mut);font-style:italic;min-height:1.4em;margin-top:-6px}
+.vbox.sim .mic{width:64px;height:64px;box-shadow:0 0 0 6px rgba(255,75,51,.13)}
+.vbox.sim .tx{min-height:84px}
+.vhint b{color:var(--ink)}
+.kbtip{display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(147,182,255,.12);border:1px solid rgba(147,182,255,.4);font-size:15px}
+.kbtip svg{width:20px;height:20px;color:var(--blue)}
+.vbox.kb.tipon .kbtip{display:flex}
+.vbox.kb.tipon .tx{border-color:var(--blue)}
+.kbg{font-size:15px;color:var(--mut)}
+.inp{flex:1 1 200px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:#0b0c0f;font-size:16px}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px;line-height:1.45}
+.inst{border-color:rgba(255,75,51,.45);background:linear-gradient(160deg,#241614,#16171c 70%)}
+.okt svg{width:18px;height:18px;vertical-align:-3px}
+.kbg summary{color:var(--blue);font-weight:650;min-height:44px;display:flex;align-items:center}
+.kbg ol{margin:4px 0 0;padding-left:20px;display:grid;gap:6px}
+.vbox:not(.kb) .kbg{display:none}
+.resg{display:grid;gap:18px;align-items:center}
+@media(min-width:620px){.resg{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
+.gauge{width:min(260px,100%);margin:0 auto}
+.gauge svg{display:block;width:100%;height:auto}
+.ga{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.gn{transform-origin:100px 104px;transform:rotate(-90deg);transition:transform 1.2s cubic-bezier(.2,.9,.3,1.12)}
+.gauge .num{text-align:center}
+.gauge .num b{display:block;font-size:54px;font-weight:800;font-stretch:118%;line-height:1;font-variant-numeric:tabular-nums}
+.gauge .num span{font-weight:700}
+.sks{display:grid;gap:12px}
+.sk{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 2.6em;gap:12px;align-items:center}
+.sk>span:first-child{display:grid;line-height:1.25}
+.sk small{color:var(--mut);font-size:13px}
+.sk .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.sk.wk b{color:var(--rec2)}
+.sk.wk .bar b{color:inherit}
+.shimb{width:100%!important;background:linear-gradient(90deg,var(--s3),#3c3f4a,var(--s3));background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.ch{display:flex;gap:12px;align-items:center}
+.cav{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(147,182,255,.14);color:var(--blue);flex:none}
+.cav svg{width:22px;height:22px}
+.lead{font-size:18px;font-weight:650;line-height:1.4}
+.li{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.li li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start}
+.li svg{width:20px;height:20px;margin-top:2px}
+.li.ok svg{color:var(--ok)}
+.li.mj svg{color:var(--mid)}
+.li q{display:block;margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--s2);quotes:"“" "”"}
+blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--s2);line-height:1.55}
+.reto{display:grid;gap:4px;padding:14px;border-radius:14px;background:rgba(255,75,51,.08);border:1px solid rgba(255,75,51,.3)}
+.shim{display:grid;gap:8px}
+.shim i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:sh 1.4s linear infinite}
+.dg{display:grid;gap:6px}
+.okt{color:var(--ok);font-weight:650}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cl li{display:flex;gap:10px;align-items:center}
+.cl svg{width:20px;height:20px}
+.cl .y svg{color:var(--ok)}
+.cl .n{color:var(--mut)}
+.cl .n svg{color:var(--rec2)}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.tr summary,.tec summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.trx{line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:none;color:inherit;border-radius:4px;padding:1px 2px}
+mark.mf{background:rgba(255,75,51,.2);box-shadow:inset 0 -2px var(--rec)}
+mark.mw{background:rgba(255,204,92,.14);box-shadow:inset 0 -2px var(--mid)}
+mark.mi,mark.mp{box-shadow:inset 0 -2px rgba(255,204,92,.65)}
+mark.ms,mark.mr{box-shadow:inset 0 -2px var(--ok)}
+mark.mx{background:var(--rec);color:#fff}
+.simw{display:grid;gap:14px;max-width:780px}
+.simhd{display:flex;gap:14px;align-items:center}
+.meta{padding:12px 14px;border-radius:14px;background:var(--s1);border:1px solid var(--ln)}
+.sw{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;justify-self:start}
+.sw input{width:22px;height:22px;accent-color:var(--rec)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bb{max-width:min(86%,560px);padding:11px 14px;border-radius:18px;line-height:1.45;overflow-wrap:anywhere}
+.bb.c{align-self:flex-start;background:var(--s2);border:1px solid var(--ln);border-bottom-left-radius:6px}
+.bb.b{align-self:flex-end;background:#2a1714;border:1px solid #5a2b21;border-bottom-right-radius:6px}
+.say{display:inline-grid;place-items:center;vertical-align:middle;margin:-6px -6px -6px 6px;width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--mut)}
+.say svg{width:18px;height:18px}
+.dots{display:flex;gap:5px;align-items:center;min-height:44px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bl 1s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}
+.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bl{to{opacity:.25}}
+.pg{display:grid;gap:16px}
+@media(min-width:760px){.pg{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.lvl{display:flex;gap:16px;align-items:center}
+.big2{font-size:42px;font-weight:800;font-stretch:118%;line-height:1}
+.stk .fl svg{width:36px;height:36px;color:var(--rec2)}
+.cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:420px}
+.cal i{display:block;aspect-ratio:1;border-radius:4px;background:var(--s3)}
+.cal i.l1{background:rgba(255,122,94,.38)}
+.cal i.l2{background:rgba(255,122,94,.7)}
+.cal i.l3{background:var(--rec2)}
+.cal i.f{background:transparent;border:1px dashed var(--ln)}
+.cal i.td{outline:2px solid var(--ink);outline-offset:1px}
+.calk{max-width:420px}
+.fig{position:relative;height:230px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:13px;fill:var(--mut);paint-order:stroke;stroke:var(--s1);stroke-width:4px;font-family:Archivo,system-ui,sans-serif}
+.fig text.lab{fill:var(--ink);font-weight:800;font-size:15px}
+.fig text.zp{fill:var(--ok)}
+.empty{color:var(--mut);padding:22px 12px;text-align:center;border:1px dashed var(--ln);border-radius:14px}
+.ba{display:flex;align-items:center;gap:18px}
+.ba b{display:block;font-size:34px;font-weight:800;font-stretch:116%;font-variant-numeric:tabular-nums}
+.ba svg{width:24px;height:24px;color:var(--mut)}
+.hist{display:grid}
+.hi{display:grid;grid-template-columns:4.4em minmax(0,1fr) 2.6em;gap:12px;align-items:center;min-height:48px;padding:8px 6px;border:0;border-bottom:1px solid var(--ln);background:none;text-align:left}
+.hi:hover{background:var(--s2)}
+.hi .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hi b{text-align:right;font-variant-numeric:tabular-nums}
+.stat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--s1);border:1px solid var(--ln);gap:4px;justify-self:start}
+.seg button{min-height:42px;padding:0 16px;border-radius:10px;border:0;background:none;color:var(--mut);font-weight:700}
+.seg button.on{background:var(--ink);color:#141416}
+#apc{display:grid;gap:14px}
+.tecs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));align-items:start}
+.tec summary svg,.tr summary svg{width:20px;height:20px;transition:transform .2s;color:var(--mut)}
+.tec[open] summary svg,.tr[open] summary svg{transform:rotate(180deg)}
+.tec[open]{gap:12px}
+table.swt{width:100%;border-collapse:collapse}
+.swt th,.swt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.swt th{color:var(--mut);font-weight:700;font-size:14px}
+.swt td:first-child{color:#ffb3a3;width:40%}
+.wl{display:grid}
+.wl details{border-bottom:1px solid var(--ln)}
+.wl summary{display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline;padding:10px 0;min-height:44px}
+.wl .ex{padding:0 0 12px;color:var(--mut)}
+.qo{display:grid;gap:10px}
+.qb{text-align:left;padding:14px 16px;min-height:48px;border-radius:14px;border:1px solid var(--ln);background:var(--s2);line-height:1.4}
+.qb:hover:not(:disabled){border-color:#4b4f5d}
+.qb.ok{border-color:var(--ok);background:rgba(70,222,158,.1)}
+.qb.bad{border-color:var(--rec);background:rgba(255,75,51,.1)}
+.qb:disabled{cursor:default;color:var(--ink)}
+.why{display:flex;gap:8px;align-items:flex-start}
+.why svg{width:20px;height:20px;color:var(--ok);margin-top:2px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,5,8,.72);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:min(760px,100%);max-height:90vh;overflow:auto;display:grid;gap:14px;background:var(--bg);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:20px max(16px,3vw) calc(20px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.ov{align-items:center;padding:24px}.sheet{border-radius:22px}}
+.toast{position:fixed;left:50%;top:14px;z-index:60;transform:translate(-50%,-160%);background:var(--ink);color:#141416;font-weight:700;padding:10px 16px;border-radius:12px;transition:transform .35s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:600px){.tstk thead{display:none}.tstk tr{display:grid;padding:10px 0;border-bottom:1px solid var(--ln)}.tstk td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;width:auto!important}.tstk td::before{content:attr(data-l);color:var(--mut);font-size:13px;font-weight:700}.sk{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 2.4em;gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones">
+<div class="brand"><i data-ic="mic"></i>HablaPro</div>
+<button class="on" data-v="hoy"><span data-ic="cal"></span><span>Hoy</span></button>
+<button data-v="practicar"><span data-ic="mic"></span><span>Practicar</span></button>
+<button data-v="sim"><span data-ic="chat"></span><span>Clientes</span></button>
+<button data-v="aprender"><span data-ic="book"></span><span>Aprender</span></button>
+<button data-v="progreso"><span data-ic="chart"></span><span>Progreso</span></button>
+</nav>
+<main><div class="wrap">
+<section class="view on" id="v-hoy"><p class="mut">Cargando tu entrenamiento…</p></section>
+<section class="view" id="v-practicar"></section>
+<section class="view" id="v-sim"></section>
+<section class="view" id="v-aprender"></section>
+<section class="view" id="v-progreso"></section>
+</div></main>
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalle de la sesión"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+'use strict';
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmtT=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
+const pick=(a,r=Math.random)=>a[Math.floor(r()*a.length)];
+const pl=(n,s,p)=>n+' '+(n===1?s:p);
+const dict=o=>Object.assign(Object.create(null),o||{});
+const tier=v=>v>=80?'var(--ok)':v>=60?'var(--mid)':'var(--rec2)';
+const tierTxt=v=>v>=85?'Nivel pro':v>=70?'Bien':v>=55?'Regular':'A practicar';
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const KBG=IOS?'<li>Abre Configuración, General, Teclado.</li><li>Prende <b>Activar dictado</b> y en Idiomas de dictado deja Español (México).</li><li>Regresa aquí, toca el botón rojo y luego el micrófono del teclado. Si tu iPhone pregunta, toca Activar.</li>':'<li>Abre esta app en Chrome o en la ventana principal de la app de Claude: ahí el botón rojo usa tu micrófono directo.</li><li>Si te pide permiso del micrófono, dale Permitir.</li><li>Mientras, en Windows puedes dictar con la tecla Windows + H.</li>';
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const ic=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const I={mic:ic('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/>'),
+cal:ic('<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>'),
+chat:ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>'),
+book:ic('<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>'),
+chart:ic('<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>'),
+flame:ic('<path d="M12 22c4 0 7-2.7 7-6.8 0-3.2-2-5.6-4-7.7-.4 1.9-1.4 3-2.6 3.4.3-2.9-.8-5.9-3.4-8.4-.2 3.3-1.6 5.3-3 7A8 8 0 0 0 5 15.2C5 19.3 8 22 12 22z"/>'),
+star:ic('<path d="M12 2l3 6.5 7 .9-5.1 4.9 1.3 7-6.2-3.4-6.2 3.4 1.3-7L2 9.4l7-.9z"/>'),
+check:ic('<path d="M5 12l5 5 9-10"/>'),x:ic('<path d="M18 6L6 18M6 6l12 12"/>'),back:ic('<path d="M15 18l-6-6 6-6"/>'),
+stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>',
+spk:ic('<path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
+spark:ic('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'),
+arrow:ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),chev:ic('<path d="M6 9l6 6 6-6"/>')};
+
+/* ---------- contenido ---------- */
+const TRAB=['Tres tristes tigres tragaban trigo en un trigal.','Pablito clavó un clavito. ¿Qué clavito clavó Pablito?','Erre con erre cigarro, erre con erre barril, rápido ruedan los carros cargados de azúcar del ferrocarril.','Pepe Pecas pica papas con un pico, con un pico pica papas Pepe Pecas.','Como poco coco como, poco coco compro.','El perro de San Roque no tiene rabo porque Ramón Rodríguez se lo ha robado.','Si Sansón no sazona su salsa con sal, le sale sosa.','Cuando cuentes cuentos, cuenta cuántos cuentos cuentas.','María Chucena techaba su choza y un techador le dijo: ¿techas tu choza o techas la ajena?'];
+const LECT=['Casa en venta en Parajes del Sur. Cuenta con recámaras amplias, cocina integral y patio para los niños. Está cerca de escuelas y del súper. Acepta Infonavit y crédito bancario. Agenda hoy tu cita.','¿Tu negocio necesita que lo vean desde la avenida? Hacemos lonas de alta calidad, con colores firmes y entrega rápida. Manda tu logo y te preparamos el diseño.','El parque La Serpiente propone un recorrido verde que conecta a la colonia. Integra sombra, agua de lluvia y espacios para convivir. Está pensado para el clima del desierto.','Buenas tardes, le habla Bryan, asesor inmobiliario. Le llamo porque tenemos una casa que cumple con lo que busca. ¿Le queda mejor verla hoy por la tarde o mañana temprano?'];
+const HOUSES=['Casa en Riberas del Bravo Etapa II: 2 recámaras, 1 baño y patio. $1,350,000, acepta Infonavit.','Casa en Parajes del Sur: 3 recámaras, 2 baños y cochera para 2 autos. $1,650,000, Infonavit o bancario.','Casa en Senderos de San Isidro: 3 recámaras, cocina integral, cerca de escuelas. $1,890,000.','Casa en Campestre: 4 recámaras, jardín amplio, fraccionamiento cerrado. $3,200,000 con crédito bancario.','Casa en Villa de Cura: 2 recámaras, recién pintada, a 5 minutos de maquiladoras. $1,420,000 con Infonavit.','Departamento en renta por el Pronaf: 2 recámaras, amueblado. $11,000 al mes.'];
+const EX=[
+{id:'presentate',cat:'Confianza',tit:'Preséntate en 30 segundos',dur:30,ins:'Di quién eres, a quién ayudas y por qué confiar en ti. Termina con una invitación.',tip:'Nombre completo, a quién ayudas y un dato que dé confianza.',vars:['A un cliente nuevo por llamada','En un evento con empresarios','Al inicio de tu clase, frente al grupo','Al inicio de un video para redes'],focus:'claridad, seguridad, que se entienda qué hace y que cierre con una invitación'},
+{id:'tudia',cat:'Confianza',tit:'Cuenta tu día sin muletillas',dur:60,np:1,ins:'Cuenta tu día en un minuto. Cuando sientas venir un "este" o un "o sea", haz una pausa en silencio.',tip:'La pausa se ve segura; la muletilla se ve nerviosa.',vars:['Cuéntaselo a un amigo','Cuéntaselo a tu jefe como reporte','Cuéntalo como una historia interesante'],focus:'muletillas, orden de las ideas y que suene interesante'},
+{id:'opina',cat:'Confianza',tit:'Opina con seguridad',dur:45,ins:'Responde con la fórmula PREP: punto, razón, ejemplo y otra vez tu punto. Sin "creo que" ni "tal vez".',tip:'Di tu postura en la primera frase.',vars:['¿Es mejor rentar o comprar casa?','¿Conviene comprar casa joven con Infonavit?','¿Qué le falta a Ciudad Juárez?','¿Vale la pena estudiar arquitectura hoy?','¿Las redes sociales ayudan a vender casas?','¿Es mejor ser empleado o tener tu negocio?'],focus:'estructura PREP, postura firme y ejemplos concretos'},
+{id:'sorpresa',cat:'Confianza',tit:'Tema sorpresa',dur:60,np:1,ins:'Habla un minuto sin prepararte: idea, ejemplo y cierre.',tip:'Si te trabas, haz una pausa y sigue. No pidas perdón.',vars:['Un lugar de Juárez que recomiendas','Tu meta para 2027','El mejor consejo que te han dado','Qué harías con un millón de pesos','Por qué la gente confía en un vendedor','Un error del que aprendiste','Tu comida favorita y por qué'],focus:'fluidez, estructura y seguridad sin preparación'},
+{id:'pitch',cat:'Ventas',tit:'Vende una casa en 45 segundos',dur:45,ins:'Véndela con beneficios, no solo con características, y cierra pidiendo una cita con día y hora.',tip:'"3 recámaras" se dice mejor así: "cada hijo tiene su cuarto".',vars:HOUSES,focus:'beneficios en vez de características, emoción y cierre con cita de día y hora'},
+{id:'cara',cat:'Ventas',tit:'Objeción: "está muy cara"',dur:40,ins:'Responde sin bajar el precio: entiende, aísla la objeción y muestra el valor. Termina con una pregunta.',tip:'"Aparte del precio, ¿hay algo más que le detenga?"',vars:['La casa cuesta $1,450,000 y el cliente tiene Infonavit de $1,300,000','El cliente vio otra casa más barata en la misma zona','La renta es de $9,500 y el cliente dice que en otro lado pagan $8,000','Un cliente de lonas dice que en otro lado se la dejan más barata'],focus:'empatía, no bajar el precio de inmediato, mostrar valor y terminar con pregunta'},
+{id:'pensar',cat:'Ventas',tit:'Objeción: "lo voy a pensar"',dur:40,ins:'Descubre la verdadera duda con una pregunta y propone un siguiente paso concreto.',tip:'"Claro. ¿Qué es lo que más le hace dudar: el precio, la zona o el crédito?"',vars:['Después de enseñar la casa','Por WhatsApp, después de mandarle fotos','Un dueño que no se decide a firmar la exclusiva'],focus:'descubrir la objeción real, no presionar y proponer un siguiente paso concreto'},
+{id:'cita',cat:'Ventas',tit:'Saca la cita',dur:35,ins:'El cliente pidió información. Dale lo justo para interesarle y cierra con dos opciones de horario.',tip:'"¿Le queda mejor hoy a las 5 o mañana a las 10?"',vars:['Te escribió por una casa en Riberas del Bravo Etapa II','Te llamó por una renta en Campestre','Preguntó por una casa con Infonavit en el suroriente'],focus:'brevedad, generar interés y cierre de alternativa con dos horarios'},
+{id:'califica',cat:'Ventas',tit:'Califica al cliente',dur:45,ins:'Haz las preguntas para saber si puede comprar y qué busca: crédito, monto, zona, recámaras y para cuándo.',tip:'Una pregunta a la vez y escucha la respuesta.',vars:['Un cliente que solo dice "busco casa"','Una pareja joven que quiere rentar','Un señor que quiere invertir en una casa'],focus:'preguntas abiertas, orden y que no suene a interrogatorio'},
+{id:'lona',cat:'Ventas',tit:'Vende una lona',dur:30,ins:'Vende el resultado (que el negocio se vea y venda más), no la lona. Cierra pidiendo el anticipo.',tip:'"Con la mitad de anticipo te la tengo lista."',vars:['Una taquería que va abriendo','Una estética con promoción de fin de mes','Una tienda de abarrotes en una avenida','Una fiesta de cumpleaños'],focus:'vender el beneficio, urgencia sana y cierre pidiendo el anticipo'},
+{id:'historia',cat:'Ventas',tit:'Historia que vende',dur:60,ins:'Cuenta la historia de un cliente: situación, problema, cómo lo ayudaste y resultado. Puede ser real o de práctica.',tip:'Las historias convencen más que los datos.',vars:['Una familia que compró con Infonavit','Un cliente que no sabía cuánto le prestaban','Un negocio que vendió más con su lona','Un dueño que vendió su casa rápido'],focus:'narrativa, emoción, resultado claro y credibilidad'},
+{id:'proyecto',cat:'Presentar',tit:'Explica tu proyecto en 1 minuto',dur:60,ins:'Problema, propuesta, beneficios y cierre. Habla como el experto de tu proyecto.',tip:'Empieza con el problema, no con "este, pues mi proyecto...".',vars:['Parque La Serpiente frente a tu profesor','Parque La Serpiente frente a los vecinos de la zona','Una casa que diseñaste, frente a un cliente'],focus:'estructura, claridad, seguridad y vocabulario técnico bien usado'},
+{id:'simple',cat:'Presentar',tit:'Explícalo fácil',dur:45,np:1,ins:'Explícalo como a alguien de 12 años: sin palabras raras y con un ejemplo de la vida diaria.',tip:'Usa una comparación: "es como...".',vars:['Qué es la plusvalía','Cómo funciona un crédito Infonavit','Qué es la iluminación natural','Qué es una exclusiva','Qué hace un arquitecto','Qué es el confort térmico'],focus:'claridad, ejemplos, comparaciones y sencillez'},
+{id:'gancho',cat:'Video',tit:'Gancho para video',dur:30,ins:'Engancha en los primeros 3 segundos, da 1 tip útil y cierra con una llamada a la acción.',tip:'"Si vas a comprar con Infonavit, no cometas este error..."',vars:['Un error al comprar con Infonavit','3 cosas que revisar antes de comprar casa','Por qué una lona bien hecha vende más','Un truco para que tu casa se vea más amplia','Cuánto necesitas para comprar casa en Juárez'],focus:'gancho fuerte, ritmo, claridad y llamada a la acción'},
+{id:'palabra',cat:'Vocabulario',tit:'Usa la palabra del día',dur:40,np:1,ins:'Usa la palabra del día en 3 frases distintas, como lo dirías con un cliente o en clase.',tip:'Que suene natural, no forzada.',vars:[],focus:'uso correcto y natural de la palabra del día'},
+{id:'prohibidas',cat:'Vocabulario',tit:'Describe sin palabras pobres',dur:45,np:1,ins:'Describe el lugar sin decir: bonito, padre, grande, cosa, muy ni chido.',tip:'Cambia "grande" por amplio, espacioso o generoso.',prohib:['bonito','bonita','bonitos','bonitas','padre','grande','grandes','cosa','cosas','muy','chido','chida'],vars:['La sala de una casa en venta','Una cocina moderna','Un parque ideal para Juárez','Tu cuarto','La fachada de una casa de interés social','Un local comercial en una avenida'],focus:'vocabulario preciso, adjetivos descriptivos e imágenes claras'},
+{id:'diccion',cat:'Dicción',tit:'Trabalenguas',dur:20,type:'diccion',ins:'Dilo 3 veces seguidas, cada vez más rápido pero claro. Se califica qué tanto se te entendió.',tip:'Abre bien la boca y marca cada sílaba.',vars:TRAB},
+{id:'lectura',cat:'Dicción',tit:'Lee como locutor',dur:30,type:'diccion',ins:'Léelo claro, con pausas en las comas y bajando el ritmo en lo importante.',tip:'Termina las frases hacia abajo: así suenan seguras.',vars:LECT}];
+const EXM=dict(Object.fromEntries(EX.map(e=>[e.id,e])));
+const SC=[
+{id:'infonavit',tit:'Cliente con Infonavit',who:'Karla, 29 años',ini:'K',voice:'airy',meta:'Agendar una cita con día y hora',ctx:'Karla trabaja en una maquiladora y tiene una precalificación de Infonavit de alrededor de $1,350,000. Vio en Marketplace una casa en Riberas del Bravo Etapa II de $1,420,000 y escribe para preguntar. Duda porque el precio es más alto que su crédito, no conoce bien la zona y desconfía de las inmobiliarias.'},
+{id:'pensar',tit:'"Lo voy a pensar"',who:'Don Ramiro, 52 años',ini:'R',voice:'rounded',meta:'Descubrir su verdadera duda y acordar un siguiente paso concreto',ctx:'Don Ramiro ya vio una casa en Parajes del Sur de $1,650,000 y le gustó, pero dice "lo voy a pensar". Su duda real, que no dice al principio, es que su esposa no la ha visto y le preocupa el pago mensual.'},
+{id:'exclusiva',tit:'Dueña que quiere vender',who:'Señora Leticia, 60 años',ini:'L',voice:'glassy',meta:'Que acepte una cita para valuar su casa o firmar la exclusiva',ctx:'La señora Leticia heredó una casa en Campestre y quiere venderla. Ya habló con otras inmobiliarias y piensa publicarla ella misma en Facebook para no pagar comisión. Le preocupa que la estafen y que tarde mucho en venderse.'},
+{id:'lona',tit:'Cliente de lonas pide descuento',who:'Don Chuy, dueño de una taquería',ini:'C',voice:'rounded',meta:'Cerrar el pedido con el 50% de anticipo sin bajar el precio',ctx:'Don Chuy va a abrir una taquería y necesita una lona para la fachada. Dice que en otro lado se la dejan más barata y pide descuento. Le importa que se vea desde la avenida y la quiere para este fin de semana.',rol:'Bryan es el vendedor de lonas.'},
+{id:'jurado',tit:'Tu profesor evalúa tu proyecto',who:'Arquitecto evaluador',ini:'A',voice:'glassy',meta:'Defender tu proyecto con claridad y seguridad',ctx:'Es la revisión final del proyecto escolar "Parque Sostenible La Serpiente" en Ciudad Juárez. El profesor es exigente: pregunta por qué ese diseño, cómo se mantiene, qué lo hace sostenible y cómo beneficia a la colonia. Interrumpe si Bryan divaga.',rol:'Bryan es el estudiante de arquitectura que presenta su proyecto.'},
+{id:'molesto',tit:'Cliente molesto',who:'Señor Óscar, 40 años',ini:'O',voice:'rounded',meta:'Calmarlo y conseguir una cita para ver otra opción',ctx:'El señor Óscar está molesto: preguntó por una casa hace tres días, nadie le contestó y hoy le dicen que ya se vendió. Siente que le hicieron perder el tiempo.'},
+{id:'evento',tit:'Preséntate en un evento',who:'Mariana, empresaria',ini:'M',voice:'airy',meta:'Que te comparta su número o acepte un café',ctx:'En un evento de negocios en Juárez, Bryan conoce a Mariana, dueña de una empresa con 80 empleados. Tiene poco tiempo y mucha gente le quiere vender algo. Podría interesarle que Bryan ayude a sus empleados a comprar casa con Infonavit.',rol:'Bryan es asesor inmobiliario y se acerca a presentarse.'}];
+const SCM=dict(Object.fromEntries(SC.map(s=>[s.id,s])));
+const WORDS=[
+['Plusvalía','Ventas','El aumento del valor de una propiedad con el tiempo.','Esta zona tiene buena plusvalía porque está creciendo el comercio.'],
+['Patrimonio','Ventas','Los bienes que forman la riqueza de una familia.','Una casa propia es patrimonio para tus hijos.'],
+['Accesible','Ventas','Que se puede pagar o alcanzar sin problema.','Es una casa con un precio accesible para la zona.'],
+['Inversión','Ventas','Dinero que pones hoy para ganar o asegurar algo después.','No es un gasto: es una inversión que gana valor.'],
+['Rentabilidad','Ventas','Lo que te deja algo comparado con lo que costó.','Por su ubicación, esta casa tiene buena rentabilidad para rentarla.'],
+['Oportunidad','Ventas','Un momento conveniente para hacer algo.','Es una oportunidad: hay pocas casas a este precio en la zona.'],
+['Asesoría','Ventas','Ayuda de un experto para tomar una buena decisión.','Le doy asesoría completa, desde el crédito hasta la escritura.'],
+['Respaldo','Ventas','Apoyo o garantía que da seguridad.','Tiene el respaldo de una inmobiliaria con oficina establecida.'],
+['Transparente','Ventas','Claro, sin esconder nada.','Quiero ser transparente: la casa necesita pintura en la fachada.'],
+['Concretar','Ventas','Hacer realidad algo; cerrarlo.','¿Le parece si concretamos la cita para mañana a las 10?'],
+['Viable','Ventas','Que se puede hacer y funciona.','Con su crédito, esta opción es totalmente viable.'],
+['Beneficio','Ventas','Lo que ganas o mejoras con algo.','El beneficio es que llega en 10 minutos a su trabajo.'],
+['Prioridad','Ventas','Lo más importante para alguien.','¿Cuál es su prioridad: la ubicación o el tamaño?'],
+['Exclusiva','Ventas','Acuerdo para que una sola inmobiliaria promueva y venda la propiedad.','Con la exclusiva me comprometo a promover su casa al máximo.'],
+['Seguimiento','Ventas','Estar pendiente de un cliente o de un proceso.','Le escribo para darle seguimiento a la casa que le interesó.'],
+['Escriturar','Ventas','Poner legalmente la propiedad a tu nombre.','Lo acompaño en todo el proceso hasta escriturar a su nombre.'],
+['Ubicación estratégica','Ventas','Un lugar con ventajas por lo que tiene cerca.','Tiene ubicación estratégica: escuelas, súper y la avenida a dos minutos.'],
+['Zona consolidada','Ventas','Zona ya terminada, con servicios y vecinos establecidos.','Es una zona consolidada, con todos los servicios.'],
+['Amplio','Arquitectura','Con bastante espacio.','La sala es amplia y recibe luz toda la tarde.'],
+['Funcional','Arquitectura','Bien pensado para usarse fácil.','La cocina es funcional: todo queda a la mano.'],
+['Iluminación natural','Arquitectura','La luz que entra del sol.','Los ventanales dan iluminación natural todo el día.'],
+['Ventilación cruzada','Arquitectura','Aire que entra por un lado y sale por el otro.','Tiene ventilación cruzada, por eso se mantiene fresca.'],
+['Confort térmico','Arquitectura','Sentirse a gusto con la temperatura de un espacio.','El aislante mejora el confort térmico en verano.'],
+['Distribución','Arquitectura','Cómo están acomodados los espacios.','Tiene excelente distribución: no se desperdicia espacio.'],
+['Acabados','Arquitectura','Los materiales finales: pisos, muros y cocina.','Los acabados son de primera: piso porcelanato y cocina integral.'],
+['Sostenible','Arquitectura','Que cuida los recursos y dura en el tiempo.','El parque es sostenible porque aprovecha el agua de lluvia.'],
+['Integrar','Arquitectura','Unir algo con lo que lo rodea.','El diseño se integra con el paisaje del desierto.'],
+['Jerarquía','Arquitectura','El orden de importancia de los espacios.','La entrada tiene jerarquía: es lo primero que ves.'],
+['Circulación','Arquitectura','Por dónde se mueve la gente dentro de un espacio.','La circulación es fluida, sin pasillos perdidos.'],
+['Versátil','Arquitectura','Que sirve para varias cosas.','Es un espacio versátil: estudio, oficina o cuarto de visitas.'],
+['Acogedor','Arquitectura','Que te hace sentir cómodo y en casa.','Es una sala acogedora, ideal para reuniones familiares.'],
+['Privacidad','Arquitectura','Estar sin que te vean o te molesten.','Las recámaras están al fondo para dar más privacidad.'],
+['Envolvente','Arquitectura','Los muros y el techo que protegen la casa del clima.','Una buena envolvente ahorra en el recibo de luz.'],
+['Remate visual','Arquitectura','Lo que ves al final de una vista o de un camino.','El árbol es el remate visual del andador.'],
+['Asertivo','Comunicación','Que dice lo que piensa con firmeza y respeto.','Fui asertivo: di el precio sin pedir perdón.'],
+['Empatía','Comunicación','Ponerse en el lugar del otro.','Con empatía: entiendo que es una decisión importante para su familia.'],
+['Contundente','Comunicación','Claro y convincente; no deja dudas.','Cierra con una frase contundente: esta casa cumple con lo que busca.'],
+['Elocuente','Comunicación','Que habla con claridad y convence.','Ser elocuente no es hablar mucho, es hablar claro.'],
+['Persuadir','Comunicación','Convencer a alguien con buenas razones.','Para persuadir, primero escucha qué necesita.'],
+['Pertinente','Comunicación','Que viene al caso.','Es una pregunta pertinente, déjeme explicarle.'],
+['Proactivo','Comunicación','Que se adelanta y actúa sin que se lo pidan.','Fui proactivo: le mandé opciones antes de que me las pidiera.'],
+['Propuesta','Comunicación','Lo que ofreces o planteas.','Mi propuesta es que la vea hoy y decida con calma.'],
+['Certeza','Comunicación','Seguridad de que algo es cierto.','Quiero darle certeza: revisamos los documentos antes de firmar.'],
+['Fundamentar','Comunicación','Dar razones que respalden lo que dices.','Fundamenta tu precio con casas vendidas en la zona.'],
+['Claridad','Comunicación','Que se entiende fácil y sin confusión.','Con claridad: la casa cuesta un millón cuatrocientos mil y acepta Infonavit.']
+].map(([p,c,d,e])=>({p,c,d,e}));
+const LES=[
+{t:'Pausa en vez de muletilla',d:'Cuando sientas venir un "este" o un "o sea", cierra la boca un segundo. La pausa se ve segura; la muletilla se ve nerviosa. Nadie nota una pausa de un segundo.',ex:'tudia'},
+{t:'Fórmula PREP para opinar',d:'Punto (tu idea en una frase), razón (por qué), ejemplo (un caso real) y otra vez el punto. Sirve en clase, en una cita o en un video.',ex:'opina'},
+{t:'Beneficio, no característica',d:'La característica es lo que tiene; el beneficio es lo que gana el cliente. "Está cerca de la avenida" se convierte en "llegas en 10 minutos a tu trabajo".',ex:'pitch'},
+{t:'Pregunta antes de vender',d:'Escucha más de lo que hablas. Antes del precio, pregunta para quién es la casa, qué crédito tiene, qué zona busca y para cuándo la necesita.',ex:'califica'},
+{t:'Objeciones: entiendo, aíslo, respondo',d:'"Entiendo, es una decisión importante." Luego aísla: "Aparte del precio, ¿hay algo más?". Responde solo esa duda con valor, sin bajar el precio a la primera.',ex:'cara'},
+{t:'Cierre de alternativa',d:'No preguntes "¿quiere verla?", porque es fácil decir que no. Pregunta: "¿Le queda mejor hoy a las 5 o mañana a las 10?".',ex:'cita'},
+{t:'Lenguaje de seguridad',d:'Quita "creo que", "a lo mejor" y "nomás". Usa "le recomiendo", "con gusto" y "claro". Dices lo mismo, pero suenas como experto.',ex:'opina'},
+{t:'Ritmo y volumen',d:'Apunta a hablar entre 115 y 165 palabras por minuto. Baja el ritmo en lo importante (el precio, el beneficio principal) y termina las frases hacia abajo, no como pregunta.',ex:'lectura'},
+{t:'Cuerpo y mirada',d:'Hombros atrás, manos visibles y sin cruzar los brazos. Mira a los ojos unos segundos a cada persona y sonríe al saludar.',ex:'presentate'},
+{t:'Usa el nombre del cliente',d:'Dilo 2 o 3 veces: al saludar, al dar el beneficio principal y al cerrar. Genera confianza.',ex:'cita'},
+{t:'Escucha activa',d:'Repite con tus palabras lo que entendiste: "Entonces busca 3 recámaras cerca de su trabajo, ¿correcto?". El cliente siente que lo entiendes.',ex:'califica'},
+{t:'Historias que venden',d:'Situación, problema, solución y resultado. "Una familia como la suya pensaba que no le alcanzaba. Hoy ya vive en su casa."',ex:'historia'},
+{t:'Gancho en 3 segundos',d:'En videos, empieza con el resultado o con un error común: "Si vas a comprar con Infonavit, no hagas esto". Nada de "hola, ¿cómo están?" al inicio.',ex:'gancho'},
+{t:'Regla de tres',d:'Agrupa tus ideas en tres: "ubicación, espacio y precio". Se recuerdan mejor tres ideas que diez.',ex:'proyecto'}];
+const SWAP=[['bonito, bonita','amplio, iluminado, acogedor, bien cuidado'],['está padre, está chido','es atractivo, es excelente'],['grande','amplio, espacioso, generoso'],['barato','accesible, buena oportunidad'],['caro','una inversión mayor'],['cosa','aspecto, detalle, elemento, o dilo exacto'],['muy, muy','un adjetivo más fuerte: excelente, amplísimo'],['o sea, este…','una pausa de un segundo'],['tipo','como, por ejemplo'],['nomás','solamente, únicamente'],['ahorita','hoy a las 5 (di la hora exacta)'],['creo que','le recomiendo, estoy seguro de que'],['a lo mejor, tal vez','lo más conveniente es, le propongo'],['no sé','lo confirmo y le aviso hoy'],['¿me entiendes?','¿qué le parece?, ¿le hace sentido?'],['la neta','sinceramente'],['tiene, tiene, tiene','cuenta con, ofrece, incluye'],['un chorro','bastante'],['está bien','perfecto, excelente'],['luego luego','de inmediato']];
+const QUIZ=[
+{q:'El cliente pregunta: "¿Y qué tal la casa?"',o:['Está bien bonita, la neta.','Es amplia, con iluminación natural y patio para sus hijos.','Pues está padre, tiene sus cosas.'],c:1,why:'Describe con palabras precisas y habla del beneficio.'},
+{q:'Quieres sacar la cita. ¿Qué dices?',o:['¿Quiere ir a verla algún día?','¿Le queda mejor hoy a las 5 o mañana a las 10?','Ahorita que pueda me avisa.'],c:1,why:'El cierre de alternativa da dos opciones y ninguna es "no".'},
+{q:'El cliente dice: "Está muy cara".',o:['Pues es lo que hay.','Le puedo bajar, ¿cuánto quiere?','Entiendo. Aparte del precio, ¿hay algo más que le detenga?'],c:2,why:'Primero entiende y aísla la objeción; no bajes el precio a la primera.'},
+{q:'¿Cuál suena más seguro?',o:['Creo que le va a gustar.','A lo mejor le gusta, igual y sí.','Estoy seguro de que le va a gustar por la ubicación.'],c:2,why:'Quita "creo que" y "a lo mejor", y da una razón.'},
+{q:'Vas a decir el precio.',o:['Es una inversión de $1,450,000 y la puede pagar con su Infonavit.','Cuesta como un millón cuatrocientos, más o menos.','Está en 1,450, ¿cómo ve?'],c:0,why:'Di el precio exacto y únelo a cómo lo puede pagar.'},
+{q:'Te presentas con un cliente nuevo.',o:['Hola, este, soy Bryan, o sea, vendo casas.','Hola, soy Bryan, asesor inmobiliario. Ayudo a familias de Juárez a comprar casa con su crédito.','Qué onda, soy el de las casas.'],c:1,why:'Nombre completo, a qué te dedicas y a quién ayudas.'},
+{q:'Te preguntan algo que no sabes.',o:['No sé.','Ni idea, la verdad.','Buena pregunta. Lo confirmo y le respondo hoy antes de las 6.'],c:2,why:'No lo sabes ahora, pero das certeza de cuándo sí.'},
+{q:'Describe una recámara.',o:['Es un cuarto grande.','Es una recámara amplia, con clóset y buena ventilación.','Es un cuarto muy muy grande, está padre.'],c:1,why:'Adjetivos precisos en lugar de "grande" y "padre".'},
+{q:'Empiezas tu exposición de la escuela.',o:['Este, pues mi proyecto es un parque.','Básicamente hice un parque, o sea, con árboles.','Mi proyecto es un parque sostenible que resuelve la falta de áreas verdes en la colonia.'],c:2,why:'Empieza con el problema que resuelves, sin muletillas.'},
+{q:'Un cliente no te contesta desde ayer.',o:['¿Sigue interesado o qué?','Hola Karla, ¿le sigue interesando conocer la casa de Riberas? Tengo espacio hoy a las 5.','Hola, ¿ya no?'],c:1,why:'Su nombre, la casa concreta y un horario.'},
+{q:'Vendes una lona.',o:['Sale en 150, ¿la quiere o no?','Con esta lona tu negocio se va a ver desde la avenida. Con la mitad de anticipo te la tengo lista.','Pues si quiere se la hago.'],c:1,why:'Vende el resultado y cierra pidiendo el anticipo.'},
+{q:'El cliente te explica lo que busca.',o:['Ajá, ajá.','Ok, luego le mando algo.','Entonces busca 3 recámaras cerca de su trabajo, ¿correcto?'],c:2,why:'La escucha activa repite lo que entendiste.'},
+{q:'¿Cómo dices que es barata?',o:['Está regalada.','Tiene un precio accesible para la zona.','Está barata, la verdad.'],c:1,why:'"Accesible" suena profesional; "barata" puede sonar a mala calidad.'},
+{q:'Te despides después de agendar.',o:['Bueno, pues ahí me avisa.','Perfecto, quedamos mañana a las 10 en la casa. En este momento le mando la ubicación.','Ok, bye.'],c:1,why:'Confirma día, hora y lugar.'},
+{q:'Le das seguimiento a un cliente.',o:['Perdón por molestar, nada más quería ver si...','Le escribo para darle seguimiento a la casa que le interesó.','Disculpe, este, ¿todavía quiere la casa?'],c:1,why:'Sin pedir perdón: el seguimiento es parte de tu trabajo.'}];
+const MIS=['En tu próxima llamada, haz 3 preguntas antes de decir el precio.','Saluda a 3 personas viéndolas a los ojos y diciendo su nombre.','Usa la palabra del día con alguien en una conversación real.','Cuenta cuántas veces dices "este" en una conversación. Solo cuéntalas.','En tu siguiente cita, di el nombre del cliente 3 veces.','Cierra una conversación de venta proponiendo día y hora.','Graba un audio de WhatsApp de 30 segundos sin muletillas y escúchalo antes de mandarlo.','Cuando digas el precio de una casa, dilo más lento y haz una pausa después.','Haz un cumplido sincero y específico a alguien.','En clase, haz una pregunta o un comentario en voz alta.','Escucha sin interrumpir y repite lo que entendiste antes de responder.','Cambia "creo que" por "le recomiendo" todo el día.','Lee en voz alta 5 minutos, marcando bien las pausas.','Antes de contestarle a un cliente, respira y haz una pausa de un segundo.','Cuenta en un minuto la historia de un cliente que ayudaste.','Pide algo con seguridad (un favor, un precio o un plazo) sin justificarte de más.','En tu próximo video o estado, engancha en los primeros 3 segundos.','En tu próxima conversación importante, párate derecho y con los hombros atrás.','Relee tu última conversación con un cliente y escribe una mejor respuesta.','En la comida, cuenta en 30 segundos algo que aprendiste hoy.'];
+const SKL=[['fluidez','Fluidez'],['ritmo','Ritmo'],['vocabulario','Vocabulario'],['seguridad','Seguridad'],['claridad','Claridad'],['persuasion','Persuasión'],['diccion','Dicción']];
+const SKN=dict(Object.fromEntries(SKL));
+const WEAKEX=dict({fluidez:'tudia',ritmo:'lectura',vocabulario:'prohibidas',seguridad:'opina',claridad:'simple',persuasion:'cara',diccion:'diccion'});
+const LV=[['Principiante',0],['Aprendiz',100],['Conversador',250],['Comunicador',450],['Persuasivo',700],['Vendedor',1000],['Negociador',1400],['Líder',1900],['Orador',2500],['Maestro',3200]];
+const SLOTS=[{h:'8:00',lab:'Calentamiento',pool:['diccion','lectura']},{h:'13:00',lab:'Ventas',pool:['pitch','cara','pensar','cita','califica','lona','historia']},{h:'18:00',lab:'Simulador',sim:true,pool:['proyecto','simple','gancho','presentate']},{h:'21:30',lab:'Cierre del día',pool:['tudia','opina','sorpresa','prohibidas','simple','presentate','gancho','proyecto','palabra']}];
+
+/* ---------- análisis del habla ---------- */
+/*ANALISIS-INICIO*/
+const STOP=new Set('de la que el en y a los se del las un por con no una su para es al lo como mas pero sus le ya o fue este ha si porque esta son entre cuando muy sin sobre ser tiene tambien me hasta hay donde han quien estan desde todo nos durante todos uno les ni contra otros ese eso ante ellos e esto mi antes algunos unos yo otro otras otra el tanto esa estos mucho nada muchos cual sea poco ella estar estas algo nosotros mis tu te ti tus usted ustedes eres soy somos era va voy vas van vamos hacer hace bien pues entonces bueno asi aqui ahi alla tan cada luego solo pos eh esas esos aquel u sino aunque menos pa'.split(' '));
+const P2=a=>a.map(s=>({s,t:s.split(' ')})).sort((x,y)=>y.t.length-x.t.length);
+const FILLP=P2(['o sea','osea','eh','ehh','em','emm','mm','mmm','hmm','ah','como que','pues','pos','basicamente','literal','literalmente','digamos','me explico','me entiendes']);
+const WEAKP=P2(['creo que','pienso que','a lo mejor','tal vez','quizas','quiza','no se','no estoy seguro','no estoy segura','mas o menos','igual y','nomas','nada mas queria','un poquito','algo asi','o algo','o algo asi','supongo','perdon','disculpe la molestia','no creo','me imagino','puede que','ojala','si se puede']);
+const STRP=P2(['le recomiendo','te recomiendo','con gusto','claro que si','por supuesto','definitivamente','sin duda','le aseguro','te aseguro','le garantizo','te garantizo','estoy seguro','estoy segura','estoy convencido','estoy convencida','lo mejor es','mi recomendacion','excelente','perfecto','cuente conmigo','cuenta conmigo','me encargo','le propongo','te propongo','agendemos','agendamos']);
+const INFP=P2(['guey','wey','la neta','neta','chido','chida','chale','orale','un chorro','luego luego','ahorita','al rato','nel']);
+const POORW=new Set(['bonito','bonita','bonitos','bonitas','cosa','cosas','super']);
+const ESTE_NEXT=new Set('este pues bueno o eh em mmm ah yo tu usted nosotros la el los las un una unos unas que y pero entonces como cuando porque hay mira fijate oiga'.split(' '));
+const TIPO_PREV=new Set('el un que de ese este mismo otro cada cualquier mi su tu buen mal nuevo ningun algun'.split(' '));
+const BUENO_PREV=new Set('es esta muy mas un lo el que tan bastante super sea era fue seria buen algo nada tiene estuvo'.split(' '));
+const VERD_PREV=new Set('decir digo dice dije toda es'.split(' '));
+const PADRE_PREV=new Set('esta muy bien super que tan estan son es'.split(' '));
+const PROX=['excelente','amplia','amplios','amplias','espacioso','espaciosa','iluminado','iluminada','acogedora','estrategica','consolidada','garantia','recomiendo','ideal','conveniente','eficiente','integral','moderno','moderna','comodo','comoda','tranquilidad','ubicacion','recamara','recamaras','fraccionamiento','precalificacion','especificamente','exactamente','aproximadamente','ademas','asimismo','sin embargo','por lo tanto','en resumen','es decir','por ejemplo'];
+const PROP=P2([...new Set([...WORDS.map(w=>norm(w.p)),...PROX])]);
+const PREG=['le gustaria','te gustaria','le parece','te parece','que busca','que buscas','cuantas','cuantos','para cuando','prefiere','prefieres','que opina','que opinas','hay algo','tiene credito','tienes credito','cuanto','cual es','por que','como le','como te','le interesa','te interesa','ya tiene','ya tienes'];
+const BENEF=['para que','le permite','te permite','va a poder','vas a poder','ideal para','lo que significa','ahorra','ahorrar','ahorro','su familia','tu familia','sus hijos','tus hijos','tranquilidad','seguridad','patrimonio','inversion','plusvalia','cerca de','a unos minutos','a minutos','beneficio','vas a tener','va a tener','lo vean','te vean','lo ven','vender mas','mas clientes','mas ventas','se vea'];
+const CIERRE=['cita','agendar','agendamos','agendemos','visitarla','conocerla','verla','le queda','te queda','hoy a las','manana a las','anticipo','apartar','apartarla','deposito','depositar','a que hora','que dia','nos vemos','le mando la ubicacion','te mando la ubicacion','firmamos','firmar','la mitad','pasa por','pase por'];
+const SYN=dict({casa:'propiedad, vivienda, hogar',casas:'propiedades, viviendas',cuarto:'recámara, habitación',cuartos:'recámaras, habitaciones',grande:'amplio, espacioso, generoso',grandes:'amplios, espaciosos',bonito:'atractivo, acogedor, iluminado',bonita:'atractiva, acogedora, iluminada',bonitos:'atractivos, acogedores',bonitas:'atractivas, acogedoras',barato:'accesible, buena oportunidad',barata:'accesible, buena oportunidad',precio:'inversión, valor',zona:'ubicación, sector, fraccionamiento',tiene:'cuenta con, ofrece, incluye',muy:'un adjetivo más fuerte',cosa:'aspecto, detalle, elemento',cosas:'aspectos, detalles',super:'excelente, sumamente',hacer:'realizar, preparar',decir:'comentar, explicar, mencionar',ver:'conocer, visitar, revisar',dar:'ofrecer, brindar',poner:'colocar, instalar',mucho:'bastante, considerable',mucha:'bastante, considerable',lona:'anuncio, impresión',proyecto:'propuesta, diseño',espacio:'área, ambiente',gente:'personas, familias',bien:'excelente, correctamente',entonces:'por eso, así que',tambien:'además, asimismo',pero:'sin embargo',bueno:'excelente, conveniente',buena:'excelente, conveniente'});
+const WALT=dict({'creo que':'le recomiendo','pienso que':'mi recomendación es','a lo mejor':'lo más conveniente es','tal vez':'le propongo',quizas:'le propongo',quiza:'le propongo','no se':'lo confirmo y le aviso','no estoy seguro':'déjeme confirmarlo','no estoy segura':'déjeme confirmarlo','mas o menos':'aproximadamente','igual y':'es posible que',nomas:'solamente','nada mas queria':'le escribo para','un poquito':'un poco','algo asi':'di el dato exacto','o algo':'di el dato exacto','o algo asi':'di el dato exacto',supongo:'estoy seguro de que',perdon:'no pidas perdón de más','disculpe la molestia':'le escribo para','no creo':'lo veo difícil porque','me imagino':'entiendo que','puede que':'es probable que',ojala:'confío en que','si se puede':'claro que se puede'});
+const IALT=dict({guey:'evítalo con clientes',wey:'evítalo con clientes','la neta':'sinceramente',neta:'en serio',chido:'excelente',chida:'excelente',chale:'qué lástima',orale:'de acuerdo','un chorro':'bastante','luego luego':'de inmediato',ahorita:'di la hora exacta','al rato':'di la hora exacta',nel:'no',padre:'atractivo, excelente'});
+const NUMW=new Set('cero uno una un dos tres cuatro cinco seis siete ocho nueve diez once doce cien mil millon millones'.split(' '));
+const tokens=text=>{const out=[],re=/[\p{L}\p{N}]+/gu;let m;while((m=re.exec(text))){out.push({w:m[0],n:norm(m[0]),i:m.index,e:m.index+m[0].length})}return out};
+function analizar(text,secs,o={}){
+  text=String(text||'');
+  const T=tokens(text),n=T.length,mk=new Array(n).fill(''),at=i=>T[i]?T[i].n:'';
+  const C={f:dict(),w:dict(),s:dict(),i:dict(),p:dict(),r:dict(),x:dict()},disp=dict();
+  const add=(k,key,i,L)=>{C[k][key]=(C[k][key]||0)+1;if(!disp[k+key])disp[k+key]=text.slice(T[i].i,T[i+L-1].e).toLowerCase();for(let j=0;j<L;j++)mk[i+j]=k;return L-1};
+  const hit=(i,L)=>{for(const p of L){let ok=true;for(let j=0;j<p.t.length;j++){if(at(i+j)!==p.t[j]){ok=false;break}}if(ok)return p}return null};
+  const proh=new Set((o.prohib||[]).map(norm));
+  let ent=0,p;const muy=[];
+  for(let i=0;i<n;i++){
+    const w=T[i].n;
+    if(proh.has(w)){add('x',w,i,1);continue}
+    if((p=hit(i,FILLP))){i+=add('f',p.s,i,p.t.length);continue}
+    if(w==='este'){const nx=at(i+1),pu=/^\s*[,.…;:!?]/.test(text.slice(T[i].e,T[i].e+3));if(!nx||ESTE_NEXT.has(nx)||pu){add('f','este',i,1);continue}}
+    if(w==='tipo'&&at(i+1)!=='de'&&!TIPO_PREV.has(at(i-1))){add('f','tipo',i,1);continue}
+    if(w==='bueno'&&!BUENO_PREV.has(at(i-1))){add('f','bueno',i,1);continue}
+    if(w==='la'&&at(i+1)==='verdad'&&!VERD_PREV.has(at(i-1))){i+=add('f','la verdad',i,2);continue}
+    if(w==='entonces'&&++ent>2){add('f','entonces',i,1);continue}
+    if((p=hit(i,WEAKP))&&!(p.s==='no se'&&T[i+1].w.toLowerCase()!=='sé')){i+=add('w',p.s,i,p.t.length);continue}
+    if((p=hit(i,INFP))){i+=add('i',p.s,i,p.t.length);continue}
+    if(w==='padre'&&PADRE_PREV.has(at(i-1))){add('i','padre',i,1);continue}
+    if(POORW.has(w)){add('p',w,i,1);continue}
+    if((p=hit(i,STRP))){i+=add('s',p.s,i,p.t.length);continue}
+    if((p=hit(i,PROP))){i+=add('r',p.s,i,p.t.length);continue}
+    if(w==='muy')muy.push(i);
+  }
+  if(muy.length>3)muy.forEach(i=>add('p','muy',i,1));
+  const cnt=dict(),first=dict();
+  for(const t of T){cnt[t.n]=(cnt[t.n]||0)+1;if(!first[t.n])first[t.n]=t.w.toLowerCase()}
+  const rep=[];
+  for(const k in cnt){const c=cnt[k];if(C.f[k]||C.p[k]||C.i[k]||C.x[k])continue;if(SYN[k]){if(c>=3)rep.push({w:first[k],n:c,alt:SYN[k]})}else if(!STOP.has(k)&&k.length>=5&&!/^\d+$/.test(k)&&c>=4&&c/n>=.03)rep.push({w:first[k],n:c,alt:''})}
+  rep.sort((a,b)=>b.n-a.n);rep.splice(4);
+  const ct=T.filter(t=>!STOP.has(t.n)&&t.n.length>=3&&!/^\d+$/.test(t.n)).map(t=>t.n);
+  let r=null;
+  if(ct.length>=8){const W=Math.min(20,ct.length);let s=0,k=0;for(let i=0;i+W<=ct.length;i++){s+=new Set(ct.slice(i,i+W)).size/W;k++}r=s/k}
+  const sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
+  const nf=sum(C.f),nw=sum(C.w),ns=Object.keys(C.s).length,ni=sum(C.i),np=sum(C.p),nx=sum(C.x),nr=Object.keys(C.r).length;
+  let wpm=null;
+  if(secs>=6&&n>=8){wpm=Math.round(n/(secs/60));if((o.typed&&wpm<70)||wpm>320)wpm=null}
+  const sc={};
+  if(n>=5){
+    sc.fluidez=clamp(Math.round(100-nf/n*900),10,100);
+    sc.seguridad=clamp(Math.round(80-nw/n*1200+Math.min(ns,4)*5),15,100);
+    const V=r==null?60:Math.min(ct.length<20?80:100,clamp(40+(r-.6)*200,30,100)),Ds=clamp(30+(ct.length/n-.25)*250,30,100),base=(V+Ds)/2;
+    sc.vocabulario=clamp(Math.round(base+Math.min(nr*4,16)-Math.min(np*4,24)-Math.min(ni*5,20)-nx*10-Math.min(rep.length*3,12)),10,100);
+  }
+  if(wpm!=null)sc.ritmo=wpm>=115&&wpm<=165?100:clamp(Math.round(100-(wpm<115?115-wpm:wpm-165)*1.6),20,100);
+  const N=' '+T.map(t=>t.n).join(' ')+' ',has=L=>L.filter(s=>N.includes(' '+s+' ')).length;
+  const vb={q:Math.max((text.match(/\?/g)||[]).length,has(PREG)),b:has(BENEF),c:has(CIERRE)};
+  if(o.cat==='Ventas'&&n>=5)sc.persuasion=clamp(35+(vb.q?20:0)+(vb.b?20:0)+(vb.c?25:0),0,100);
+  return {T,mk,C,disp,n,rep,wpm,r,sc,vb,nf,nw,ns,ni,np,nx,nr,fpm:wpm!=null?Math.round(nf/(secs/60)*10)/10:null};
+}
+function dicc(target,spoken){
+  const f=s=>tokens(s).filter(t=>!/^\d+$/.test(t.n)&&!NUMW.has(t.n));
+  const A=f(target),a=A.map(t=>t.n),b=f(spoken).map(t=>t.n);
+  if(!a.length)return{acc:0,miss:[],reps:0};
+  const dp=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const hit=new Array(a.length).fill(false);let i=a.length,j=b.length;
+  while(i>0&&j>0){if(a[i-1]===b[j-1]){hit[i-1]=true;i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}
+  return{acc:dp[a.length][b.length]/a.length,miss:[...new Set(A.filter((t,k)=>!hit[k]).map(t=>t.w.toLowerCase()))].slice(0,8),reps:Math.max(1,Math.round(b.length/a.length))};
+}
+/*ANALISIS-FIN*/
+function skillsFrom(a,ai,ex){
+  const s=a.sc,sk={},noPer=ex&&ex.np;
+  if(s.fluidez!=null)sk.fluidez=s.fluidez;
+  if(s.ritmo!=null)sk.ritmo=s.ritmo;
+  if(s.vocabulario!=null)sk.vocabulario=ai&&ai.voc!=null?Math.round((s.vocabulario+ai.voc*10)/2):s.vocabulario;
+  if(s.seguridad!=null)sk.seguridad=ai&&ai.conf!=null?Math.round((s.seguridad+ai.conf*10)/2):s.seguridad;
+  if(ai){const c=[ai.cla,ai.est].filter(x=>x!=null);if(c.length)sk.claridad=Math.round(c.reduce((x,y)=>x+y)/c.length*10);const q=[ai.per,ai.esc].filter(x=>x!=null);if(q.length&&!noPer)sk.persuasion=Math.round(q.reduce((x,y)=>x+y)/q.length*10)}
+  else if(s.persuasion!=null&&!noPer)sk.persuasion=s.persuasion;
+  return sk;
+}
+const overall=sk=>{const v=Object.values(sk||{});return v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):0};
+function cleanAI(o){
+  if(!o||typeof o!=='object'||Array.isArray(o))return null;
+  const n10=v=>{if(v==null||v==='')return null;v=Number(v);return Number.isFinite(v)?clamp(v,0,10):null};
+  const str=(v,m)=>typeof v==='string'?v.trim().slice(0,m):'';
+  const arr=(v,m)=>Array.isArray(v)?v.slice(0,m):[];
+  const r={conf:n10(o.confianza!=null?o.confianza:o.conf),cla:n10(o.claridad!=null?o.claridad:o.cla),est:n10(o.estructura!=null?o.estructura:o.est),voc:n10(o.vocabulario!=null?o.vocabulario:o.voc),per:n10(o.persuasion!=null?o.persuasion:o.per),esc:n10(o.escucha!=null?o.escucha:o.esc),logro:o.logro===true,
+    res:str(o.resumen||o.res,260),bien:arr(o.bien,2).map(x=>str(x,220)).filter(Boolean),
+    mej:arr(o.mejorar||o.mej,3).map(x=>typeof x==='string'?{q:str(x,220),d:''}:{q:str(x&&(x.que||x.q),220),d:str(x&&(x.di||x.d),260)}).filter(x=>x.q||x.d),
+    ver:str(o.version||o.ver,800),pal:arr(o.palabras||o.pal,3).map(x=>({p:str(x&&x.p,40),e:str(x&&(x.ej||x.e),220)})).filter(x=>x.p),
+    clave:str(o.frase_clave||o.clave,320),reto:str(o.reto,260)};
+  if(r.conf==null&&r.cla==null&&!r.res&&!r.mej.length)return null;
+  return r;
+}
+
+/* ---------- datos guardados ---------- */
+const KEY='hablapro.v1';
+const blank=()=>({v:1,days:{},items:[],arch:{xp:0,n:0}});
+function fixD(o){
+  const d=blank();if(!o||typeof o!=='object')return d;
+  if(o.days&&typeof o.days==='object'&&!Array.isArray(o.days))for(const k of Object.keys(o.days)){const x=o.days[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&x&&typeof x==='object')d.days[k]={m:!!x.m,p:!!x.p,q:clamp(+x.q||0,0,10)}}
+  if(Array.isArray(o.items))d.items=o.items.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&Number.isFinite(x.t)).map(x=>{
+    const sk={};if(x.sk&&typeof x.sk==='object')for(const [k] of SKL){const v=x.sk[k];if(v!=null&&Number.isFinite(+v))sk[k]=clamp(Math.round(+v),0,100)}
+    const num=v=>v==null||!Number.isFinite(+v)?null:+v;
+    const it={id:x.id.slice(0,40),t:x.t,tipo:String(x.tipo||'ej'),ex:String(x.ex||''),tit:String(x.tit||''),sit:String(x.sit||''),sk,score:clamp(Math.round(+x.score||0),0,100),xp:clamp(Math.round(+x.xp||0),0,100),secs:num(x.secs),words:num(x.words),wpm:num(x.wpm),fpm:num(x.fpm),acc:num(x.acc),pb:num(x.pb)};
+    if(typeof x.txt==='string')it.txt=x.txt.slice(0,2500);
+    if(Array.isArray(x.miss))it.miss=x.miss.filter(w=>typeof w==='string').slice(0,8);
+    if(x.ai&&typeof x.ai==='object'){const a=cleanAI(x.ai);if(a)it.ai=a}
+    return it});
+  if(o.arch&&typeof o.arch==='object'){d.arch.xp=Math.max(0,+o.arch.xp||0);d.arch.n=Math.max(0,+o.arch.n||0)}
+  return d;
+}
+function mergeD(a,b){
+  const m=new Map();
+  for(const it of [...a.items,...b.items]){const o=m.get(it.id);if(!o)m.set(it.id,it);else if((it.ai&&!o.ai)||(it.txt&&!o.txt))m.set(it.id,Object.assign({},o,it))}
+  const days={...a.days};
+  for(const k of Object.keys(b.days)){const x=days[k]||{},y=b.days[k];days[k]={m:!!(x.m||y.m),p:!!(x.p||y.p),q:Math.max(+x.q||0,+y.q||0)}}
+  return{v:1,days,items:[...m.values()].sort((p,q)=>p.t-q.t),arch:{xp:Math.max(a.arch.xp,b.arch.xp),n:Math.max(a.arch.n,b.arch.n)}};
+}
+function compact(){
+  D.items.sort((a,b)=>a.t-b.t);
+  const n=D.items.length;
+  for(let i=0;i<n-25;i++){const it=D.items[i];delete it.txt;delete it.ai;delete it.miss}
+  if(n>600)for(const it of D.items.splice(0,n-600)){D.arch.xp+=it.xp||0;D.arch.n++}
+  const ks=Object.keys(D.days).sort();
+  while(ks.length>200){const k=ks.shift(),d=D.days[k];D.arch.xp+=(d.m?10:0)+(d.p?5:0)+(+d.q||0);delete D.days[k]}
+}
+let D=blank();
+try{const s=localStorage.getItem(KEY);if(s)D=fixD(JSON.parse(s))}catch(e){}
+let VOZ=true;try{VOZ=localStorage.getItem('hablapro.voz')!=='0'}catch(e){}
+const CL={ref:null,st:'local'};
+let wBusy=false,wAgain=false;
+async function persist(){
+  compact();
+  try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
+  if(!CL.ref)return;
+  if(wBusy){wAgain=true;return}
+  wBusy=true;
+  try{await CL.ref.set(JSON.parse(JSON.stringify(D)));CL.st='cloud'}catch(e){CL.st='error'}
+  wBusy=false;
+  if(wAgain){wAgain=false;persist()}
+}
+
+/* ---------- estado ---------- */
+let AI=null,AIst='pending',TTS=null,CUR='hoy',SES=null,SIM=null,LIBF='Todos',APT='tec',QZ=null,HOYPLAN=[],chartRO=null,toT=null;
+const V={D:null,cur:null,lang:'es-MX',denied:false};
+const ST=new Map(),ERR=new Map();
+const day=()=>dkey();
+const dayIdx=(d=new Date())=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,0,1))/864e5);
+const wordOfDay=()=>{const n=WORDS.length;return WORDS[((dayIdx()%n)+n)%n]};
+const mission=()=>MIS[hash('m'+day())%MIS.length];
+const todayItems=()=>{const k=day();return D.items.filter(i=>dkey(new Date(i.t))===k)};
+const bestOf=(ex,skip)=>D.items.reduce((m,i)=>i.ex===ex&&i.id!==skip?Math.max(m,i.score||0):m,0);
+function totalXP(){let x=D.arch.xp||0;for(const it of D.items)x+=it.xp||0;for(const k of Object.keys(D.days)){const d=D.days[k];x+=(d.m?10:0)+(d.p?5:0)+(+d.q||0)}return x}
+function level(x){let i=0;while(i<LV.length-1&&x>=LV[i+1][1])i++;const nx=LV[i+1]?LV[i+1][1]:null;return{i,n:LV[i][0],next:nx,pct:nx?Math.round((x-LV[i][1])/(nx-LV[i][1])*100):100}}
+function xpFor(it){if(it.tipo==='sim')return 20+Math.round(it.score/10)+(it.ai&&it.ai.logro?10:0);return 10+Math.round(it.score/10)+(it.pb>0&&it.score>it.pb?5:0)}
+function streak(){
+  const act=new Set(D.items.map(i=>dkey(new Date(i.t))));
+  for(const k of Object.keys(D.days)){const d=D.days[k];if(d.m||d.p||d.q)act.add(k)}
+  const d=new Date();let cur=0;if(!act.has(dkey(d)))d.setDate(d.getDate()-1);
+  while(act.has(dkey(d))){cur++;d.setDate(d.getDate()-1)}
+  let best=0,run=0,prev=null;
+  for(const k of [...act].sort()){const t=new Date(k+'T12:00:00');run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t}
+  return{cur,best,today:act.has(day()),act};
+}
+function skillAvg(n=10){const out={};for(const [k] of SKL){const v=D.items.filter(i=>i.sk&&i.sk[k]!=null).slice(-n).map(i=>i.sk[k]);if(v.length)out[k]={avg:Math.round(v.reduce((a,b)=>a+b)/v.length),n:v.length}}return out}
+function weakest(){const a=skillAvg();let w=null;for(const k in a)if(!w||a[k].avg<a[w].avg)w=k;return w?Object.assign({k:w},a[w]):null}
+function plan(dk){
+  return SLOTS.map((s,i)=>{
+    const r=rng(hash('plan'+dk+i));
+    if(s.sim&&AIst!=='no'){const sc=pick(SC,r);return{h:s.h,lab:s.lab,i,kind:'sim',id:sc.id,tit:sc.tit,sub:'Meta: '+sc.meta}}
+    const ex=EXM[pick(s.pool,r)],sit=ex.id==='palabra'?'':pick(ex.vars,r);
+    return{h:s.h,lab:s.sim?'Presentar':s.lab,i,kind:'ex',id:ex.id,tit:ex.tit,sit,sub:ex.id==='palabra'?'Palabra: '+wordOfDay().p:sit};
+  });
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>t.classList.remove('on'),2600)}
+const waveBars=(n,seed)=>{const r=rng(seed);let h='';for(let k=0;k<n;k++)h+='<i style="--d:'+k+';--h:'+Math.round(28+r()*72)+'%"></i>';return h};
+function anim(root){requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('[data-w]',root).forEach(b=>b.style.width=b.dataset.w+'%');$$('.ga',root).forEach(p=>p.style.strokeDashoffset=p.dataset.off);$$('.gn',root).forEach(g=>g.style.transform='rotate('+g.dataset.rot+'deg)')}))}
+
+/* ---------- voz: dictado o teclado ---------- */
+function voiceBox(root,opt){
+  const mic=$('.mic',root),area=$('textarea',root),live=$('.livep',root),ost=$('.ost',root),tt=$('.tt',root),bar=$('.tbar b',root),hint=$('.vhint',root),tg=$('.tg',root);
+  const o={root,area,total:0,t0:0,t1:0,listening:false,typing:true,force:false,dead:false};
+  o.seen=()=>{const n=performance.now();if(!o.t0)o.t0=n;o.t1=n};
+  o.close=()=>{if(o.t0){o.total+=o.t1-o.t0;o.t0=0}};
+  o.secs=()=>(o.total+(o.t0?o.t1-o.t0:0))/1000;
+  o.partial=t=>{live.textContent=t||'';if(t)o.seen()};
+  o.final=t=>{if(!t)return;let s=String(t);if(!area.value.trim())s=s.replace(/^\s+/,'');area.value+=s;live.textContent='';o.seen();area.scrollTop=area.scrollHeight};
+  o.ui=s=>{const on=s==='listening'||s==='starting'||s==='finishing';root.classList.toggle('live',s==='listening');ost.textContent=({starting:'Conectando…',listening:'Escuchando',finishing:'Terminando…'})[s]||'Listo';mic.innerHTML=on?I.stop:I.mic;mic.setAttribute('aria-label',on?'Pausar':(o.typing?'Escribir o dictar con el teclado':'Hablar'));area.readOnly=on};
+  o.state=(s,r)=>{if(o.dead)return;o.ui(s);if(s==='listening')o.listening=true;
+    if(s==='idle'){o.listening=false;o.close();live.textContent='';
+      if(r==='not_granted'){V.denied=true;toast('Falta el permiso del micrófono.');o.mode()}
+      else if(r==='unavailable'){if(V.lang){V.lang=null;toast('Toca otra vez para hablar')}else{V.denied=true;o.mode()}}
+      else if(r==='hidden')toast('Se pausó. Toca el botón para seguir.');
+      else if(r==='rate_limited')toast('Espera un momento y vuelve a intentar.');
+      else if(r==='upstream_error')toast('Falló el dictado. Intenta otra vez.');}};
+  o.mode=()=>{if(o.dead)return;o.typing=!V.D||V.denied||o.force;root.classList.toggle('kb',o.typing);
+    hint.innerHTML=o.typing&&V.denied?micHelp():o.typing?(IOS?'Toca el botón rojo y luego el <b>micrófono del teclado</b>. Habla normal: el texto aparece solo y tu coach te califica.':'Toca el cuadro y dicta con tu teclado (tecla Windows + H) o escribe.'):'Toca el botón rojo y habla. La primera vez te pide permiso del micrófono: dale <b>Permitir</b>. Tócalo otra vez para pausar.';
+    area.placeholder=o.typing?'Toca aquí y dicta…':'Aquí aparece lo que dices…';
+    tg.hidden=!(V.D&&!V.denied);tg.textContent=o.force?'Usar dictado':'Usar teclado';o.ui('idle')};
+  mic.addEventListener('click',()=>{
+    if(o.typing){area.focus();root.classList.add('tipon');return}
+    if(V.cur===o&&V.D.active()){V.D.stop().catch(()=>{});return}
+    V.cur=o;
+    const pr=V.lang?V.D.start({language:V.lang}):V.D.start();
+    pr.catch(e=>{const c=e&&e.code;
+      if(c==='unavailable'&&V.lang){V.lang=null;toast('Toca otra vez para hablar')}
+      else if(c==='unavailable'||c==='not_granted'){V.denied=true;toast(c==='not_granted'?'Falta el permiso del micrófono.':'El micrófono directo no funciona aquí.');o.mode()}
+      else if(c==='rate_limited')toast('Espera un momento y vuelve a intentar.');
+      else if(c==='no_gesture')toast('Toca otra vez el botón.');
+      else if(c==='upstream_error')toast('Falló el dictado. Intenta otra vez.');
+      if(!o.dead&&!(V.D&&V.D.active()))o.ui('idle')});
+  });
+  tg.addEventListener('click',async()=>{await o.stop();o.force=!o.force;o.mode()});
+  area.addEventListener('input',()=>{if(o.listening)return;o.seen();if(o.typing&&!o.dead){root.classList.remove('tipon');root.classList.add('live');ost.textContent='Escuchando';clearTimeout(o.lt);o.lt=setTimeout(()=>{if(!o.dead){root.classList.remove('live');ost.textContent='Listo'}},1600)}});
+  area.addEventListener('focus',()=>{if(o.typing&&!area.value.trim())root.classList.add('tipon')});
+  area.addEventListener('blur',()=>root.classList.remove('tipon'));
+  o.tick=setInterval(()=>{const s=o.listening&&o.t0?(o.total+performance.now()-o.t0)/1000:o.secs();tt.textContent=fmtT(s);if(bar){bar.style.width=Math.min(100,s/opt.dur*100)+'%';bar.style.background=s>opt.dur?'var(--mid)':'var(--ink)'}},300);
+  o.stop=async()=>{if(V.D&&V.cur===o&&V.D.active()){try{await V.D.stop()}catch(e){}}o.close();o.listening=false;if(!o.dead)o.ui('idle')};
+  o.destroy=()=>{o.dead=true;clearInterval(o.tick);if(V.cur===o){if(V.D&&V.D.active())V.D.stop().catch(()=>{});V.cur=null}};
+  o.reset=()=>{area.value='';live.textContent='';o.total=0;o.t0=0;o.t1=0};
+  o.mode();
+  return o;
+}
+function boothHTML(dur,label,sim){
+  return '<section class="booth vbox'+(sim?' sim':'')+'"><div class="row sb"><span class="onair"><i></i><span class="ost">Listo</span></span><span class="tm"><b class="tt">0:00</b>'+(sim?'':' de '+fmtT(dur))+'</span></div>'
+  +'<div class="mrow"><button class="mic" type="button">'+I.mic+'</button><div class="wave" aria-hidden="true">'+waveBars(sim?40:64,7)+'</div></div>'
+  +(sim?'':'<div class="tbar"><b></b></div>')
+  +'<p class="vhint mut sm"></p><p class="kbtip">'+I.mic+'<span>Ahora toca el <b>micrófono del teclado</b> y habla. Lo que digas aparece aquí.</span></p><textarea class="tx" rows="'+(sim?3:6)+'" aria-label="Lo que dices"></textarea><p class="livep" aria-live="polite"></p><details class="kbg"><summary>¿No ves el micrófono en tu teclado?</summary><ol>'+KBG+'</ol></details>'
+  +'<div class="row"><button class="btn pri" type="button" data-act="'+(sim?'send':'fin')+'">'+label+'</button>'+(sim?'<button class="btn ghost" type="button" data-act="simeval">Terminar y evaluar</button>':'<button class="btn ghost" type="button" data-act="borrar">Borrar</button>')+'<button class="linkb tg" type="button" hidden></button></div></section>';
+}
+
+/* ---------- piezas de resultados ---------- */
+function gaugeHTML(v){
+  const L=Math.PI*80;let t='';
+  for(let k=0;k<=20;k++){const a=Math.PI*(1-k/20),r1=k%2?90:86,r2=96;t+='<line x1="'+(100+r1*Math.cos(a)).toFixed(1)+'" y1="'+(104-r1*Math.sin(a)).toFixed(1)+'" x2="'+(100+r2*Math.cos(a)).toFixed(1)+'" y2="'+(104-r2*Math.sin(a)).toFixed(1)+'" stroke="'+(k>=17?'var(--ok)':'var(--mut)')+'" stroke-width="'+(k%2?1:2)+'"/>'}
+  return '<div class="gauge"><svg viewBox="0 0 200 112" role="img" aria-label="Calificación '+v+' de 100">'+t
+  +'<path d="M20 104 A80 80 0 0 1 180 104" fill="none" stroke="var(--s3)" stroke-width="12" stroke-linecap="round"/>'
+  +'<path class="ga" d="M20 104 A80 80 0 0 1 180 104" fill="none" stroke="'+tier(v)+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+L.toFixed(1)+'" stroke-dashoffset="'+L.toFixed(1)+'" data-off="'+(L*(1-v/100)).toFixed(1)+'"/>'
+  +'<g class="gn" data-rot="'+(v/100*180-90).toFixed(1)+'"><line x1="100" y1="104" x2="100" y2="42" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="104" r="7" fill="var(--ink)"/></svg>'
+  +'<div class="num"><b>'+v+'</b><span style="color:'+tier(v)+'">'+tierTxt(v)+'</span></div></div>';
+}
+function hl(text,a){
+  const T=a.T,mk=a.mk;let out='',pos=0;
+  for(let i=0;i<T.length;i++){if(!mk[i])continue;let j=i;while(j+1<T.length&&mk[j+1]===mk[i]&&/^\s+$/.test(text.slice(T[j].e,T[j+1].i)))j++;
+    out+=esc(text.slice(pos,T[i].i))+'<mark class="m'+mk[i]+'">'+esc(text.slice(T[i].i,T[j].e))+'</mark>';pos=T[j].e;i=j}
+  return out+esc(text.slice(pos));
+}
+function coachHTML(it,st){
+  const hd='<div class="ch"><span class="cav">'+I.spark+'</span><div><h3>Tu coach</h3><p class="mut sm">Evaluación con IA</p></div></div>';
+  if(st==='pending')return '<section class="card coach">'+hd+'<div class="shim"><i></i><i></i><i style="width:60%"></i></div><p class="mut sm">Analizando lo que dijiste. Puede tardar hasta 30 segundos.</p>'+(SES&&SES.it===it?'<button class="btn ghost" data-act="aistop">Cancelar</button>':'')+'</section>';
+  if(st==='off')return '<section class="card coach">'+hd+'<p class="mut">Arriba ya tienes tu evaluación automática. Para que la IA te diga exactamente qué cambiar, toca <b>Evaluar en Claude</b>: se copia todo y se abre Claude (gratis con tu cuenta). Si quieres la evaluación aquí mismo, pon tu clave en Ajustes.</p><div class="row"><button class="btn pri" data-act="handoff" data-id="'+esc(it.id)+'">'+I.spark+'Evaluar en Claude</button><button class="btn ghost" data-act="ajustes">Ajustes</button></div></section>';
+  if(st==='error')return '<section class="card coach">'+hd+'<p>'+esc(ERR.get(it.id)||'No se pudo obtener la evaluación.')+'</p><button class="btn" data-act="handoff" data-id="'+esc(it.id)+'">'+I.spark+'Evaluar en Claude</button>'+(it.tipo==='sim'?(SIM&&SIM.res===it?'<button class="btn" data-act="simretryeval">Reintentar</button>':''):(SES&&SES.it===it?'<button class="btn" data-act="airetry">Reintentar</button>':''))+'</section>';
+  const a=it.ai;if(!a)return '';
+  let h='<section class="card coach">'+hd;
+  if(TTS&&(a.res||a.mej.length))h+='<button class="btn ghost" data-act="coachsay" data-id="'+esc(it.id)+'" style="justify-self:start">'+I.spk+'Escuchar a tu coach</button>';
+  if(a.res)h+='<p class="lead">'+esc(a.res)+'</p>';
+  if(it.tipo==='sim')h+='<p><span class="chip '+(a.logro?'okc':'no')+'">'+(a.logro?I.check+'Lograste la meta':'Todavía no lograste la meta')+'</span></p>';
+  if(a.bien.length)h+='<div><h4>Lo que hiciste bien</h4><ul class="li ok">'+a.bien.map(b=>'<li>'+I.check+'<span>'+esc(b)+'</span></li>').join('')+'</ul></div>';
+  if(a.mej.length)h+='<div><h4>Mejora esto</h4><ul class="li mj">'+a.mej.map(m=>'<li>'+I.arrow+'<div>'+esc(m.q)+(m.d?'<q>'+esc(m.d)+'</q>':'')+'</div></li>').join('')+'</ul></div>';
+  if(a.ver)h+='<div><h4>Así sonaría mejor</h4><blockquote>'+esc(a.ver)+'</blockquote></div>';
+  if(a.clave)h+='<div><h4>La frase que te hubiera funcionado</h4><blockquote>'+esc(a.clave)+'</blockquote></div>';
+  if(a.pal.length)h+='<div><h4>Palabras para tu vocabulario</h4><div class="dg">'+a.pal.map(p=>'<p><b>'+esc(p.p)+'</b><span class="mut">: '+esc(p.e)+'</span></p>').join('')+'</div></div>';
+  if(a.reto)h+='<div class="reto"><b>Tu siguiente reto</b><p>'+esc(a.reto)+'</p></div>';
+  return h+'</section>';
+}
+function detailsHTML(it,a,ex){
+  const g=[];
+  const chips=(k,alt)=>Object.entries(a.C[k]).sort((x,y)=>y[1]-x[1]).map(([key,n])=>{const al=alt&&alt[key];return '<span class="chip '+k+'">'+esc(a.disp[k+key]||key)+(n>1?' ×'+n:'')+(al?' <span class="mut">→ '+esc(al)+'</span>':'')+'</span>'}).join('');
+  if(it.tipo==='diccion'){
+    g.push('<div><h4>Dicción</h4><p>'+(it.acc>=90?'Se entendió casi todo. Ahora hazlo más rápido.':it.acc>=70?'Se entendió bien; falta marcar algunas palabras.':'Varias palabras no se entendieron. Ve más lento y abre más la boca.')+'</p></div>');
+    if(it.miss&&it.miss.length)g.push('<div><h4>Palabras que no se entendieron</h4><div class="row">'+it.miss.map(w=>'<span class="chip no">'+esc(w)+'</span>').join('')+'</div></div>');
+  }else{
+    g.push('<div><h4>Muletillas</h4>'+(a.nf?'<div class="row">'+chips('f')+'</div><p class="mut sm" style="margin-top:6px">Cámbialas por una pausa de un segundo.</p>':'<p class="okt">Cero muletillas. Así se hace.</p>')+'</div>');
+    if(a.nw)g.push('<div><h4>Frases débiles</h4><div class="row">'+chips('w',WALT)+'</div></div>');
+    if(a.ni||a.np)g.push('<div><h4>Palabras informales o pobres</h4><div class="row">'+chips('i',IALT)+chips('p',SYN)+'</div></div>');
+    if(a.nx)g.push('<div><h4>Palabras prohibidas que dijiste</h4><div class="row">'+chips('x')+'</div></div>');
+    if(a.rep.length)g.push('<div><h4>Repetiste</h4><div class="row">'+a.rep.map(r=>'<span class="chip">'+esc(r.w)+' ×'+r.n+(r.alt?' <span class="mut">→ '+esc(r.alt)+'</span>':'')+'</span>').join('')+'</div></div>');
+    if(a.ns||a.nr)g.push('<div><h4>Bien usadas</h4><div class="row">'+chips('s')+chips('r')+'</div></div>');
+    if((ex&&ex.cat==='Ventas')||it.tipo==='sim')g.push('<div><h4>Checklist de venta</h4><ul class="cl">'+[['Hiciste preguntas',a.vb.q],['Hablaste de beneficios',a.vb.b],['Cerraste con una acción concreta',a.vb.c]].map(([t,v])=>'<li class="'+(v?'y':'n')+'">'+(v?I.check:I.x)+'<span>'+t+'</span></li>').join('')+'</ul></div>');
+  }
+  return '<section class="card"><h3>Detalles</h3><div class="dg">'+g.join('')+'</div></section>';
+}
+function resHTML(it,a,ex){
+  const st=ST.get(it.id)||'done',hasT=!!it.txt;
+  const notes={fluidez:a.nf?pl(a.nf,'muletilla','muletillas'):'Sin muletillas',ritmo:it.wpm?it.wpm+' palabras por minuto; ideal de 115 a 165':'',vocabulario:pl(a.nr,'palabra pro','palabras pro')+', '+pl(a.rep.length,'repetida','repetidas'),seguridad:pl(a.nw,'frase débil','frases débiles')+', '+pl(a.ns,'firme','firmes'),claridad:'Según tu coach',persuasion:it.ai?'Según tu coach':'Preguntas, beneficios y cierre',diccion:it.acc!=null?it.acc+'% se entendió':''};
+  const rows=SKL.filter(([k])=>it.sk&&it.sk[k]!=null).map(([k,l])=>'<div class="sk"><span><b>'+l+'</b>'+(hasT&&notes[k]?'<small>'+esc(notes[k])+'</small>':'')+'</span><span class="bar"><b data-w="'+it.sk[k]+'" style="background:'+tier(it.sk[k])+'"></b></span><span class="v">'+it.sk[k]+'</span></div>').join('');
+  let h='<section class="card"><div class="resg">'+gaugeHTML(it.score)+'<div class="sks">'+rows+(st==='pending'?'<div class="sk"><span><b>Claridad y persuasión</b><small>Tu coach está evaluando</small></span><span class="bar"><b class="shimb"></b></span><span class="v">…</span></div>':'')+'</div></div>'
+  +'<div class="row">'+(it.xp?'<span class="chip">'+I.star+'+'+it.xp+' XP</span>':'')+(it.pb>0&&it.score>it.pb?'<span class="chip okc">Nuevo récord personal</span>':'')+(it.secs?'<span class="chip">'+fmtT(it.secs)+' hablando</span>':'')+(it.words?'<span class="chip">'+it.words+' palabras</span>':'')+'</div></section>';
+  if(it.tipo!=='diccion')h+=coachHTML(it,st);
+  if(hasT)h+=detailsHTML(it,a,ex);
+  if(hasT)h+='<details class="card tr"><summary><b>Lo que dijiste</b>'+I.chev+'</summary><p class="legend sm"><mark class="mf">muletilla</mark><mark class="mw">frase débil</mark><mark class="mp">palabra pobre</mark><mark class="mr">palabra pro</mark></p><p class="trx">'+hl(it.txt,a)+'</p></details>';
+  return h;
+}
+
+/* ---------- vistas ---------- */
+function rHoy(){
+  const v=$('#v-hoy'),now=new Date(),dk=dkey(now),PL=plan(dk),its=todayItems();HOYPLAN=PL;
+  const done=s=>its.some(x=>x.ex===(s.kind==='sim'?'sim:'+s.id:s.id));
+  const cur=PL.find(s=>!done(s)),dd=D.days[dk]||{},w=wordOfDay(),xp=totalXP(),lv=level(xp),st=streak(),wk=weakest();
+  const nd=PL.filter(done).length+(dd.m?1:0)+(dd.p?1:0),nt=PL.length+2;
+  let hero;
+  if(cur){const ex=cur.kind==='ex'?EXM[cur.id]:null;
+    hero='<div class="row sb"><span class="onair"><i></i>Al aire</span><span class="mut sm">Reto de ahora, '+esc(cur.h)+'</span></div><div class="herog"><button class="mic" data-plan="'+cur.i+'" aria-label="Empezar: '+esc(cur.tit)+'">'+I.mic+'</button><div><h2>'+esc(cur.tit)+'</h2><p class="mut">'+esc(cur.sub)+'</p><p class="tag" style="margin-top:6px">'+esc(cur.kind==='sim'?'Cliente simulado':ex.cat)+'</p></div></div>';
+  }else{const k=wk?WEAKEX[wk.k]:'sorpresa';
+    hero='<div class="row sb"><span class="onair"><i></i>Al aire</span><span class="mut sm">Plan completo</span></div><div class="herog"><button class="mic" data-ex="'+k+'" aria-label="Práctica extra">'+I.mic+'</button><div><h2>Ya cumpliste tu plan de hoy</h2><p class="mut">'+(wk?'Práctica extra para tu punto débil: '+esc(SKN[wk.k].toLowerCase())+'.':'Haz un tema sorpresa para seguir sumando.')+'</p></div></div>';}
+  v.innerHTML='<header class="hd"><div><h1>Hola, Bryan</h1><p class="mut">'+DIAS[now.getDay()]+' '+now.getDate()+' de '+MES[now.getMonth()]+'</p></div><div class="row"><span class="chip">'+I.flame+pl(st.cur,'día seguido','días seguidos')+'</span><span class="chip">'+I.star+'Nivel '+(lv.i+1)+': '+lv.n+'</span></div></header>'
+  +installHTML()+'<div class="hoy"><div class="stack"><section class="booth">'+hero+'<div class="wave" aria-hidden="true">'+waveBars(72,hash(dk))+'</div>'
+  +'<div class="xp"><div class="row sb sm"><span>'+(lv.next?'Te faltan '+(lv.next-xp)+' XP para el nivel '+(lv.i+2):'Nivel máximo')+'</span><span class="mut">'+xp+' XP</span></div><div class="bar"><b style="width:'+lv.pct+'%;background:var(--rec2)"></b></div></div>'
+  +(D.items.length?'':'<p class="mut sm how">Toca el botón rojo, habla y tu coach te califica. Repite, mejora y sube de nivel.</p>')+'</section>'
+  +'<section class="card wd"><div class="row sb"><h3>Palabra del día</h3><span class="chip">'+esc(w.c)+'</span></div><b class="w">'+esc(w.p)+'</b><p>'+esc(w.d)+'</p><p class="mut">“'+esc(w.e)+'”</p><div class="row"><button class="btn" data-ex="palabra">'+I.mic+'Practicar con ella</button><button class="btn ghost'+(dd.p?' okb':'')+'" data-act="pal">'+(dd.p?I.check+'La usé hoy':'La usé hoy, +5 XP')+'</button></div></section></div>'+'<div class="stack"><section class="card"><div class="row sb"><h3>Plan de hoy</h3><span class="mut sm">'+nd+' de '+nt+' completados</span></div><div class="bar thin"><b style="width:'+Math.round(nd/nt*100)+'%;background:var(--ok)"></b></div><div class="plan">'
+  +PL.map(s=>'<button class="pl'+(done(s)?' done':'')+'" data-plan="'+s.i+'"><span class="h">'+esc(s.h)+'</span><span class="t"><b>'+esc(s.lab)+': '+esc(s.tit)+'</b><span class="mut sm">'+esc(s.sub)+'</span></span><span class="ck">'+(done(s)?I.check:'')+'</span></button>').join('')+'</div></section><section class="card"><div class="row sb"><h3>Misión en la vida real</h3><span class="chip">+10 XP</span></div><p class="big">'+esc(mission())+'</p><button class="btn'+(dd.m?' okb':'')+'" data-act="mision">'+(dd.m?I.check+'Hecha':'Ya la hice')+'</button></section></div></div>';
+}
+function rPract(){
+  if(SES){rSes();return}
+  const v=$('#v-practicar'),wk=weakest(),cats=['Todos','Confianza','Ventas','Vocabulario','Presentar','Dicción','Video'];
+  const list=EX.filter(e=>LIBF==='Todos'||e.cat===LIBF);
+  v.innerHTML='<header class="hd"><div><h1>Practicar</h1><p class="mut">Elige un ejercicio, habla y recibe tu calificación.</p></div></header>'
+  +(wk&&wk.n>=2?'<section class="card weak"><div><h3>Tu punto a trabajar: '+esc(SKN[wk.k].toLowerCase())+'</h3><p class="mut sm">Promedio de '+wk.avg+' en tus últimas sesiones.</p></div><button class="btn pri" data-ex="'+WEAKEX[wk.k]+'">'+I.mic+esc(EXM[WEAKEX[wk.k]].tit)+'</button></section>':'')
+  +'<div class="row" role="group" aria-label="Filtrar ejercicios">'+cats.map(c=>'<button class="chip'+(c===LIBF?' on':'')+'" data-f="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
+  +'<div class="lib">'+list.map(e=>{const b=bestOf(e.id);return '<button class="exc" data-ex="'+e.id+'"><b>'+esc(e.tit)+'</b><span class="mut sm ins">'+esc(e.ins)+'</span><span class="row sm"><span class="tag">'+esc(e.cat)+'</span><span class="mut">'+e.dur+' s</span>'+(b?'<span>Tu mejor: <b style="color:'+tier(b)+'">'+b+'</b></span>':'')+'</span></button>'}).join('')+'</div>';
+}
+function rSes(){
+  const v=$('#v-practicar'),ex=SES.ex,w=wordOfDay(),dic=ex.type==='diccion';
+  const sitTxt=ex.id==='palabra'?w.p+': '+w.d:SES.sit;
+  v.innerHTML='<button class="back" data-act="libback">'+I.back+'Ejercicios</button><div class="ses"><div class="stack">'
+  +'<div><h1>'+esc(ex.tit)+'</h1><div class="row" style="margin-top:10px"><span class="chip">'+esc(ex.cat)+'</span><span class="chip">'+ex.dur+' segundos</span></div></div>'
+  +'<div class="card sit"><p class="mut sm">'+(dic?'Léelo en voz alta':ex.id==='palabra'?'Palabra del día':'Situación')+'</p><p class="big">'+esc(sitTxt)+'</p>'+(ex.id==='palabra'?'<p class="mut sm">“'+esc(w.e)+'”</p>':'')+(ex.id==='pitch'||ex.id==='cara'?'<p class="mut sm">Datos de práctica.</p>':'')+'</div>'
+  +'<p>'+esc(ex.ins)+'</p><p class="tip">'+I.spark+'<span>'+esc(ex.tip)+'</span></p>'
+  +(ex.prohib?'<div class="row">'+['bonito','padre','grande','cosa','muy','chido'].map(p=>'<span class="chip no">'+p+'</span>').join('')+'</div>':'')
+  +(ex.vars.length>1?'<button class="btn ghost" data-act="otra" style="justify-self:start">Otra situación</button>':'')
+  +'</div><div id="sbox" class="stack"></div></div>';
+  if(SES.it)paintRes();else paintBooth();
+}
+function paintBooth(){
+  const box=$('#sbox');if(!box)return;
+  const prev=SES.vb?{t:SES.vb.area.value,s:SES.vb.secs()}:null;
+  if(SES.vb)SES.vb.destroy();
+  box.innerHTML=boothHTML(SES.ex.dur,'Terminar y evaluar',false);
+  SES.vb=voiceBox($('.booth',box),{dur:SES.ex.dur});
+  if(prev&&prev.t){SES.vb.area.value=prev.t;SES.vb.total=prev.s*1000}
+}
+function paintRes(){
+  const box=$('#sbox');if(!box||!SES||!SES.it)return;
+  const it=SES.it,a=SES.a||analizar(it.txt||'',it.secs||0,{prohib:SES.ex.prohib,cat:SES.ex.cat});
+  box.innerHTML=resHTML(it,a,SES.ex)+'<div class="row"><button class="btn pri" data-act="rep">'+I.mic+'Repetir y mejorar</button>'+(SES.ex.vars.length>1?'<button class="btn" data-act="otra">Otra situación</button>':'')+'<button class="btn ghost" data-act="libback">Otro ejercicio</button></div>';
+  anim(box);
+}
+function openEx(id,sit){
+  const ex=EXM[id];if(!ex)return;
+  if(SES){if(SES.vb)SES.vb.destroy();if(SES.ctl)SES.ctl.abort()}
+  SES={ex,sit:sit!=null?sit:(ex.vars.length?pick(ex.vars):''),it:null,a:null,vb:null};
+  go('practicar',true);
+}
+async function finishEx(){
+  if(!SES||!SES.vb||SES.busy)return;
+  const S=SES;S.busy=true;await S.vb.stop();S.busy=false;
+  if(SES!==S||!S.vb)return;
+  const ex=S.ex,txt=S.vb.area.value.trim().slice(0,2500),secs=S.vb.secs();
+  if(tokens(txt).length<5){toast(ex.type==='diccion'?'Léelo completo en voz alta.':'Habla un poco más para poder evaluarte.');return}
+  const a=analizar(txt,secs,{typed:S.vb.typing,prohib:ex.prohib,cat:ex.cat});
+  const it={id:uid(),t:Date.now(),tipo:ex.type==='diccion'?'diccion':'ej',ex:ex.id,tit:ex.tit,sit:String(ex.id==='palabra'?wordOfDay().p:S.sit).slice(0,300),secs:Math.round(secs),words:a.n,wpm:a.wpm,fpm:a.fpm,txt,pb:bestOf(ex.id)};
+  if(ex.type==='diccion'){const d=dicc(S.sit,txt);it.acc=Math.round(d.acc*100);it.miss=d.miss;it.sk={diccion:it.acc};if(a.sc.ritmo!=null)it.sk.ritmo=a.sc.ritmo}
+  else it.sk=skillsFrom(a,null,ex);
+  it.score=overall(it.sk);it.xp=xpFor(it);
+  S.vb.destroy();S.vb=null;
+  D.items.push(it);persist();
+  S.it=it;S.a=a;
+  if(ex.type!=='diccion')ST.set(it.id,AIst==='no'?'off':'pending');
+  paintRes();toast('+'+it.xp+' XP');
+  const top=$('#sbox');if(top)top.scrollIntoView({behavior:'smooth',block:'start'});
+  if(ex.type!=='diccion'&&AIst!=='no')runCoach(it,a,ex);
+}
+const DEAD=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
+const errMsg=c=>c==='bad_key'?'Tu clave de Claude no funciona. Revísala en Ajustes.':c==='no_credit'?'Tu cuenta de la API de Claude no tiene saldo.':c==='bad_model'?'Ese modelo no está disponible con tu clave. Cambia el modelo en Ajustes.':c==='rate_limited'?'Llegaste al límite de uso por ahora. Intenta más tarde.':c==='invalid_json'?'La respuesta llegó incompleta. Toca Reintentar.':c==='refused'?'Tu coach no pudo evaluar este texto. Intenta con otro.':'No se pudo conectar con tu coach. Toca Reintentar.';
+function coachPrompt(ex,it,a){
+  const w=wordOfDay(),fl=Object.entries(a.C.f).map(([k,n])=>(a.disp['f'+k]||k)+' ×'+n).join(', ')||'ninguna';
+  const extra=ex.id==='palabra'?'\nPalabra del día: "'+w.p+'" ('+w.d+'). Revisa si la usó bien y de forma natural.':ex.prohib?'\nPalabras prohibidas: bonito, padre, grande, cosa, muy, chido. Si dijo alguna, señálalo.':'';
+  return 'Eres un coach experto en oratoria, comunicación y ventas. Evalúa a Bryan: asesor inmobiliario en Ciudad Juárez, también vende lonas y estudia arquitectura. Quiere verse más seguro, hablar mejor, vender más y mejorar su vocabulario.\nSé honesto y exigente, como un buen entrenador: 10 es nivel profesional y 5 es promedio. No adules; si algo estuvo mal, dilo directo. Háblale de tú, en español de México, con frases cortas y concretas.\n\nEjercicio: '+ex.tit+'\nObjetivo: '+ex.ins+'\nSituación: '+it.sit+extra+'\nFíjate sobre todo en: '+ex.focus+'\nDatos medidos: '+it.secs+' s, '+it.words+' palabras'+(it.wpm?', '+it.wpm+' palabras por minuto':'')+', muletillas detectadas: '+fl+'.\nEl texto viene de un dictado por voz: puede tener errores de transcripción o faltarle puntuación. No lo califiques por ortografía.\n\nLo que dijo Bryan:\n"""\n'+it.txt+'\n"""\n\nResponde solo con un objeto JSON con esta forma:\n{"confianza":0,"claridad":0,"estructura":0,"vocabulario":0,"persuasion":0,"resumen":"una frase honesta de cómo le fue","bien":["algo concreto que hizo bien"],"mejorar":[{"que":"qué cambiar","di":"la frase exacta que pudo decir"}],"version":"cómo lo diría un gran orador y vendedor, con el mismo contenido, máximo 80 palabras","palabras":[{"p":"palabra útil para este tema","ej":"frase de ejemplo"}],"reto":"un reto corto para su siguiente práctica"}\nCalificaciones de 0 a 10. "bien": máximo 2. "mejorar": máximo 3. "palabras": exactamente 2.';
+}
+async function runCoach(it,a,ex){
+  ST.set(it.id,'pending');ERR.delete(it.id);if(SES&&SES.it===it)paintRes();
+  if(AIst==='pending')await samplePromise;
+  if(!AI){ST.set(it.id,'off');if(SES&&SES.it===it)paintRes();return}
+  const ctl=new AbortController();if(SES&&SES.it===it)SES.ctl=ctl;
+  try{
+    const o=await AI.json(coachPrompt(ex,it,a),{modelTier:'default',signal:ctl.signal});
+    const ai=cleanAI(o);if(!ai)throw{code:'invalid_json'};
+    it.ai=ai;it.sk=skillsFrom(a,ai,ex);it.score=overall(it.sk);it.xp=xpFor(it);ST.delete(it.id);persist();
+  }catch(e){const c=e&&e.code;
+    if(c==='cancelled')ST.set(it.id,'none');
+    else if(DEAD.includes(c)){AI=null;AIst='no';ST.set(it.id,'off')}
+    else{ST.set(it.id,'error');ERR.set(it.id,errMsg(c))}}
+  if(SES&&SES.it===it)paintRes();
+}
+function rSim(){
+  if(SIM){rSimChat();return}
+  const v=$('#v-sim'),off=!AI;
+  v.innerHTML='<header class="hd"><div><h1>Clientes</h1><p class="mut">Practica con clientes simulados. Respóndeles hablando, como en la vida real.</p></div></header>'
+  +(off?'<section class="card"><p>Toca un cliente: se copian sus instrucciones y se abre Claude. Pega el texto y usa el <b>modo de voz</b> de Claude para platicar hablando con el cliente. Si pones tu clave en Ajustes, lo practicas aquí mismo.</p></section>':'')
+  +'<div class="scg">'+SC.map(s=>{const b=bestOf('sim:'+s.id);return '<button class="exc" data-sim="'+s.id+'"'+'><span class="row sb"><span class="av">'+esc(s.ini)+'</span>'+(b?'<span class="sm">Tu mejor: <b style="color:'+tier(b)+'">'+b+'</b></span>':'')+'</span><b>'+esc(s.tit)+'</b><span class="mut sm">'+esc(s.who)+'</span><span class="sm">Meta: '+esc(s.meta)+'</span></button>'}).join('')+'</div>';
+}
+function rSimChat(){
+  const v=$('#v-sim'),s=SIM.sc;
+  if(SIM.vb){SIM.vb.destroy();SIM.vb=null}
+  v.innerHTML='<button class="back" data-act="simback">'+I.back+'Escenarios</button><div class="simw"><div class="simhd"><span class="av lg">'+esc(s.ini)+'</span><div><h2>'+esc(s.tit)+'</h2><p class="mut sm">'+esc(s.who)+'</p></div></div>'
+  +'<p class="meta"><b>Tu meta:</b> '+esc(s.meta)+'</p>'
+  +(TTS?'<label class="sw"><input type="checkbox" id="voz"'+(VOZ?' checked':'')+'> Escuchar al cliente en voz alta</label>':'')
+  +'<div class="chat" id="chat" aria-live="polite"></div><div id="simres" class="stack"></div><div id="cmpw"></div></div>';
+  paintChat();
+  if(SIM.res)paintSimRes();
+  else{$('#cmpw').innerHTML=boothHTML(0,'Enviar',true);SIM.vb=voiceBox($('#cmpw .booth'),{dur:9999});updSimBtns()}
+}
+function paintChat(){
+  const c=$('#chat');if(!c||!SIM)return;
+  c.innerHTML=SIM.turns.map((t,i)=>'<div class="bb '+(t.role==='user'?'b':'c')+'">'+esc(t.content)+(t.role==='assistant'&&TTS?'<button class="say" data-act="say" data-i="'+i+'" aria-label="Escuchar">'+I.spk+'</button>':'')+'</div>').join('')
+  +(SIM.busy?'<div class="bb c dots" aria-label="Escribiendo"><i></i><i></i><i></i></div>':'')
+  +(SIM.err?'<p class="mut sm">'+esc(SIM.err)+' <button class="linkb" data-act="simretry">Reintentar</button></p>':'');
+  const last=c.lastElementChild;if(last&&SIM.turns.length>1)last.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function updSimBtns(){const w=$('#cmpw');if(w)$$('[data-act=send],[data-act=simeval]',w).forEach(b=>b.disabled=!!(SIM&&SIM.busy))}
+function simRules(sc){
+  return 'Juego de rol para entrenar ventas y comunicación. Tú eres '+sc.who+'. Situación: '+sc.ctx+' '+(sc.rol||'Bryan es el asesor inmobiliario.')+'\nReglas:\n- Responde solo como '+sc.who+', en español de México (Ciudad Juárez), natural y breve: de 1 a 3 frases.\n- No ayudes a Bryan ni le des consejos. Nunca salgas del personaje.\n- Pon objeciones reales. Si Bryan escucha, pregunta, da beneficios concretos y propone algo claro, ve cediendo poco a poco. Si divaga, presiona o suena inseguro, enfríate.\n- Si Bryan logra la meta ('+sc.meta+'), acéptalo y termina tu mensaje con [CERRADO].\n- Los mensajes de Bryan vienen de dictado por voz: ignora los errores de transcripción.\nEmpieza tú con tu primer mensaje.';
+}
+function startSim(id){
+  const sc=SCM[id];if(!sc)return;
+  if(!AI){handoffSim(sc);return}
+  endSim();SIM={sc,turns:[],busy:false,err:'',res:null,a:null,vb:null,ctl:null};
+  go('sim',true);simAsk();
+}
+function endSim(){if(!SIM)return;if(SIM.vb)SIM.vb.destroy();if(SIM.ctl)SIM.ctl.abort();if(TTS&&TTS.active&&TTS.active())TTS.stop().catch(()=>{});SIM=null}
+async function simAsk(){
+  const me=SIM;if(!me||me.busy)return;
+  me.busy=true;me.err='';paintChat();updSimBtns();
+  if(AIst==='pending')await samplePromise;
+  if(SIM!==me)return;
+  if(!AI){me.busy=false;me.err='Los clientes simulados necesitan la IA de Claude.';paintChat();updSimBtns();return}
+  me.ctl=new AbortController();
+  try{
+    const r=await AI([{role:'user',content:simRules(me.sc)},...me.turns.slice(-24)],{modelTier:'quick',cache:false,signal:me.ctl.signal});
+    if(SIM!==me)return;
+    let t=String(r&&r.text||'').trim();const closed=/\[CERRADO\]/i.test(t);t=t.replace(/\[CERRADO\]/gi,'').trim();
+    if(t)me.turns.push({role:'assistant',content:t.slice(0,1200)});
+    me.busy=false;paintChat();updSimBtns();
+    if(closed){me.closed=true;toast('¡Lo lograste! Toca Terminar y evaluar.')}
+    if(TTS&&VOZ&&t)TTS.speak(t,{voice:me.sc.voice,language:'es'}).catch(()=>{});
+  }catch(e){
+    if(SIM!==me)return;
+    me.busy=false;const c=e&&e.code;
+    if(c!=='cancelled'){if(DEAD.includes(c)){AI=null;AIst='no';me.err='La IA de Claude no está disponible aquí.'}else me.err=c==='rate_limited'?'Llegaste al límite de uso por ahora.':'El cliente no respondió.'}
+    paintChat();updSimBtns();
+  }
+}
+async function simSend(){
+  const me=SIM;if(!me||me.busy||!me.vb)return;
+  await me.vb.stop();if(SIM!==me||!me.vb)return;
+  const t=me.vb.area.value.trim();if(!t){toast('Di o escribe tu respuesta.');return}
+  me.turns.push({role:'user',content:t.slice(0,1200)});me.vb.reset();
+  paintChat();simAsk();
+}
+function simEvalPrompt(me){
+  const conv=me.turns.map(t=>(t.role==='user'?'Bryan: ':'Cliente: ')+t.content).join('\n').slice(-9000);
+  return 'Eres un coach de ventas y comunicación, honesto y exigente. Evalúa cómo lo hizo Bryan (asesor inmobiliario en Ciudad Juárez, también vende lonas y estudia arquitectura) en este juego de rol.\nEscenario: '+me.sc.tit+'. Cliente: '+me.sc.who+'. '+me.sc.ctx+'\nMeta de Bryan: '+me.sc.meta+'.\nLo que dice Bryan viene de dictado por voz: ignora los errores de transcripción.\n\nConversación:\n'+conv+'\n\nCalifica de 0 a 10 (10 es nivel profesional, 5 es promedio). No adules: si algo estuvo mal, dilo directo. Háblale de tú, en español de México, con frases cortas.\nResponde solo con un objeto JSON con esta forma:\n{"logro":false,"confianza":0,"claridad":0,"persuasion":0,"escucha":0,"vocabulario":0,"resumen":"una frase honesta","bien":["algo concreto que hizo bien"],"mejorar":[{"que":"qué cambiar","di":"la frase exacta que pudo decir"}],"frase_clave":"la mejor frase que pudo usar para lograr la meta","reto":"un reto corto para la próxima"}\n"logro" es true solo si Bryan logró la meta. "bien": máximo 2. "mejorar": máximo 3.';
+}
+async function simEval(){
+  const me=SIM;if(!me||me.busy)return;
+  if(me.vb){await me.vb.stop();if(SIM!==me)return;const p=me.vb.area.value.trim();if(p){me.turns.push({role:'user',content:p.slice(0,1200)});me.vb.reset();paintChat()}}
+  const mine=me.turns.filter(t=>t.role==='user').map(t=>t.content);
+  if(tokens(mine.join(' ')).length<8){toast('Platica más con el cliente antes de evaluar.');return}
+  if(me.vb){me.vb.destroy();me.vb=null}
+  const cw=$('#cmpw');if(cw)cw.innerHTML='';
+  const txt=mine.join('\n').slice(0,2500),a=analizar(txt,0,{cat:'Ventas'});
+  const it={id:uid(),t:Date.now(),tipo:'sim',ex:'sim:'+me.sc.id,tit:me.sc.tit,sit:me.sc.meta,secs:0,words:a.n,wpm:null,fpm:null,txt,pb:bestOf('sim:'+me.sc.id)};
+  it.sk=skillsFrom(a,null,null);it.score=overall(it.sk);it.xp=xpFor(it);
+  D.items.push(it);persist();
+  me.res=it;me.a=a;
+  await simCoach(me);
+}
+async function simCoach(me){
+  const it=me.res;ST.set(it.id,'pending');ERR.delete(it.id);if(SIM===me)paintSimRes();
+  if(AIst==='pending')await samplePromise;
+  if(!AI)ST.set(it.id,'off');
+  else{try{const o=await AI.json(simEvalPrompt(me),{modelTier:'default'});const ai=cleanAI(o);if(!ai)throw{code:'invalid_json'};it.ai=ai;it.sk=skillsFrom(me.a,ai,null);it.score=overall(it.sk);it.xp=xpFor(it);ST.delete(it.id);persist()}
+    catch(e){const c=e&&e.code;if(DEAD.includes(c)){AI=null;AIst='no';ST.set(it.id,'off')}else{ST.set(it.id,'error');ERR.set(it.id,errMsg(c))}}}
+  if(SIM===me){paintSimRes();toast('+'+it.xp+' XP')}
+}
+function paintSimRes(){
+  const box=$('#simres');if(!box||!SIM||!SIM.res)return;
+  box.innerHTML=resHTML(SIM.res,SIM.a,null)+'<div class="row"><button class="btn pri" data-act="simagain">Repetir escenario</button><button class="btn ghost" data-act="simback">Otro escenario</button></div>';
+  anim(box);
+}
+function rApr(){
+  const v=$('#v-aprender');
+  v.innerHTML='<header class="hd"><div><h1>Aprender</h1><p class="mut">Técnicas cortas, mejores palabras y un quiz rápido.</p></div></header><div class="seg" role="tablist">'+[['tec','Técnicas'],['pal','Palabras'],['quiz','Quiz']].map(([k,l])=>'<button role="tab" aria-selected="'+(APT===k)+'" class="'+(APT===k?'on':'')+'" data-apt="'+k+'">'+l+'</button>').join('')+'</div><div id="apc"></div>';
+  ({tec:rTec,pal:rPal,quiz:rQuiz})[APT]();
+}
+function rTec(){$('#apc').innerHTML='<div class="tecs">'+LES.map(l=>'<details class="card tec"><summary><b>'+esc(l.t)+'</b>'+I.chev+'</summary><p>'+esc(l.d)+'</p><button class="btn" data-ex="'+l.ex+'" style="justify-self:start">'+I.mic+'Practicarlo</button></details>').join('')+'</div>'}
+function rPal(){
+  $('#apc').innerHTML='<section class="card"><h3>Cambia esto por esto</h3><table class="swt tstk"><thead><tr><th>Evita</th><th>Mejor di</th></tr></thead><tbody>'+SWAP.map(([a,b])=>'<tr><td data-l="Evita">'+esc(a)+'</td><td data-l="Mejor di">'+esc(b)+'</td></tr>').join('')+'</tbody></table></section>'
+  +['Ventas','Arquitectura','Comunicación'].map(c=>'<section class="card"><h3>'+c+'</h3><div class="wl">'+WORDS.filter(w=>w.c===c).map(w=>'<details><summary><b>'+esc(w.p)+'</b><span class="mut">'+esc(w.d)+'</span></summary><p class="ex">“'+esc(w.e)+'”</p></details>').join('')+'</div></section>').join('');
+}
+function newQuiz(){const items=QUIZ.map(q=>({q,k:Math.random()})).sort((a,b)=>a.k-b.k).slice(0,5).map(({q})=>({q:q.q,why:q.why,ans:null,o:q.o.map((t,i)=>({t,ok:i===q.c,k:Math.random()})).sort((a,b)=>a.k-b.k)}));QZ={items,i:0,ok:0,saved:false,xp:0}}
+function rQuiz(){
+  if(!QZ)newQuiz();
+  const box=$('#apc');
+  if(QZ.i>=QZ.items.length){
+    if(!QZ.saved){QZ.saved=true;const k=day(),dd=D.days[k]||(D.days[k]={m:false,p:false,q:0});if(!(+dd.q)&&QZ.ok){dd.q=QZ.ok*2;QZ.xp=dd.q;persist()}}
+    box.innerHTML='<section class="card"><h2>'+QZ.ok+' de '+QZ.items.length+' correctas</h2><p class="mut">'+(QZ.xp?'+'+QZ.xp+' XP de hoy.':'El XP del quiz se suma una vez al día.')+'</p><button class="btn pri" data-act="qnew">Otro quiz</button></section>';
+    return;
+  }
+  const q=QZ.items[QZ.i],ans=q.ans!=null;
+  box.innerHTML='<section class="card"><div class="row sb"><span class="mut sm">Pregunta '+(QZ.i+1)+' de '+QZ.items.length+'</span><span class="chip">'+pl(QZ.ok,'correcta','correctas')+'</span></div><h3>'+esc(q.q)+'</h3><div class="qo">'
+  +q.o.map((o,i)=>'<button class="qb'+(ans?(o.ok?' ok':(q.ans===i?' bad':'')):'')+'" data-q="'+i+'"'+(ans?' disabled':'')+'>'+esc(o.t)+'</button>').join('')+'</div>'
+  +(ans?'<p class="why">'+(q.o[q.ans].ok?I.check+'<span>Correcto. ':'<span>Casi. ')+esc(q.why)+'</span></p><button class="btn pri" data-act="qnext">'+(QZ.i+1<QZ.items.length?'Siguiente':'Ver resultado')+'</button>':'')+'</section>';
+}
+function ring(p,label){const r=30,L=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 72 72" width="76" height="76" aria-hidden="true"><circle cx="36" cy="36" r="'+r+'" fill="none" stroke="var(--s3)" stroke-width="7"/><circle cx="36" cy="36" r="'+r+'" fill="none" stroke="var(--rec2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+L.toFixed(1)+'" stroke-dashoffset="'+(L*(1-p/100)).toFixed(1)+'" transform="rotate(-90 36 36)"/><text x="36" y="43" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)" font-family="Archivo,system-ui,sans-serif">'+label+'</text></svg>'}
+function calHTML(act){
+  const cnt=Object.create(null);for(const i of D.items){const k=dkey(new Date(i.t));cnt[k]=(cnt[k]||0)+1}
+  const t=new Date(),today=dkey(t),dow=(t.getDay()+6)%7,s=new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow-63,12);
+  let h='';for(let k=0;k<70;k++){const d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+k,12),key=dkey(d),c=cnt[key]||(act.has(key)?1:0),l=key>today?'f':c>=3?'l3':c===2?'l2':c===1?'l1':'';h+='<i class="'+l+(key===today?' td':'')+'" title="'+key+'"></i>'}
+  return '<div class="cal" role="img" aria-label="Días con práctica en las últimas 10 semanas">'+h+'</div><div class="row sb mut sm calk"><span>Hace 10 semanas</span><span>Hoy</span></div>';
+}
+function drawChart(fig,data){
+  const svg=$('svg',fig);
+  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+    const m={l:32,r:16,t:16,b:W>=520?28:14},iw=W-m.l-m.r,ih=H-m.t-m.b,N=data.length;
+    const x=i=>m.l+(N===1?iw/2:i*iw/(N-1)),y=v=>m.t+(1-v/100)*ih;
+    let g='<defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a5e" stop-opacity=".3"/><stop offset="1" stop-color="#ff7a5e" stop-opacity="0"/></linearGradient></defs>';
+    g+='<rect x="'+m.l+'" y="'+y(100)+'" width="'+iw+'" height="'+(y(80)-y(100))+'" fill="#46de9e" opacity=".07"/><text class="zp" x="'+(m.l+8)+'" y="'+(y(100)+16)+'">Zona pro</text>';
+    for(const v of [0,50,100])g+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#30333e"'+(v?' stroke-dasharray="3 4"':'')+'/><text x="'+(m.l-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+    const P=data.map((d,i)=>[x(i),y(d.s)]),line=P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+    g+='<path d="'+line+' L'+P[N-1][0].toFixed(1)+' '+y(0)+' L'+P[0][0].toFixed(1)+' '+y(0)+'Z" fill="url(#cg)"/><path d="'+line+'" fill="none" stroke="#ff7a5e" stroke-width="2.5" stroke-linejoin="round"/>';
+    g+=P.map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===N-1?5:3)+'" fill="'+(i===N-1?'#f3efe8':'#ff7a5e')+'"/>').join('');
+    const lp=P[N-1];g+='<text class="lab" x="'+(lp[0]-9).toFixed(1)+'" y="'+Math.max(14,lp[1]-10).toFixed(1)+'" text-anchor="end">'+data[N-1].s+'</text>';
+    if(W>=520){const f=d=>{const t=new Date(d.t);return t.getDate()+' '+MESC[t.getMonth()]};g+='<text x="'+m.l+'" y="'+(H-6)+'">'+f(data[0])+'</text><text x="'+(W-m.r)+'" y="'+(H-6)+'" text-anchor="end">'+f(data[N-1])+'</text>'}
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=g};
+  if(chartRO)chartRO.disconnect();chartRO=new ResizeObserver(draw);chartRO.observe(fig);draw();
+}
+function statusChips(){
+  return [V.D&&!V.denied?'Micrófono directo activo':'Micrófono del teclado',AI?'Coach con IA en la app':'Coach con IA: Evaluar en Claude','Progreso guardado en este teléfono'].map(t=>'<span class="chip">'+esc(t)+'</span>').join('');
+}
+function rProg(){
+  const v=$('#v-progreso'),xp=totalXP(),lv=level(xp),st=streak(),its=D.items,n=its.length+(D.arch.n||0);
+  const mins=Math.round(its.reduce((s,i)=>s+(i.secs||0),0)/60),av=skillAvg(10),wk=weakest(),cd=its.slice(-20).map(i=>({t:i.t,s:i.score}));
+  const fp=its.filter(i=>i.fpm!=null);let fpH='';
+  if(fp.length>=4){const k=Math.min(5,Math.floor(fp.length/2)),m=x=>x.reduce((s,i)=>s+i.fpm,0)/x.length,a=m(fp.slice(0,k)),b=m(fp.slice(-k));
+    fpH='<section class="card"><h3>Muletillas por minuto</h3><div class="ba"><div><span class="mut sm">Al inicio</span><b>'+a.toFixed(1)+'</b></div>'+I.arrow+'<div><span class="mut sm">Ahora</span><b style="color:'+(b<=a?'var(--ok)':'var(--rec2)')+'">'+b.toFixed(1)+'</b></div></div><p class="mut sm">Promedio de tus primeras y últimas '+k+' sesiones con tiempo medido.</p></section>'}
+  v.innerHTML='<header class="hd"><div><h1>Progreso</h1><p class="mut">'+(n?pl(n,'práctica','prácticas')+(mins?' y '+pl(mins,'minuto','minutos')+' hablando.':'.'):'Aquí verás cómo vas mejorando.')+'</p></div></header>'
+  +'<div class="pg"><section class="card lvl">'+ring(lv.pct,lv.i+1)+'<div><h2>'+esc(lv.n)+'</h2><p class="mut sm">'+xp+' XP'+(lv.next?'. Te faltan '+(lv.next-xp)+' para '+esc(LV[lv.i+1][0])+'.':'.')+'</p></div></section>'
+  +'<section class="card stk"><div class="row fl">'+I.flame+'<div><b class="big2">'+st.cur+'</b> <span class="mut">'+(st.cur===1?'día seguido':'días seguidos')+'</span></div></div><p class="mut sm">Mejor racha: '+pl(st.best,'día','días')+'. '+(st.today?'Hoy ya practicaste.':'Practica hoy para no perderla.')+'</p>'+calHTML(st.act)+'</section></div>'
+  +'<section class="card"><div class="row sb"><h3>Calificación por sesión</h3><span class="mut sm">'+(cd.length?'Últimas '+cd.length:'')+'</span></div>'+(cd.length>=2?'<div class="fig" id="chart"><svg role="img" aria-label="Calificaciones de tus últimas sesiones"></svg></div>':'<p class="empty">Haz '+pl(2-cd.length,'práctica más','prácticas más')+' para ver tu gráfica.</p>')+'</section>'
+  +'<section class="card"><h3>Tus habilidades</h3>'+(Object.keys(av).length?'<div class="sks">'+SKL.filter(([k])=>av[k]).map(([k,l])=>'<div class="sk'+(wk&&wk.k===k?' wk':'')+'"><span><b>'+l+'</b><small>'+(wk&&wk.k===k?'Tu punto a trabajar':pl(av[k].n,'sesión','sesiones'))+'</small></span><span class="bar"><b data-w="'+av[k].avg+'" style="background:'+tier(av[k].avg)+'"></b></span><span class="v">'+av[k].avg+'</span></div>').join('')+'</div>'+(wk?'<button class="btn pri" data-ex="'+WEAKEX[wk.k]+'">'+I.mic+'Practicar '+esc(SKN[wk.k].toLowerCase())+'</button>':''):'<p class="empty">Aún no hay datos. Haz tu primera práctica.</p>')+'</section>'
+  +fpH
+  +'<section class="card"><h3>Historial</h3>'+(its.length?'<div class="hist">'+its.slice(-30).reverse().map(i=>{const d=new Date(i.t);return '<button class="hi" data-item="'+esc(i.id)+'"><span class="mut sm">'+d.getDate()+' '+MESC[d.getMonth()]+'</span><span class="t">'+esc(i.tit)+'</span><b style="color:'+tier(i.score)+'">'+i.score+'</b></button>'}).join('')+'</div>':'<p class="empty">Tus sesiones aparecerán aquí.</p>')+'</section>'
+  +settingsHTML()
+  +'<div class="stat">'+statusChips()+'</div>';
+  anim(v);
+  if(cd.length>=2)drawChart($('#chart'),cd);
+}
+function openItem(id){
+  const it=D.items.find(x=>x.id===id);if(!it)return;
+  const ex=EXM[it.ex]||null,d=new Date(it.t),a=analizar(it.txt||'',it.secs||0,{prohib:ex&&ex.prohib,cat:ex?ex.cat:'Ventas'});
+  $('#sheet').innerHTML='<div class="row sb" style="flex-wrap:nowrap;align-items:flex-start"><div><p class="mut sm">'+DIAS[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())+'</p><h2>'+esc(it.tit)+'</h2></div><button class="btn ghost ic" data-act="close" aria-label="Cerrar">'+I.x+'</button></div>'
+  +(it.sit?'<p class="mut">'+esc(it.sit)+'</p>':'')+resHTML(it,a,ex)+(it.txt?'':'<p class="mut sm">El detalle completo se guarda en tus últimas 25 sesiones.</p>')
+  +(ex?'<div class="row"><button class="btn pri" data-ex="'+ex.id+'">'+I.mic+'Practicar otra vez</button></div>':'');
+  $('#ov').classList.add('on');$('#sheet').scrollTop=0;anim($('#sheet'));
+}
+function closeOv(){$('#ov').classList.remove('on')}
+
+/* ---------- navegación ---------- */
+const R={hoy:rHoy,practicar:rPract,sim:rSim,aprender:rApr,progreso:rProg};
+function render(v){try{R[v]()}catch(e){console.error(e);$('#v-'+v).innerHTML='<p class="card">Algo falló al mostrar esta sección. Recarga la página.</p>'}}
+function go(v,force){
+  if(V.cur&&V.D&&V.D.active())V.D.stop().catch(()=>{});
+  CUR=v;
+  $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  const keep=!force&&((v==='practicar'&&SES)||(v==='sim'&&SIM));
+  if(!keep)render(v);
+  window.scrollTo(0,0);
+}
+function rerender(){if((CUR==='practicar'&&SES)||(CUR==='sim'&&SIM))return;render(CUR)}
+function startPlan(i){const s=HOYPLAN[i];if(!s)return;if(s.kind==='sim')startSim(s.id);else openEx(s.id,s.sit)}
+const ACT={
+  mision(){const k=day(),d=D.days[k]||(D.days[k]={m:false,p:false,q:0});d.m=!d.m;persist();rHoy();if(d.m)toast('+10 XP')},
+  pal(){const k=day(),d=D.days[k]||(D.days[k]={m:false,p:false,q:0});d.p=!d.p;persist();rHoy();if(d.p)toast('+5 XP')},
+  libback(){if(SES){if(SES.vb)SES.vb.destroy();if(SES.ctl)SES.ctl.abort()}SES=null;rPract();window.scrollTo(0,0)},
+  otra(){if(!SES)return;const ex=SES.ex;if(SES.vb){SES.vb.destroy();SES.vb=null}if(ex.vars.length>1){let s;do{s=pick(ex.vars)}while(s===SES.sit);SES.sit=s}SES.it=null;SES.a=null;rSes();window.scrollTo(0,0)},
+  rep(){if(!SES)return;if(SES.vb){SES.vb.destroy();SES.vb=null}SES.it=null;SES.a=null;rSes();window.scrollTo(0,0)},
+  fin(){finishEx()},
+  borrar(){const vb=SES&&SES.vb;if(vb)vb.stop().then(()=>{if(!vb.dead)vb.reset()})},
+  aistop(){if(SES&&SES.ctl)SES.ctl.abort()},
+  airetry(){if(SES&&SES.it)runCoach(SES.it,SES.a,SES.ex)},
+  send(){simSend()},
+  simeval(){simEval()},
+  simback(){endSim();rSim();window.scrollTo(0,0)},
+  simagain(){const id=SIM&&SIM.sc.id;endSim();if(id)startSim(id)},
+  simretry(){if(SIM&&!SIM.busy){const l=SIM.turns[SIM.turns.length-1];if(!l||l.role==='user')simAsk()}},
+  simretryeval(){if(SIM&&SIM.res)simCoach(SIM)},
+  say(b){const t=SIM&&SIM.turns[+b.dataset.i];if(t&&TTS)TTS.speak(t.content,{voice:SIM.sc.voice,language:'es'}).catch(()=>{})},
+  coachsay(b){if(!TTS)return;const id=b.dataset.id,it=(SES&&SES.it&&SES.it.id===id&&SES.it)||(SIM&&SIM.res&&SIM.res.id===id&&SIM.res)||D.items.find(x=>x.id===id),a=it&&it.ai;if(!a)return;const cl=x=>String(x||'').replace(/[.\s]+$/,'');const t=[cl(a.res),...a.mej.map(m=>cl(m.q)+(m.d?'. Puedes decir: '+cl(m.d):'')),a.reto?'Tu siguiente reto: '+cl(a.reto):''].filter(Boolean).join('. ').slice(0,1900);TTS.speak(t,{language:'es'}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){TTS=null;b.remove()}else if(c!=='stopped')toast('No se pudo leer en voz alta.')})},
+  handoff(b){const id=b.dataset.id,it=(SES&&SES.it&&SES.it.id===id&&SES.it)||D.items.find(x=>x.id===id);if(!it)return;const ex=EXM[it.ex]||null;const a=(SES&&SES.it===it&&SES.a)||analizar(it.txt||'',it.secs||0,{prohib:ex&&ex.prohib,cat:ex?ex.cat:'Ventas'});openClaude(it.tipo==='sim'?simTextPrompt(it):coachTextPrompt(ex,it,a))},
+  ajustes(){closeOv();go('progreso');setTimeout(()=>{const a=$('#ajustes');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})},60)},
+  savekey(){const i=$('#akey');const k=(i&&i.value||'').trim();if(k&&!/^sk-ant-/.test(k)){toast('La clave empieza con sk-ant-');return}KEYV=k;try{if(k)localStorage.setItem('hablapro.key',k);else localStorage.removeItem('hablapro.key')}catch(e){}setAI();rProg();toast(k?'Clave guardada':'Clave borrada')},
+  delkey(){KEYV='';try{localStorage.removeItem('hablapro.key')}catch(e){}setAI();rProg();toast('Clave borrada')},
+  model(b){MODEL=b.dataset.m;try{localStorage.setItem('hablapro.model',MODEL)}catch(e){}setAI();rProg()},
+  bkcopy(){const t=JSON.stringify(D);const show=()=>{const a=$('#bk');a.hidden=false;a.value=t;a.select();toast('Copia el texto del cuadro')};try{navigator.clipboard.writeText(t).then(()=>toast('Respaldo copiado. Guárdalo en tus notas.'),show)}catch(e){show()}},
+  bkrest(){const a=$('#bk');if(a.hidden||!a.value.trim()){a.hidden=false;a.value='';a.focus();toast('Pega tu respaldo y toca Restaurar otra vez');return}try{const o=fixD(JSON.parse(a.value));D=mergeD(D,o);persist();rProg();toast('Progreso restaurado')}catch(e){toast('Ese respaldo no es válido')}},
+  instok(){try{localStorage.setItem('hablapro.inst','1')}catch(e){}rHoy()},
+  qnext(){if(QZ){QZ.i++;rQuiz()}},
+  qnew(){QZ=null;rQuiz()},
+  close(){closeOv()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='ov'){closeOv();return}
+  const b=e.target.closest('button');if(!b)return;
+  const ds=b.dataset;
+  if(ds.v){closeOv();go(ds.v);return}
+  if(ds.plan!=null){startPlan(+ds.plan);return}
+  if(ds.ex){closeOv();openEx(ds.ex);return}
+  if(ds.sim){startSim(ds.sim);return}
+  if(ds.f){LIBF=ds.f;rPract();return}
+  if(ds.apt){APT=ds.apt;rApr();return}
+  if(ds.q!=null){if(QZ){const q=QZ.items[QZ.i];if(q&&q.ans==null){q.ans=+ds.q;if(q.o[q.ans].ok)QZ.ok++;rQuiz()}}return}
+  if(ds.item){openItem(ds.item);return}
+  if(ds.act&&ACT[ds.act])ACT[ds.act](b);
+});
+document.addEventListener('change',e=>{if(e.target.id==='voz'){VOZ=e.target.checked;try{localStorage.setItem('hablapro.voz',VOZ?'1':'0')}catch(_){}if(!VOZ&&TTS&&TTS.active&&TTS.active())TTS.stop().catch(()=>{})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on')){e.preventDefault();closeOv()}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.matches('textarea')){if(SIM&&SIM.vb&&e.target===SIM.vb.area)simSend();else if(SES&&SES.vb&&e.target===SES.vb.area)finishEx()}});
+document.addEventListener('focusin',e=>{if(e.target.matches('textarea'))document.body.classList.add('typing')});
+document.addEventListener('focusout',e=>{if(e.target.matches('textarea'))document.body.classList.remove('typing')});
+$$('[data-ic]').forEach(s=>{s.innerHTML=I[s.dataset.ic]||''});
+
+/* ---------- arranque ---------- */
+const STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+let KEYV='',MODEL='claude-haiku-5-5';
+try{KEYV=localStorage.getItem('hablapro.key')||'';MODEL=localStorage.getItem('hablapro.model')||MODEL}catch(e){}
+function makeAI(){
+  if(!KEYV)return null;
+  const call=async(input,opts={})=>{
+    const src=typeof input==='string'?[{role:'user',content:input}]:input,m=[];
+    for(const x of src){if(m.length&&m[m.length-1].role===x.role)m[m.length-1].content+='\n\n'+x.content;else m.push({role:x.role,content:String(x.content)})}
+    let r;
+    try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opts.signal,headers:{'content-type':'application/json','x-api-key':KEYV,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:MODEL,max_tokens:1500,messages:m})})}
+    catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'upstream_error',message:String(e)}}
+    let j=null;try{j=await r.json()}catch(e){}
+    if(!r.ok){const msg=(j&&j.error&&j.error.message)||('HTTP '+r.status);throw{code:r.status===401||r.status===403?'bad_key':r.status===429?'rate_limited':/credit|balance|billing/i.test(msg)?'no_credit':(r.status===404||/model/i.test(msg))?'bad_model':'upstream_error',message:msg}}
+    const text=(j&&Array.isArray(j.content)?j.content.filter(c=>c.type==='text').map(c=>c.text).join(''):'').trim();
+    if(!text)throw{code:'empty_completion'};
+    return{text,truncated:j.stop_reason==='max_tokens'};
+  };
+  const f=(input,opts)=>call(input,opts);
+  f.json=async(input,opts)=>{const{text}=await call(input,opts);const a=text.indexOf('{'),b=text.lastIndexOf('}');if(a<0||b<a)throw{code:'invalid_json',text};try{return JSON.parse(text.slice(a,b+1))}catch(e){throw{code:'invalid_json',text}}};
+  return f;
+}
+function setAI(){AI=makeAI();AIst=AI?'yes':'no'}
+setAI();
+const samplePromise=Promise.resolve();
+function makeSR(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;
+  let rec=null,want=false,on=false,sess='',hP=null,hF=null,hS=null,waiters=[],byUs=false,err='',restarted=false;
+  const emit=(state,reason)=>{if(hS)hS({state,reason})};
+  const collect=res=>{const parts=[];for(let i=0;i<res.length;i++){const t=((res[i][0]&&res[i][0].transcript)||'').trim();if(!t)continue;const q=parts[parts.length-1];if(q&&t.toLowerCase().startsWith(q.toLowerCase()))parts[parts.length-1]=t;else if(!(q&&q.toLowerCase().startsWith(t.toLowerCase())))parts.push(t)}return parts.join(' ')};
+  const flush=()=>{if(sess&&hF)hF({text:' '+sess});sess='';if(hP)hP({text:''})};
+  const make=()=>{const r=new R();r.lang='es-MX';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+    r.onstart=()=>{on=true;emit('listening')};
+    r.onresult=e=>{sess=collect(e.results);if(hP)hP({text:sess})};
+    r.onerror=e=>{err=(e&&e.error)||'error'};
+    r.onend=()=>{flush();on=false;
+      if(want&&(!err||err==='no-speech')){try{err='';restarted=true;rec=make();rec.start();return}catch(x){}}
+      const map={'not-allowed':'not_granted','service-not-allowed':'unavailable','audio-capture':'not_granted','network':'upstream_error'};
+      let reason=byUs||!err||err==='aborted'||err==='no-speech'?'stopped':(map[err]||'upstream_error');
+      if(restarted&&(reason==='not_granted'||reason==='unavailable'))reason='hidden';
+      want=false;byUs=false;err='';restarted=false;emit('idle',reason);const w=waiters;waiters=[];w.forEach(f=>f())};
+    return r};
+  return{
+    start(){if(want)return Promise.resolve();want=true;byUs=false;err='';restarted=false;emit('starting');
+      return new Promise((res,rej)=>{try{rec=make();const os=rec.onstart,oe=rec.onerror;rec.onstart=()=>{os();res()};rec.onerror=e=>{oe(e);const c=e&&e.error;rej({code:c==='not-allowed'||c==='audio-capture'?'not_granted':c==='service-not-allowed'?'unavailable':'upstream_error',message:String(c)})};rec.start()}catch(x){want=false;emit('idle','upstream_error');rej({code:'upstream_error',message:String(x)})}})},
+    stop(){if(!want&&!on)return Promise.resolve();return new Promise(res=>{waiters.push(res);want=false;byUs=true;try{rec&&rec.stop()}catch(x){res()}setTimeout(res,2500)})},
+    active(){return want||on},
+    onPartial(h){hP=h;return()=>{hP=null}},onFinal(h){hF=h;return()=>{hF=null}},onState(h){hS=h;return()=>{hS=null}}};
+}
+function makeTTS(){
+  const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return null;
+  const pickV=()=>{const vs=S.getVoices()||[];return vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/es[-_]US/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null};
+  return{speak(text){return new Promise((res,rej)=>{try{S.cancel();const u=new SpeechSynthesisUtterance(String(text).slice(0,1900));u.lang='es-MX';const v=pickV();if(v)u.voice=v;u.onend=()=>res({playedMs:0});u.onerror=()=>rej({code:'stopped'});S.speak(u)}catch(e){rej({code:'upstream_error'})}})},stop(){try{S.cancel()}catch(e){}return Promise.resolve()},active(){return S.speaking}};
+}
+TTS=makeTTS();
+V.lang=null;V.D=makeSR();
+if(V.D){V.D.onPartial(e=>{if(V.cur)V.cur.partial(e&&e.text)});V.D.onFinal(e=>{if(V.cur)V.cur.final(e&&e.text)});V.D.onState(e=>{if(V.cur)V.cur.state(e.state,e.reason)})}
+function micHelp(){
+  if(IOS&&STANDALONE)return 'Desde el ícono de app web tu iPhone no deja usar el micrófono directo. Bórralo y vuelve a agregar HablaPro con <b>Abrir como app web</b> apagado. Mientras, toca el cuadro y usa el <b>micrófono del teclado</b>.';
+  if(IOS)return 'Dale permiso: toca <b>aA</b> en la barra de Safari, luego Configuración del sitio web, Micrófono, <b>Permitir</b>. Revisa también Configuración, General, Teclado, <b>Activar dictado</b>. Mientras, usa el micrófono del teclado.';
+  return 'Dale permiso al micrófono en tu navegador (el candado junto a la dirección) y recarga. Mientras, dicta con tu teclado (tecla Windows + H) o escribe.';
+}
+function installHTML(){
+  if(!IOS||STANDALONE)return '';
+  let d=false;try{d=localStorage.getItem('hablapro.inst')==='1'}catch(e){}
+  if(d)return '';
+  return '<section class="card inst"><h3>Ponla en tu iPhone como app</h3><ol class="steps"><li>En Safari toca <b>Compartir</b> (en iOS 26 está en el botón de tres puntos).</li><li>Toca <b>Agregar a inicio</b>.</li><li>Si aparece <b>Abrir como app web</b>, apágalo: así funciona el micrófono.</li><li>Toca <b>Agregar</b> y abre HablaPro desde tu pantalla de inicio.</li></ol><button class="btn" data-act="instok">Ya la agregué</button></section>';
+}
+function settingsHTML(){
+  return '<section class="card" id="ajustes"><h3>Ajustes</h3>'
+  +'<div><h4>Coach con IA dentro de la app (opcional)</h4><p class="mut sm">Sin clave usas <b>Evaluar en Claude</b>: gratis con tu cuenta de Claude. Con clave, la evaluación y los clientes salen aquí mismo; cada evaluación cuesta centavos. La clave se crea en console.anthropic.com y se guarda solo en este teléfono.</p>'
+  +'<div class="row" style="margin-top:10px"><input id="akey" class="inp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(KEYV?'Clave guardada':'Pega tu clave sk-ant-…')+'" aria-label="Clave de Claude"><button class="btn" data-act="savekey">Guardar</button>'+(KEYV?'<button class="btn ghost" data-act="delkey">Borrar</button>':'')+'</div>'
+  +'<p class="sm '+(KEYV?'okt':'mut')+'" style="margin-top:8px">'+(KEYV?I.check+' Coach con IA activo en la app':'Sin clave: usa Evaluar en Claude')+'</p>'
+  +(KEYV?'<div class="seg" role="group" aria-label="Modelo" style="margin-top:10px">'+[['claude-haiku-5-5','Rápido y barato'],['claude-sonnet-5-5','Más preciso']].map(([m,l])=>'<button class="'+(MODEL===m?'on':'')+'" data-act="model" data-m="'+m+'">'+l+'</button>').join('')+'</div>':'')+'</div>'
+  +(TTS?'<div><h4>Voz</h4><label class="sw"><input type="checkbox" id="voz"'+(VOZ?' checked':'')+'> Escuchar al cliente en voz alta</label></div>':'')
+  +'<div><h4>Micrófono</h4><p class="mut sm">'+(IOS?'Para que Safari no te pregunte cada vez: toca aA, luego Configuración del sitio web, Micrófono, Permitir.':'Si tu navegador pregunta por el micrófono, dale Permitir.')+'</p></div>'
+  +'<div><h4>Respaldo de tu progreso</h4><p class="mut sm">Tu progreso se guarda en este teléfono. Copia un respaldo de vez en cuando y guárdalo en tus notas.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="bkcopy">Copiar respaldo</button><button class="btn ghost" data-act="bkrest">Restaurar</button></div><textarea id="bk" class="tx" hidden aria-label="Respaldo"></textarea></div>'
+  +'</section>';
+}
+function openClaude(prompt){
+  const t=String(prompt);
+  const go2=()=>{const w=window.open('https://claude.ai/new?q='+encodeURIComponent(t.slice(0,6000)),'_blank');if(!w)location.href='https://claude.ai/new'};
+  try{navigator.clipboard.writeText(t).then(()=>{toast('Copiado. Si no aparece el texto en Claude, pégalo.');go2()},()=>go2())}catch(e){go2()}
+}
+function coachTextPrompt(ex,it,a){
+  const fl=Object.entries(a.C.f).map(([k,n])=>(a.disp['f'+k]||k)+' ×'+n).join(', ')||'ninguna';
+  return 'Eres mi coach de oratoria, comunicación y ventas. Soy Bryan: asesor inmobiliario en Ciudad Juárez, también vendo lonas y estudio arquitectura. Quiero verme más seguro, hablar mejor, vender más y mejorar mi vocabulario. Sé honesto y exigente, sin adularme. Respóndeme corto, en español de México.\n\nEjercicio: '+(ex?ex.tit:it.tit)+(ex?'\nObjetivo: '+ex.ins:'')+'\nSituación: '+it.sit+'\nDatos: '+(it.secs||0)+' s, '+(it.words||0)+' palabras'+(it.wpm?', '+it.wpm+' palabras por minuto':'')+', muletillas: '+fl+'.\nEl texto viene de dictado por voz y puede tener errores de transcripción.\n\nLo que dije:\n"""\n'+(it.txt||'')+'\n"""\n\nDame: 1) calificación del 0 al 10 en confianza, claridad, estructura, vocabulario y persuasión; 2) dos cosas que hice bien; 3) tres cosas a mejorar, cada una con la frase exacta que pude decir; 4) cómo lo diría un gran vendedor (máximo 80 palabras); 5) un reto para mi siguiente práctica.';
+}
+function simTextPrompt(it){
+  const sc=SCM[String(it.ex).replace('sim:','')];
+  return 'Evalúa cómo lo hice en este juego de rol de ventas. '+(sc?'Escenario: '+sc.tit+'. Meta: '+sc.meta+'.':'')+'\nLo que dije:\n"""\n'+(it.txt||'')+'\n"""\nDame calificación del 0 al 10, qué hice bien, tres cosas a mejorar con la frase exacta y la frase que me hubiera funcionado. Corto, en español de México.';
+}
+function handoffSim(sc){
+  openClaude(simRules(sc).replace('Empieza tú con tu primer mensaje.','Empieza tú con tu primer mensaje. Voy a hablarte por voz. Cuando yo diga "terminamos", sal del personaje y evalúame: calificación del 0 al 10 en confianza, claridad, persuasión y escucha; dos cosas que hice bien; tres cosas a mejorar con la frase exacta que pude decir; y si logré la meta.'));
+}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render('hoy');
+}
+</script>
+</body>
+</html>
