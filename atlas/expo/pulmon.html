@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<title>Los pulmones</title>
+<meta name="description" content="Los pulmones en 3D con sus piezas reales: cómo entra el aire, cómo pasa el oxígeno a la sangre, qué pasa si falta cada parte, cómo se forman y cada pieza por dentro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../vidrio.css">
+<link rel="stylesheet" href="motor.css">
+<link rel="stylesheet" href="../cristal-organo.css">
+<script>
+/* Puente con el atlas: avisa que abrió y pone el botón para regresar */
+(function () {
+  var dentro = window.parent !== window;
+  if (dentro) try { parent.postMessage({ atlas: 'listo' }, '*'); } catch (e) {}
+  function pon() {
+    var hd = document.querySelector('header'); if (!hd) return setTimeout(pon, 250);
+    if (document.getElementById('alAtlas')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'alAtlas'; b.textContent = '\u2039 Atlas'; b.setAttribute('aria-label', 'Regresar al atlas');
+    b.onclick = function () { if (dentro) parent.postMessage({ atlas: 'cerrar' }, '*'); else if (history.length > 1) history.back(); else location.href = '../index.html'; };
+    hd.insertBefore(b, hd.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pon); else pon();
+})();
+</script>
+<style>#alAtlas{flex:none;min-height:32px;margin-top:2px;border-radius:99px;padding:5px 12px;font:600 13px/1.2 inherit;background:#1b1d20d9;color:#f1eee8;border:1px solid #ffffff26;cursor:pointer}#alAtlas:active{transform:scale(.96)}</style>
+</head>
+<body>
+<div class="vd-fondo cr-luces" id="crFondo" aria-hidden="true"><canvas width="96" height="64"></canvas><canvas width="96" height="64"></canvas><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>
+<canvas id="lienzo" tabindex="-1" aria-label="Modelo 3D. Gira con un dedo, acerca con dos y toca una pieza para verla."></canvas>
+<div id="app"></div>
+<p id="carga">Armando el modelo…</p>
+<script src="../cristal.js"></script>
+<script src="three.min.js"></script>
+<script src="../vidrio.js"></script>
+<script src="motor.js"></script>
+<script src="temas-fotos.js"></script>
+<script src="fotos.js"></script>
+<script src="pulmon-adentro.js"></script>
+<script src="pulmon.js"></script>
+</body>
+</html>
