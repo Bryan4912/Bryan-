@@ -1616,7 +1616,7 @@ function X2(b) { return !!(b.extra && b.extra.pelo2); }
 const PELO_P = {}; // el pelo se baja desde el principio, junto con la piel
 function cargaPelo(b) {
   return PELO_P[b.sex] ||= (async () => { const r = await fetch(`m/${b.sex}/pelo.json`); if (!r.ok) return null; const meta = await r.json();
-    const buf = await fetchBin(`m/${b.sex}/pelo.bin`); return { meta, buf }; })();
+    const buf = await fetchBin(`m/${b.sex}/pelo.bin`, null, 'low'); return { meta, buf }; })();
 }
 function cueroTex(b) {
   const X = b.extra; if (!X || !X.pelo || !b.skinBase) return; const n = b.skinBase.length / 4; const nd = b.skinDup ? b.skinDup.length : 0;
@@ -1657,7 +1657,7 @@ function mallasPelo2(b, D, mesh, mat, col) {
     const g = new THREE.BufferGeometry(); g.setAttribute('aP', new THREE.BufferAttribute(aP, 3)); g.setAttribute('aT', new THREE.BufferAttribute(aT, 4, true)); g.setAttribute('aD', new THREE.BufferAttribute(aD, 4, true));
     g.setAttribute('aI', new THREE.BufferAttribute(aI, 1)); g.setAttribute('aE', new THREE.BufferAttribute(aE, 1, true)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 10);
     const menos = (cada, salto) => { const J = []; for (let i = 0; i < N; i += cada) for (let j = 0; j < S - 1; j += salto) { const a = (i * S + j) * 2, c = (i * S + Math.min(S - 1, j + salto)) * 2; J.push(a, a + 1, c, a + 1, c + 1, c); } return new THREE.BufferAttribute(new Uint32Array(J), 1); };
-    const m = mat(col, 0.5, 0.45, 1); m.userData.k = st.nombre === 'cola' ? 3 : 0; const o_ = mesh(g, m, 4); o_.userData.niv = [g.index, menos(2, 1)]; out.push(o_);
+    const m = mat(col, 0.5, 0.45, 1); m.userData.k = st.nombre === 'cola' ? 3 : 0; const o_ = mesh(g, m, 4); o_.userData.niv = [g.index, b.sex === 'm' ? menos(4, 2) : menos(2, 1)]; out.push(o_);
   }
   return out;
 }
@@ -1718,9 +1718,10 @@ const loadState = { total: 0, done: 0 };
 function progress(txt) { const L = $('#loading'); if (txt === null) { L.style.display = 'none'; return; } L.style.display = ''; $('#loadTxt').textContent = txt; $('#loadBar').style.width = (loadState.total ? Math.round(100 * loadState.done / loadState.total) : 5) + '%'; }
 function b64ToBuf(t) { t = t.trim(); if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t).buffer; const bin = atob(t); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out.buffer; }
 // binary model files are published as base64 text (.txt)
-async function fetchBin(url, onBytes) { const buf = await fetchBuf(url.replace(/\.bin$/, '.txt'), onBytes); return b64ToBuf(new TextDecoder().decode(buf)); }
-async function fetchBuf(url, onBytes) {
-  const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
+const PIEL = {}; // la piel se pide desde el principio
+async function fetchBin(url, onBytes, prisa) { const buf = await fetchBuf(url.replace(/\.bin$/, '.txt'), onBytes, prisa); return b64ToBuf(new TextDecoder().decode(buf)); }
+async function fetchBuf(url, onBytes, prisa) {
+  const r = await fetch(url, prisa ? { priority: prisa } : {}); if (!r.ok) throw new Error(url + ' ' + r.status);
   if (!r.body || !r.body.getReader) { const b = await r.arrayBuffer(); onBytes && onBytes(b.byteLength); return b; }
   const rd = r.body.getReader(); const chunks = []; let n = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); n += value.length; onBytes && onBytes(value.length); }
@@ -1732,7 +1733,7 @@ async function loadLayer(b, L) {
   loadState.total += info.bytes;
   b.layerPend[L] = (async () => {
     progress('Cargando ' + ({ skin: 'piel', bone: 'huesos', muscle: 'músculos', organ: 'órganos', vessel: 'vasos', nerve: 'sistema nervioso' }[L]) + '…');
-    const buf = await fetchBin(`m/${b.sex}/${L}.bin`, (n) => { loadState.done += n * 0.75; progress($('#loadTxt').textContent); });
+    const buf = await (L === 'skin' && PIEL[b.sex]) || await fetchBin(`m/${b.sex}/${L}.bin`, (n) => { loadState.done += n * 0.75; progress($('#loadTxt').textContent); });
     await MeshoptDecoder.ready;
     const h = new Uint32Array(buf, 0, 6); const nv = h[1], ni = h[2]; let off = 24;
     const take = (len) => { const a = new Uint8Array(buf, off, len); off += len + ((4 - (len % 4)) % 4); return a; };
@@ -1757,7 +1758,7 @@ const FINURA = [0, 0.0005, 0.001]; // cuánto se puede separar cada nivel de la 
 async function cargaLigera(b, L) {
   const m = b.meshes[L]; if (!m || m.niv) return; m.niv = [];
   try {
-    const buf = await fetchBin(`m/${b.sex}/${L}_lod.bin`), h = new Uint32Array(buf, 0, 6), P = m.geo.attributes.aPos.array; if (h[0] !== 0x444f4c31) return; let off = 8 + h[1] * 8; const niv = [{ index: m.geo.index }];
+    const buf = await fetchBin(`m/${b.sex}/${L}_lod.bin`, null, 'low'), h = new Uint32Array(buf, 0, 6), P = m.geo.attributes.aPos.array; if (h[0] !== 0x444f4c31) return; let off = 8 + h[1] * 8; const niv = [{ index: m.geo.index }];
     for (let k = 0; k < h[1]; k++) { const n = h[2 + k * 2], l = h[3 + k * 2], I = new Uint8Array(n * 4); MeshoptDecoder.decodeIndexBuffer(I, n, 4, new Uint8Array(buf, off, l)); off += l + ((4 - (l % 4)) % 4);
       const J = new Uint32Array(I.buffer), T = []; let p = -1; for (let i = 0; i < n; i += 3) { const q = P[J[i] * 4 + 3]; if (q !== p) { if (T.length) T[T.length - 1][2] = i; T.push([p = q, i, n]); } } // [pieza, desde, hasta]
       const index = new THREE.BufferAttribute(new Uint32Array(n), 1); index.setUsage(THREE.DynamicDrawUsage); niv.push({ index, J, T, v: -1, h: NaN, n: 0 }); }
@@ -2803,7 +2804,7 @@ function nomAvisoMusculos() { if (NOM.pausa || !NOM.on) return; try { if (localS
 // ---------------------------------------------------------------- cuándo se dibuja el 3D: sólo si algo cambió. En ligero va menos fino mientras se mueve y fino al quedar quieto
 const DIB = { f: NaN, n: 0, t: 0, prox: 0, fino: false, listo: false, pr: 0, orilla: null, tope: {}, q: [], ant: 0, rep: false, raf: [], tr: 0, vivo: 0 }, sinFirma = new Set([sharedU.uTime, sharedU.uPul, PELO_PX]);
 const prFino = () => Math.min(devicePixelRatio, 2, Math.max(1, Math.sqrt(4.2e6 / (LZ.W * LZ.H))));
-{ const g = RITMO.lee('ritmo3d.2'); DIB.fin = g && g.k === RITMO.llave ? g.p : { sala: 1.5, mueve: 1.25 }; }
+{ const g = RITMO.lee('ritmo3d.3'); DIB.fin = g && g.k === RITMO.llave ? g.p : { sala: 1.3, mueve: 1.25 }; }
 function firma3D() {
   let h = 5381; const n = (v) => { h = (Math.imul(h, 33) ^ Math.round(v * 2e4)) | 0; };
   const nu = (v) => { if (v == null) n(-7); else if (typeof v === 'number') n(v); else if (typeof v === 'boolean') n(v ? 1 : 0); else if (v.isTexture) { n(v.id); n(v.version); } else if (v.isColor) { n(v.r); n(v.g); n(v.b); } else if (v.elements) { for (const e of v.elements) n(e); } else if (v.x !== undefined) { n(v.x); n(v.y); if (v.z !== undefined) n(v.z); if (v.w !== undefined) n(v.w); } };
@@ -2831,10 +2832,10 @@ function dibuja(ya) {
 // en ligero: si los cuadros salen tarde baja un poco la finura; si sobran, la sube hasta donde aguante
 function mideRitmo(ah, cual) {
   const d = ah - DIB.ant, meta = ctl.auto && !ptrs.size ? 33.4 : 16.7; DIB.ant = ah; if (RITMO.pausa()) { DIB.q.length = 0; return; } if (DIB.cual !== cual + meta) { DIB.cual = cual + meta; DIB.q.length = 0; return; } if (d > 220) { DIB.q.length = 0; return; } const Q = DIB.q; Q.push(d); if (Q.length < 24) return; const m = meta > 20 ? 2 * DIB.raf.slice().sort((a, b) => a - b)[DIB.raf.length >> 1] : Q.sort((a, b) => a - b)[12]; Q.length = 0; const P = DIB.fin, v = P[cual]; // girando solito manda qué tan suave va el menú
-  const G = DIB.tope[cual] ||= { alto: 9, bajo: 0.9, de: 0, m: 0 };
-  if (G.de) { const de = G.de; G.de = 0; if (m > G.m * 0.93) { G.bajo = P[cual] = de; return RITMO.guarda('ritmo3d.2', { k: RITMO.llave, p: P }); } } // bajar no ayudó: se queda como estaba
-  if (m > meta * 1.42 && v > G.bajo + 0.02) { G.de = v; G.m = m; G.alto = v * 0.97; P[cual] = Math.max(G.bajo, v * 0.86); } else if (m < meta * 1.12 && v < Math.min(G.alto, prFino()) - 0.02) P[cual] = Math.min(prFino(), G.alto, v * 1.12);
-  if (P[cual] !== v) RITMO.guarda('ritmo3d.2', { k: RITMO.llave, p: P });
+  const G = DIB.tope[cual] ||= { alto: 9, bajo: 0.9, de: 0, m: 0 }, max = cual === 'sala' ? Math.min(1.6, prFino()) : prFino(), va = (p) => { if (p !== v) { P[cual] = p; RITMO.guarda('ritmo3d.3', { k: RITMO.llave, p: P }); } };
+  if (meta > 20) { if (m > 42 && v > 1.05) { G.alto = v * 0.97; va(Math.max(1, v * 0.88)); } else if (m < 35.4 && v < Math.min(G.alto, max) - 0.02) va(Math.min(max, G.alto, v * 1.1)); return; }
+  if (G.de) { const de = G.de; G.de = 0; if (m > G.m * 0.93) { G.bajo = de; return va(de); } } // bajar no ayudó: se queda como estaba
+  if (m > meta * 1.42 && v > G.bajo + 0.02) { G.de = v; G.m = m; G.alto = v * 0.97; va(Math.max(G.bajo, v * 0.86)); } else if (m < meta * 1.12 && v < Math.min(G.alto, max) - 0.02) va(Math.min(max, G.alto, v * 1.12));
 }
 // el cuerpo se desvanece al llegar al menú
 function orilla() {
@@ -2843,7 +2844,8 @@ function orilla() {
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), DIB.orM); q.frustumCulled = false; DIB.orE = new THREE.Scene(); DIB.orE.add(q); DIB.orC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); }
   const [eje, n] = DIB.orilla; DIB.orM.uniforms.uA.value.set(eje, n / (eje ? LZ.H : LZ.W)); const ac = renderer.autoClear; renderer.autoClear = false; renderer.render(DIB.orE, DIB.orC); renderer.autoClear = ac;
 }
-RITMO.alCambiar(() => { DIB.pr = 0; DIB.fino = false; sharedU.uFino.value = RITMO.ligero ? 0 : 1; resize(); }); sharedU.uFino.value = RITMO.ligero ? 0 : 1; RITMO.pausa = () => !document.body.classList.contains('listo') || $('#loading').style.display !== 'none' || UI.expo;
+RITMO.alCambiar(() => { DIB.pr = 0; DIB.fino = false; ponLigero(); resize(); });
+function ponLigero() { sharedU.uFino.value = RITMO.ligero ? 0 : 1; lampMat.haz.side = RITMO.ligero ? THREE.FrontSide : THREE.DoubleSide; lampMat.haz.needsUpdate = true; } RITMO.pausa = () => !document.body.classList.contains('listo') || $('#loading').style.display !== 'none' || UI.expo;
 { const otra = () => { DIB.rep = true; }; for (const e of ['click', 'keyup', 'change']) addEventListener(e, () => setTimeout(otra, 700), { passive: true, capture: true }); document.addEventListener('visibilitychange', otra); canvas.addEventListener('webglcontextrestored', otra); } // por si algo cambió sin avisar
 function loop() {
   requestAnimationFrame(loop);
@@ -3005,7 +3007,7 @@ function renderSemestres() {
     const mats = s.materias.map((m) => m.nombre.replace(/ y su Laboratorio| Humana y Disección| Aplicada a la Medicina/g, '')); const ex = semExpos(s), mi = semMicros(s);
     const th = [...ex.map((x) => 'clips/' + x + '.jpg'), ...mi.map((m) => 'clips/m-' + m + '.jpg')].slice(0, 4);
     const num = s.n === 11 ? '11<sup>.º</sup>y 12' : s.n + `<sup>${ord(s.n)}</sup>`;
-    return `<button class="semc" data-n="${s.n}" style="--h:${(k * 31 + 200) % 360}"><span class="ir">Ver temas ›</span><span class="num">${num}</span><span class="lbl">semestre</span><span class="mats">${esc(mats.slice(0, 4).join(' · '))}${mats.length > 4 ? ' · +' + (mats.length - 4) : ''}</span>${th.length ? `<span class="ths">${th.map((u) => `<img alt="" loading="lazy" src="${u}">`).join('')}</span>` : ''}</button>`;
+    return `<button class="semc" data-n="${s.n}" style="--h:${(k * 31 + 200) % 360}"><span class="ir">Ver temas ›</span><span class="num">${num}</span><span class="lbl">semestre</span><span class="mats">${esc(mats.slice(0, 4).join(' · '))}${mats.length > 4 ? ' · +' + (mats.length - 4) : ''}</span>${th.length ? `<span class="ths">${th.map((u) => `<img alt="" loading="lazy" fetchpriority="low" src="${u}">`).join('')}</span>` : ''}</button>`;
   }).join('');
 }
 const SEM = { tm: 0, quieto: 0 };
@@ -3043,6 +3045,10 @@ function brilloTex(k) { const c = document.createElement('canvas'); c.width = c.
   if (k) { gr.addColorStop(0, 'rgba(255,255,255,0.22)'); gr.addColorStop(0.18, 'rgba(255,255,255,0.10)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.03)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
   else { gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.07, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.2, 'rgba(255,255,255,0.3)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.06)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); }
+// ruido suave que se repite, para la niebla del modo ligero
+function nieblaTex() { const n = 64, D = new Uint8Array(n * n * 4), R = [8, 16, 32].map((k) => [k, Float32Array.from({ length: k * k }, () => Math.random())]); const v = ([k, A], x, y) => { const X = x / n * k, Y = y / n * k, i = Math.floor(X), j = Math.floor(Y), s = (t) => t * t * (3 - 2 * t), f = s(X - i), g = s(Y - j), h = (a, b) => A[((b + k) % k) * k + ((a + k) % k)]; return (h(i, j) * (1 - f) + h(i + 1, j) * f) * (1 - g) + (h(i, j + 1) * (1 - f) + h(i + 1, j + 1) * f) * g; };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const q = 0.5 * v(R[0], x, y) + 0.3 * v(R[1], x, y) + 0.2 * v(R[2], x, y); D.fill(Math.round(q * 255), (y * n + x) * 4, (y * n + x) * 4 + 4); }
+  const t = new THREE.DataTexture(D, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }
 const lampMat = (() => {
   const vs = 'varying vec3 vN; varying vec3 vV; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }';
   const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
@@ -3060,21 +3066,21 @@ const lampMat = (() => {
     cable: new THREE.MeshBasicMaterial({ color: 0x101113 }),
     brillo: new THREE.SpriteMaterial({ map: brilloTex(0), color: 0xfff1d6, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }),
     halo: new THREE.SpriteMaterial({ map: brilloTex(1), color: 0xffd8a6, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, opacity: 0 }),
-    haz: new THREE.ShaderMaterial(Object.assign({ side: THREE.DoubleSide, uniforms: { uLamp: sharedU.uLamp, uTime: sharedU.uTime, uFino: sharedU.uFino },
+    haz: new THREE.ShaderMaterial(Object.assign({ side: THREE.DoubleSide, uniforms: { uLamp: sharedU.uLamp, uTime: sharedU.uTime, uFino: sharedU.uFino, uNb: { value: nieblaTex() } },
       vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying vec3 vP; void main(){ vUv = uv; vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
-      fragmentShader: 'uniform float uLamp; uniform float uTime; uniform float uFino; varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying vec3 vP;' +
+      fragmentShader: 'uniform float uLamp; uniform float uTime; uniform float uFino; uniform sampler2D uNb; varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying vec3 vP;' +
         ' float h3(vec3 p){ p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }' +
         ' float vn(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h3(i), h3(i + vec3(1.0, 0.0, 0.0)), f.x), mix(h3(i + vec3(0.0, 1.0, 0.0)), h3(i + vec3(1.0, 1.0, 0.0)), f.x), f.y), mix(mix(h3(i + vec3(0.0, 0.0, 1.0)), h3(i + vec3(1.0, 0.0, 1.0)), f.x), mix(h3(i + vec3(0.0, 1.0, 1.0)), h3(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }' +
         ' void main(){ float c = abs(dot(normalize(vN), normalize(vV))); float y = vUv.y;' +
-        ' float niebla = 0.5 * vn(vP * vec3(2.6, 1.1, 2.6) + vec3(0.0, -uTime * 0.05, uTime * 0.02)) + 0.25; if (uFino > 0.5) niebla += -0.25 + 0.3 * vn(vP * vec3(7.0, 2.5, 7.0) + vec3(uTime * 0.03, -uTime * 0.09, 0.0)) + 0.2 * vn(vP * vec3(19.0, 6.0, 19.0) + vec3(0.0, uTime * 0.05, uTime * 0.04));' +
-        ' float cerca = 0.22 + 0.78 * pow(y, 3.0); float a = uLamp * 0.11 * cerca * pow(c, 2.6) * (0.45 + 1.1 * niebla) * smoothstep(0.0, 0.1, y);' +
+        ' float niebla; if (uFino < 0.5) niebla = texture2D(uNb, vec2(vUv.x * 2.0 + uTime * 0.004, vUv.y * 0.9 + uTime * 0.016)).r; else niebla = 0.5 * vn(vP * vec3(2.6, 1.1, 2.6) + vec3(0.0, -uTime * 0.05, uTime * 0.02)) + 0.3 * vn(vP * vec3(7.0, 2.5, 7.0) + vec3(uTime * 0.03, -uTime * 0.09, 0.0)) + 0.2 * vn(vP * vec3(19.0, 6.0, 19.0) + vec3(0.0, uTime * 0.05, uTime * 0.04));' +
+        ' float cerca = 0.22 + 0.78 * pow(y, 3.0); float a = uLamp * (uFino < 0.5 ? 0.21 : 0.11) * cerca * pow(c, 2.6) * (0.45 + 1.1 * niebla) * smoothstep(0.0, 0.1, y);' +
         ' gl_FragColor = vec4(1.0, 0.87, 0.66, a); }' }, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })),
     polvo: new THREE.ShaderMaterial(Object.assign({ uniforms: { uLamp: sharedU.uLamp, uTime: sharedU.uTime, uPx: { value: renderer.getPixelRatio() } },
       vertexShader: 'attribute float aPh; uniform float uTime; uniform float uPx; varying float vA; void main(){ vec3 p = position; p.x += sin(uTime * 0.23 + aPh) * 0.03; p.y += sin(uTime * 0.11 + aPh * 1.7) * 0.06; p.z += cos(uTime * 0.19 + aPh) * 0.03; vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_PointSize = min(uPx * 1.8 * (3.5 / -mv.z), uPx * 7.0); vA = (0.45 + 0.55 * sin(uTime * 0.7 + aPh * 3.0)) * smoothstep(0.7, 1.6, -mv.z); gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'uniform float uLamp; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); float a = uLamp * vA * 0.3 * (1.0 - smoothstep(0.0, 0.5, d)); gl_FragColor = vec4(1.0, 0.92, 0.75, a); }' }, add)),
   };
 })();
-sinFirma.add(lampMat.polvo.uniforms.uPx);
+sinFirma.add(lampMat.polvo.uniforms.uPx); ponLigero();
 const polvoGeo = (() => { const N = 220, P = new Float32Array(N * 3), F = new Float32Array(N); for (let i = 0; i < N; i++) { const t = Math.random(), y = -0.06 - t * 2.1, R = (0.15 + t * 0.78) * Math.sqrt(Math.random()), a = Math.random() * 6.2832; P[i * 3] = Math.cos(a) * R; P[i * 3 + 1] = y; P[i * 3 + 2] = Math.sin(a) * R; F[i] = Math.random() * 100; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aPh', new THREE.BufferAttribute(F, 1)); return g; })();
 function hazLampara(b) {
   const g = new THREE.Group(); g.position.set(LAMP_P.x, LAMP_P.y - 0.05, LAMP_P.z);
@@ -3291,9 +3297,10 @@ async function boot() {
   Intro.run({ gift: !store.get('giftSeen', false), fin: () => { if (!store.get('tourSeen', false)) startTour(); } });
   resize(); placeCamera(); loop();
   progress('Preparando el cuerpo humano…');
-  const contentP = loadContent(); for (const sex of ['m', 'f']) cargaPelo({ sex }).catch(() => {});
+  for (const sex of ['m', 'f']) PIEL[sex] = fetchBin(`m/${sex}/skin.bin`, (n) => { loadState.done += n * 0.75; }, 'high');
+  const contentP = loadContent(); Promise.allSettled(Object.values(PIEL)).then(() => { for (const sex of ['m', 'f']) cargaPelo({ sex }).catch(() => {}); });
   try {
-    const [mm, ff] = await Promise.all([fetch('m/m/parts.json').then((r) => r.json()), fetch('m/f/parts.json').then((r) => r.json())]);
+    const [mm, ff] = await Promise.all([fetch('m/m/parts.json', { priority: 'high' }).then((r) => r.json()), fetch('m/f/parts.json', { priority: 'high' }).then((r) => r.json())]);
     bodies.m = new Body('m', mm); bodies.f = new Body('f', ff);
     bodies.m.group.position.x = POS.both.m; bodies.f.group.position.x = POS.both.f; hazLampara(bodies.m); hazLampara(bodies.f); hazPiso();
     showKeys(['piel'], { ghost: false });
