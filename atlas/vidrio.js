@@ -5,7 +5,7 @@
   const D = document, W = window;
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const lim = (x, a, b) => Math.max(a, Math.min(b, x)), mez = (a, b, t) => a + (b - a) * t, suave = (t) => t * t * (3 - 2 * t), m3 = (n) => ((n % 3) + 3) % 3;
-  const quieto = () => W.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const quieto = () => W.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, lig = () => !!(W.RITMO && W.RITMO.ligero);
   const nz = (s) => String(s).toLowerCase().normalize('NFC').replace(/ñ/g, 'nh').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const IC = {
     gira: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.6 6.2h6.8v9.6H8.6z"/><path d="M5.6 7.6 3 8.4v5.8l2.6.7M18.4 7.6l2.6.8v5.8l-2.6.7"/><path d="M7 19.6c3.2 1.1 6.800 1.1 10 0m-2.300-1.500L17 19.600l-1.600 2.200"/></svg>',
@@ -81,7 +81,7 @@ ${caja('texto', '<div class="vt-cab"><h3></h3><span></span></div><div class="lee
       if (!V.abierto) return; V.raf = requestAnimationFrame(tic); paso(Math.min(0.034, Math.max(0.001, (ts - V.t0) / 1000 || 0.016))); V.t0 = ts;
     }
     function paso(dt) {
-      V.T += dt; const T = V.T, qt = quieto();
+      V.T += dt; const T = V.T, qt = quieto(), lg = lig();
       if (!(V.G && V.G.modo === 'mueve')) { V.vq += ((V.Q - V.q) * 88 - V.vq * 14.5) * dt; V.q += V.vq * dt; if (Math.abs(V.Q - V.q) < 4e-4 && Math.abs(V.vq) < 3e-3) { V.q = V.Q; V.vq = 0; } }
       const k = Math.floor(V.q + 1e-6), f = V.q - k, sf = Math.sin(Math.PI * lim(f, 0, 1)), th = V.th;
       B.forEach((b, i) => {
@@ -90,7 +90,7 @@ ${caja('texto', '<div class="vt-cab"><h3></h3><span></span></div><div class="lee
         if (!vuelta) gi -= lim(V.vq * 5.5, -16, 16) + sf * 9 * Math.sign(V.vq || 1) * Math.min(1, Math.abs(V.vq)); else gi += sf * 26;
         // entrada: llegan volando
         if (b.e < 1) { b.et = (b.et || 0) + dt; b.e = qt ? 1 : lim((b.et - i * 0.12) / 0.85, 0, 1); } const e = 1 - Math.pow(1 - b.e, 3), le = 1 - e;
-        resorte(b, dt); const vi = qt ? 0 : 1; let rx = b.rx + vi * (0.85 * Math.sin(T * 0.62 + i * 2.1) - V.my * 2.2), ry = b.ry + vi * (1.15 * Math.sin(T * 0.47 + i * 1.7) + V.mx * 3), dy = vi * 2.6 * Math.sin(T * 0.8 + i * 1.3);
+        resorte(b, dt); const vi = qt || lg ? 0 : 1; let rx = b.rx + vi * (0.85 * Math.sin(T * 0.62 + i * 2.1) - V.my * 2.2), ry = b.ry + vi * (1.15 * Math.sin(T * 0.47 + i * 1.7) + V.mx * 3), dy = vi * 2.6 * Math.sin(T * 0.8 + i * 1.3);
         if (V.pie) rx -= gi; else ry += gi;
         let x = V.pie ? V.An / 2 : p, y = V.pie ? p : V.Al / 2; if (le > 0) { z -= le * 900; if (V.pie) { y += le * (i - 1) * 220; rx -= le * 50; } else { x += le * (i - 1) * 360; ry += le * (1 - i) * 62; } }
         b.el.style.visibility = b.e > 0.001 ? 'visible' : 'hidden';
@@ -101,7 +101,7 @@ ${caja('texto', '<div class="vt-cab"><h3></h3><span></span></div><div class="lee
       // fotos: se levanta la que coincide con lo que se dice; al cambiar de foto el cuadrito se voltea
       F.forEach((ft, n) => {
         const on = V.lev === n ? 1 : 0; ft.vs += ((on - ft.s) * 170 - ft.vs * 17) * dt; ft.s += ft.vs * dt; if (ft.g < 1) { const g0 = ft.g; ft.g = Math.min(1, ft.g + dt / 0.62); if (g0 < 0.5 && ft.g >= 0.5) cambia(ft); }
-        if (!ft.f && !ft.sig) return; const s = ft.s, gi = ft.g < 0.5 ? ft.g * 180 : (ft.g - 1) * 180, vi = qt ? 0 : 1, r = B[2], hacia = V.pie ? 0 : lugar(2, Math.round(V.q)).s === 0 ? 1 : -1;
+        if (!ft.f && !ft.sig) return; const s = ft.s, gi = ft.g < 0.5 ? ft.g * 180 : (ft.g - 1) * 180, vi = qt || lg ? 0 : 1, r = B[2], hacia = V.pie ? 0 : lugar(2, Math.round(V.q)).s === 0 ? 1 : -1;
         const x = ft.x + (V.pie ? (1 - n) * 7 * s : hacia * ft.w * 0.075 * s), y = ft.y + (V.pie ? -ft.h * 0.15 * s : (1 - n) * 15 * s), z = 6 + 84 * s, es = 1 + (V.pie ? 0.13 : 0.075) * s;
         ft.b.style.transform = `translate3d(${(x - ft.w * (KF - 1) / 2).toFixed(2)}px,${(y - ft.h * (KF - 1) / 2).toFixed(2)}px,${z.toFixed(1)}px) rotateX(${(vi * 1.1 * Math.sin(T * 0.7 + n * 1.9) + (V.pie ? 7 : 0) * s).toFixed(2)}deg) rotateY(${((V.pie ? gi : gi) + vi * 1.4 * Math.sin(T * 0.55 + n * 2.3) - hacia * 9 * s).toFixed(2)}deg) scale(${(es / KF).toFixed(4)})`;
         ft.b.style.setProperty('--s', lim(s, 0, 1).toFixed(3)); ft.br.style.transform = `translate3d(${lim((r.Ry || 0) * 1.5 + s * 22 - 6 * n, -44, 44).toFixed(2)}%,0,0)`;
@@ -161,7 +161,7 @@ ${caja('texto', '<div class="vt-cab"><h3></h3><span></span></div><div class="lee
     }
     function levanta(i, seg = 4.6) { if (!F[i] || !(F[i].f || F[i].sig)) return; V.lev = i; V.levT = V.T + seg; const f = F[i].sig || F[i].f; if (f) ponFondo(f.src); }
     let fon = 0, fonU = ''; function ponFondo(u) {
-      if (!u || u === fonU) return; fonU = u; const im = trae(u), pinta = () => { if (fonU !== u) return; const C = el.querySelectorAll('.vd-fondo canvas'), c = C[fon ^= 1], g = c.getContext('2d', { willReadFrequently: true }), p = D.createElement('canvas'), q = D.createElement('canvas'); try { p.width = 9; p.height = 6; p.getContext('2d').drawImage(im, 0, 0, 9, 6); q.width = 30; q.height = 20; const h = q.getContext('2d'); h.imageSmoothingQuality = 'high'; h.drawImage(p, 0, 0, 30, 20); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, 96, 64); g.drawImage(q, 0, 0, 96, 64); const I = g.getImageData(0, 0, 96, 64), A = I.data; let sat = 0; for (let k = 0; k < A.length; k += 64) sat += Math.max(A[k], A[k + 1], A[k + 2]) - Math.min(A[k], A[k + 1], A[k + 2]); sat /= A.length / 64; const t = lim(1 - sat / 34, 0, 1), cl = D.documentElement.dataset.bg === 'blanco'; for (let k = 0; k < A.length; k += 4) { const l = A[k] * 0.3 + A[k + 1] * 0.59 + A[k + 2] * 0.11, tin = [0.42, 0.74, 1.35], b = cl ? 60 : 0, m = cl ? 0.86 : 0.64; for (let j = 0; j < 3; j++) A[k + j] = lim(b + m * mez(l + (A[k + j] - l) * 2.1, l * tin[j], t * 0.8), 0, 255); } g.putImageData(I, 0, 0); } catch (e) { return; } C[fon].classList.add('on'); C[fon ^ 1].classList.remove('on'); };
+      if (!u || u === fonU) return; fonU = u; const im = trae(u), pinta = () => { if (fonU !== u) return; const C = el.querySelectorAll('.vd-fondo canvas'), c = C[fon ^= 1], g = c.getContext('2d', { willReadFrequently: true }), p = D.createElement('canvas'), q = D.createElement('canvas'); try { p.width = 9; p.height = 6; p.getContext('2d').drawImage(im, 0, 0, 9, 6); q.width = 30; q.height = 20; const h = q.getContext('2d'); h.imageSmoothingQuality = 'high'; h.drawImage(p, 0, 0, 30, 20); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, 96, 64); g.drawImage(q, 0, 0, 96, 64); const I = g.getImageData(0, 0, 96, 64), A = I.data; let sat = 0; for (let k = 0; k < A.length; k += 64) sat += Math.max(A[k], A[k + 1], A[k + 2]) - Math.min(A[k], A[k + 1], A[k + 2]); sat /= A.length / 64; const t = lim(1 - sat / 34, 0, 1), cl = D.documentElement.dataset.bg === 'blanco'; for (let k = 0; k < A.length; k += 4) { const l = A[k] * 0.3 + A[k + 1] * 0.59 + A[k + 2] * 0.11, tin = [0.42, 0.74, 1.35], b = cl ? 60 : 0, m = cl ? 0.86 : 0.64; for (let j = 0; j < 3; j++) A[k + j] = lim(b + m * mez(l + (A[k + j] - l) * 2.1, l * tin[j], t * 0.8), 0, 255); } g.putImageData(I, 0, 0); if (lig()) W.RITMO.fondo(g, 96, 64, { n: 0.8, b: 0.34, ln: 0.5, lb: 0.34 }); } catch (e) { return; } C[fon].classList.add('on'); C[fon ^ 1].classList.remove('on'); };
       if (im.complete && im.naturalWidth) pinta(); else im.addEventListener('load', pinta, { once: true });
     }
     let verN = -1, verT = -1e9; function abreFoto(i, t) {

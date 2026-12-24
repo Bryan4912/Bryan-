@@ -445,6 +445,7 @@ function arranca() {
   TAM = tema.tam || 1; METROS = tema.metros || 1; tema.fuentes ||= W.EXPO.fuentes; D.documentElement.style.setProperty('--acento', tema.acento || '#ff8a4c');
   lienzo = $('#lienzo');
   R = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: PRUEBA });
+  if (W.RITMO) W.RITMO.tarjeta(R);
   R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = tema.luz ?? 1.12; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false; R.localClippingEnabled = true;
   lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); aviso('El 3D se pausó. Vuelve a abrir la página.'); });
   cam = new T.PerspectiveCamera(32, 1, .01, 100); escena = new T.Scene();
@@ -743,10 +744,11 @@ let bajo = 0;
 function actua() { memo = null; const ah0 = performance.now(); for (const p of L) if (p.tapada) { p.tapada = false; p.visto = ah0; } if (E.sep > 0) { bajo = 0; for (const p of L) if (!p.bb.isEmpty() && presente(p) && (!E.aisla || E.aisla.has(p.id))) bajo = Math.max(bajo, (caja0.min.y - p.bb.min.y - desfase(p).y) / E.sep); } E.hayLuz = [...E.luz].some(x => P[x] && presente(P[x])); for (const p of L) { p.meta = objetivo(p); } amplia(E.modo === 'arma' || P[E.sel]?.temporal ? alcance() : 1); contorno(); sombra = true; toca(6); pintaEstado(); }
 
 /* ============ Un paso de tiempo ============ */
+const LIG = () => !!(W.RITMO && W.RITMO.ligero); let fina = 0, tMov = 0;   // en ligero: menos fino mientras se mueve y fino al quedar quieto
 let nSom = 0, previo = 0, lento = 0, cuadros = 0, dprA = 1, idT0 = 0, centrado = false;
 function cuadro(t) {
   requestAnimationFrame(cuadro); const bruto = Math.max(0, (t - previo) / 1000); previo = t; const dt = Math.min(.05, bruto); const act = tic(dt);   /* el primer cuadro puede traer una hora más vieja que `previo`: sin el tope, el encuadre se iba millones de pixeles y el modelo tardaba segundos en aparecer */
-  if (act || sucio > 0) { if (sucio > 0) sucio--; tapa(t); dibuja(); if (bruto < .2) { cuadros++; lento += bruto; if (cuadros === 50) { if (lento / 50 > 1 / 34 && dprA > 1) { dprA = Math.max(1, dprA * .78); mide(); } cuadros = lento = 0; } } } else { cuadros = lento = 0; }
+  if (act || sucio > 0) { if (fina === 2) { fina = 0; mide(); } if (!fina) tMov = t; if (sucio > 0) sucio--; tapa(t); dibuja(); if (fina && !sucio) fina = 2; if (bruto < .2) { cuadros++; lento += bruto; if (cuadros === 50) { if (lento / 50 > 1 / 34 && dprA > 1) { dprA = Math.max(1, dprA * .78); mide(); } cuadros = lento = 0; } } } else { cuadros = lento = 0; if (LIG() && !fina && listo && t - tMov > 170) { fina = 1; mide(); sucio = 1; } }
 }
 function tic(dt) {
   let viva = false; const ve = (a, b) => { if (a !== b) viva = true; return b; }; memo = null; S.real = dt;
@@ -971,7 +973,7 @@ function marco() {
 function asa() { const a = $('#asa'), p = $('#panel'); let y0 = 0, h0 = 0, m = 0; a.addEventListener('pointerdown', e => { y0 = e.clientY; h0 = p.offsetHeight; m = 0; a.setPointerCapture(e.pointerId); }); a.addEventListener('pointermove', e => { if (!h0) return; const d = y0 - e.clientY; m = Math.max(m, Math.abs(d)); if (m > 6) { p.dataset.alto = d > 0 ? 'alto' : 'bajo'; } }); a.addEventListener('pointerup', () => { if (m <= 6) p.dataset.alto = p.dataset.alto === 'alto' ? 'bajo' : p.dataset.alto === 'bajo' ? '' : 'alto'; h0 = 0; }); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.dataset.alto = p.dataset.alto === 'alto' ? '' : 'alto'; } }); }
 let tAv = 0; function aviso(t) { const a = $('#aviso'); if (!a) return; a.textContent = t; a.className = 've'; clearTimeout(tAv); tAv = setTimeout(() => { a.className = ''; }, 3600); }
 function mide() {
-  const r = { width: lienzo.clientWidth, height: lienzo.clientHeight }; AN = Math.max(1, r.width); AL = Math.max(1, r.height); const tope = Math.min(devicePixelRatio || 1, 2); if (!mide.t) { mide.t = 1; dprA = tope; } const d = Math.min(dprA, tope); uDpr.value = d; uPx.value = 1.7 * d; if (R.getPixelRatio() !== d) R.setPixelRatio(d); const z = R.getSize(new T.Vector2()); if (z.x !== AN || z.y !== AL) R.setSize(AN, AL, false); uAlto.value = AL * d; contM.uniforms.r.value.set(AN * d, AL * d);
+  const r = { width: lienzo.clientWidth, height: lienzo.clientHeight }; AN = Math.max(1, r.width); AL = Math.max(1, r.height); const tope = Math.min(devicePixelRatio || 1, 2); if (!mide.t) { mide.t = 1; dprA = LIG() ? Math.min(1.35, tope) : tope; } const d = fina ? tope : Math.min(dprA, tope); uDpr.value = d; uPx.value = 1.7 * d; if (R.getPixelRatio() !== d) R.setPixelRatio(d); const z = R.getSize(new T.Vector2()); if (z.x !== AN || z.y !== AL) R.setSize(AN, AL, false); uAlto.value = AL * d; contM.uniforms.r.value.set(AN * d, AL * d);
   if (CL.on) { const ba = $('#barra'), lado = CL.vd.V.pie && AL > 140; ba.classList.toggle('lado', lado); const b = (lado ? $('#ajuste') : ba).offsetHeight || 0;   /* en el teléfono los botones van a los lados, para que la figura use todo lo alto */
     libre = lado ? { x: 47, y: 15, w: AN - 94, h: Math.max(80, AL - 15 - (b ? b + 12 : 9)) } : { x: 0, y: 14, w: AN, h: Math.max(80, AL - 14 - b * .62) }; CL.vd.arriba.style.height = $('header').offsetHeight + 'px'; return toca(); }
   const X0 = lienzo.offsetLeft, Y0 = lienzo.offsetTop, pw = $('#panel').offsetWidth, pa = { left: $('#panel').offsetLeft, right: $('#panel').offsetLeft + pw, width: pw }, b0 = $('#barra').getBoundingClientRect(), ba = { top: b0.top - Y0 }, he = $('header').getBoundingClientRect(), lado = pw < AN * .7; const y = Math.max(12, he.bottom + 4 - Y0);   /* medidas dentro del cuadro de la figura */

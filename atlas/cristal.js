@@ -6,7 +6,7 @@
   const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
   const lim = (x, a, b) => Math.max(a, Math.min(b, x)), mez = (a, b, t) => a + (b - a) * t;
   const mq = W.matchMedia ? matchMedia('(prefers-reduced-motion:reduce)') : { matches: false }, quieto = () => mq.matches;
-  const claro = () => R.dataset.bg === 'blanco';
+  const claro = () => R.dataset.bg === 'blanco', lig = () => !!(W.RITMO && W.RITMO.ligero); // ligero: nada se mueve solo y el fondo va en un lienzo
   const cantos = (n) => Array.from({ length: n }, (_, k) => `<i class="can" style="--k:${(k / n - 0.5).toFixed(3)}"></i>`).join('');
 
   /* ---------- colores ---------- */
@@ -21,10 +21,10 @@
   }
   /* pinta el fondo con manchas de color muy suaves */
   function pintaFondo(F, P) {
-    const C = $$('canvas', F); if (!C.length) return; F._n = (F._n || 0) ^ 1; const c = C[F._n], g = c.getContext('2d'), w = c.width, h = c.height, cl = claro(); const [a, b0] = P, b = b0 || [(a[0] + 190) % 360, 0.6];
+    const C = $$('canvas', F); if (!C.length) return; F._n = (F._n || 0) ^ 1; const c = C[F._n], g = c.getContext('2d'), w = c.width, h = c.height, cl = claro(), lg = lig(); const [a, b0] = P, b = b0 || [(a[0] + 190) % 360, 0.6];
     g.globalCompositeOperation = 'source-over'; g.fillStyle = cl ? '#e9edf2' : '#0a0e15'; g.fillRect(0, 0, w, h);
-    const m = (x, y, r, [H, S], L, o) => { const q = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w), s = Math.round(lim(S * 118, 34, cl ? 80 : 88)); q.addColorStop(0, `hsla(${H | 0},${s}%,${L}%,${o})`); q.addColorStop(0.5, `hsla(${H | 0},${s}%,${L}%,${o * 0.5})`); q.addColorStop(1, `hsla(${H | 0},${s}%,${L}%,0)`); g.fillStyle = q; g.fillRect(0, 0, w, h); };
-    const l = cl ? 74 : 27; m(0.18, 0.12, 0.56, a, l + 2, 0.9); m(0.88, 0.92, 0.58, b, l + 3, 0.88); m(0.74, 0.16, 0.42, [(a[0] + 335) % 360, a[1]], l - 6, 0.6); m(0.14, 0.96, 0.44, [(b[0] + 25) % 360, b[1]], l - 7, 0.6); m(0.52, 0.52, 0.34, a, l - 4, 0.4);
+    const m = (x, y, r, [H, S], L, o) => { if (lg) { x = x * 1.28 - 0.14; y = y * 1.28 - 0.14; r *= 1.28; } const q = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w), s = Math.round(lim(S * 118, 34, cl ? 80 : 88)); q.addColorStop(0, `hsla(${H | 0},${s}%,${L}%,${o})`); q.addColorStop(0.5, `hsla(${H | 0},${s}%,${L}%,${o * 0.5})`); q.addColorStop(1, `hsla(${H | 0},${s}%,${L}%,0)`); g.fillStyle = q; g.fillRect(0, 0, w, h); };
+    const l = cl ? 74 : 27; m(0.18, 0.12, 0.56, a, l + 2, 0.9); m(0.88, 0.92, 0.58, b, l + 3, 0.88); m(0.74, 0.16, 0.42, [(a[0] + 335) % 360, a[1]], l - 6, 0.6); m(0.14, 0.96, 0.44, [(b[0] + 25) % 360, b[1]], l - 7, 0.6); m(0.52, 0.52, 0.34, a, l - 4, 0.4); if (lg) W.RITMO.fondo(g, w, h, { n: 0.94, b: 0.55, ln: 0.5, lb: 0.4, tres: 1 });
     c.classList.add('on'); C[F._n ^ 1].classList.remove('on');
   }
   const INI = [[352, 0.72], [218, 0.74]]; let pal = INI, ulti = '', fondos = [];
@@ -64,12 +64,12 @@
 
   /* ---------- cada instante ---------- */
   function paso(dt) {
-    Z.T += dt; const t = Z.T, qt = quieto(), pie = movil(), cls = D.body.classList; if (Z.tapa && Z.tapa()) return;
+    Z.T += dt; const t = Z.T, qt = quieto(), lg = lig(), pie = movil(), cls = D.body.classList; if (Z.tapa && Z.tapa()) return;
     Z.mx = mez(Z.mx, Z.tx, 1 - Math.pow(0.01, dt)); Z.my = mez(Z.my, Z.ty, 1 - Math.pow(0.01, dt));
     if (Z.q.length && !cls.contains('clase') && !cls.contains('presentando') && !cls.contains('tres')) {
       const th = pie ? 2.6 : innerWidth < 1000 ? 3.6 : 4.8, pp = Z.pers ? `perspective(${Z.pers}px) ` : '';
       for (const q of Z.q) {
-        if (q.e < 1 && !cls.contains('cr-esp')) { q.et += dt; q.e = lim((q.et - q.i * 0.13) / 0.95, 0, 1); } const e = 1 - Math.pow(1 - q.e, 3), le = 1 - e, s = q.i ? -1 : 1, vi = qt ? 0 : 1;
+        if (q.e < 1 && !cls.contains('cr-esp')) { q.et += dt; q.e = lim((q.et - q.i * 0.13) / 0.95, 0, 1); } const e = 1 - Math.pow(1 - q.e, 3), le = 1 - e, s = q.i ? -1 : 1, vi = qt || lg ? 0 : 1;
         let rx = vi * (0.5 * Math.sin(t * 0.62 + q.i * 2.1) - Z.my * 1.5), ry = vi * (0.65 * Math.sin(t * 0.47 + q.i * 1.7) + Z.mx * 1.9), y = vi * 1.7 * Math.sin(t * 0.8 + q.i * 1.3), x = 0, z = 0;
         if (pie) rx -= s * th; else ry += s * th;
         if (le > 0) { z -= le * 900; if (pie) { y -= le * s * 200; rx -= le * s * 46; } else { x -= le * s * 340; ry += le * s * 58; } }
@@ -83,9 +83,9 @@
       const o = T.get(e); if (!o) continue; const semc = e.classList.contains('semc'); let g = 0, c = 0, p = 0;
       if (semc) { const tr = e.parentElement; g = lim((e.offsetLeft + e.offsetWidth / 2 - tr.scrollLeft - tr.clientWidth / 2) / tr.clientWidth, -1.6, 1.6); if (Math.abs(g) > 1.5) continue; }
       else { let y = e.offsetTop; for (let q = e.offsetParent; q && q !== vista && vista.contains(q); q = q.offsetParent) y += q.offsetTop; p = (y + e.offsetHeight / 2 - vc) / (H / 2 + e.offsetHeight / 2); if (Math.abs(p) > 1.15) continue; c = Math.sign(p) * Math.pow(Math.max(0, Math.abs(p) - 0.28) / 0.72, 1.4); }
-      muelle(o, dt); const vi = 0.8 * Math.sin(t * 0.7 + o.f), wi = 1 * Math.sin(t * 0.53 + o.f * 1.7);
+      muelle(o, dt); const vi = lg ? 0 : 0.8 * Math.sin(t * 0.7 + o.f), wi = lg ? 0 : 1 * Math.sin(t * 0.53 + o.f * 1.7);
       const a = o.a + (semc ? 0 : vi - c * 13), b = o.b + (semc ? -g * 34 : wi), z = o.z - (semc ? Math.abs(g) * 74 : Math.abs(c) * 46);
-      const u = `perspective(${semc ? 700 : 950}px) translate3d(${semc ? (-g * 12).toFixed(1) + 'px' : 0},0,${z.toFixed(1)}px) rotateX(${a.toFixed(2)}deg) rotateY(${b.toFixed(2)}deg)`; if (u !== o.u) { o.u = u; e.style.transform = u; }
+      const u = `perspective(${semc ? 700 : 950}px) translate3d(${semc ? (-g * 12).toFixed(1) + 'px' : 0},0,${z.toFixed(1)}px) rotateX(${a.toFixed(2)}deg) rotateY(${b.toFixed(2)}deg)`, v = lg && Math.abs(a) < 0.03 && Math.abs(b) < 0.03 && Math.abs(z) < 0.1 ? 'none' : u; if (v !== o.u) { o.u = v; e.style.transform = v; }
     }
   }
   function tic(ts) { Z.raf = requestAnimationFrame(tic); if (D.hidden) { Z.t0 = ts; return; } const dt = lim((ts - Z.t0) / 1000 || 0.016, 0.001, 0.034); Z.t0 = ts; try { paso(dt); } catch (e) { cancelAnimationFrame(Z.raf); D.body.classList.remove('cr-esp'); console.warn('cristal', e); } for (const f of extra) f(dt, Z); }
@@ -98,7 +98,7 @@
     extra.push((dt, z) => {
       if (quieto()) return; const t = z.T;
       if (!I.hidden) { const quietud = I.classList.contains('brilla') && !I.classList.contains('txt') && I.dataset.regalo === '1'; f = mez(f, quietud ? 0 : 1, 1 - Math.pow(quietud ? 0.004 : 0.12, dt)); const rx = f * (4.5 * Math.sin(t * 0.8 + 0.6) - z.my * 10), ry = f * (8.5 * Math.sin(t * 0.62) + z.mx * 14); gi.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`; if (cz) cz.style.transform = `rotateX(${(rx * 1.5).toFixed(2)}deg) rotateY(${(ry * 1.7).toFixed(2)}deg)`; }
-      if (!G.hidden && ca && ca.style.display === 'block') { ca._t = (ca._t || 0) + dt; if (ca._t > 1.05) { ca.style.animation = 'none'; const k = Math.min(1, ca._t - 1.05) * lim(620 / ca.offsetHeight, 0.35, 1); ca.style.transform = `translateY(${(k * 3 * Math.sin(t * 0.8)).toFixed(1)}px) rotateX(${(k * (1.6 * Math.sin(t * 0.55) - z.my * 4)).toFixed(2)}deg) rotateY(${(k * (2.6 * Math.sin(t * 0.43) + z.mx * 6)).toFixed(2)}deg)`; } }
+      if (!lig() && !G.hidden && ca && ca.style.display === 'block') { ca._t = (ca._t || 0) + dt; if (ca._t > 1.05) { ca.style.animation = 'none'; const k = Math.min(1, ca._t - 1.05) * lim(620 / ca.offsetHeight, 0.35, 1); ca.style.transform = `translateY(${(k * 3 * Math.sin(t * 0.8)).toFixed(1)}px) rotateX(${(k * (1.6 * Math.sin(t * 0.55) - z.my * 4)).toFixed(2)}deg) rotateY(${(k * (2.6 * Math.sin(t * 0.43) + z.mx * 6)).toFixed(2)}deg)`; } }
     });
     // la app espera escondida detrás de la entrada y llega volando cuando ésta se va
     const listo = () => (I.hidden || I.classList.contains('fuera')) && G.hidden; let ya = false; const ve = () => { if (!ya && listo()) { ya = true; entra(); } else if (ya && !listo()) { ya = false; D.body.classList.add('cr-esp'); } };
@@ -126,6 +126,7 @@
     const l = $('#lienzo'); if (l) { const org = (location.pathname.match(/([^/]+)\.html$/) || [])[1]; if (org) tinte('../clips/' + org + '.jpg'); organo(l); }
     W.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; Z.tx = lim(e.clientX / innerWidth * 2 - 1, -1, 1); Z.ty = lim(e.clientY / innerHeight * 2 - 1, -1, 1); }, { passive: true }); D.addEventListener('mouseleave', () => { Z.tx = Z.ty = 0; });
     new MutationObserver(() => pon(pal)).observe(R, { attributes: true, attributeFilter: ['data-bg'] });
+    if (W.RITMO) { W.RITMO.alCambiar(() => { for (const q of Z.q) q.u = ''; for (const o of T.values()) o.u = ''; pon(pal); }); let rt = 0; W.addEventListener('resize', () => { if (!lig()) return; clearTimeout(rt); rt = setTimeout(() => pon(pal), 200); }); }
     pon(INI); portada(); Z.raf = requestAnimationFrame(tic);
   }
   W.CRISTAL = { tinte, entra, cantos, paso, Z, T, extra, pon, get lista() { return lista; }, repinta: () => pon(pal), tapaCuando: (f) => { Z.tapa = f; }, empuja: (e, n = 7) => { const o = T.get(typeof e === 'string' ? $(e) : e); if (o && !quieto()) { o.vb += n * 9; o.va += n * 3; } } };

@@ -81,3 +81,7 @@ body.tres .cr-m,body.tres #aro{display:none}
   #mP{display:none}
   #panel{height:max(44dvh,min(310px,50dvh))}#panel[data-alto=alto]{height:78dvh}#panel[data-alto=bajo]{height:134px}#panel{transition:height .32s cubic-bezier(.3,1,.4,1)}#cuerpo{flex:1;min-height:0}
 }
+/* modo ligero (ritmo.js): se ve igual, con menos capas y sin moverse solo */
+:root[data-ritmo=ligero] #crFondo canvas.on{opacity:1}
+:root[data-ritmo=ligero] #app~.cr-m,:root[data-ritmo=ligero] .cr-m{display:none!important}
+:root[data-ritmo=ligero] #panel,:root[data-ritmo=ligero] #panel[data-alto]{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--vb),-2px 1px 0 -.4px rgba(255,255,255,.27),-4px 2px 0 -.8px rgba(255,255,255,.13),0 26px 60px 2px rgba(2,4,8,.42)}

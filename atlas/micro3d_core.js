@@ -17,7 +17,8 @@ function ensure() {
   const labs = document.createElement('div'); labs.className = 'm3l';
   wrap.append(canvas, lin, labs);
   const renderer = new T3.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const RT = window.RITMO, lig = RT && RT.ligero; if (RT) RT.tarjeta(renderer);
+  renderer.setPixelRatio(Math.min(lig ? 1.35 : 2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = T3.SRGBColorSpace;
   renderer.toneMapping = T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap;
