@@ -18,7 +18,7 @@ function ensure() {
   wrap.append(canvas, lin, labs);
   const renderer = new T3.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const RT = window.RITMO, lig = RT && RT.ligero; if (RT) RT.tarjeta(renderer);
-  renderer.setPixelRatio(Math.min(lig ? 1.35 : 2, window.devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(lig ? 1.3 : 2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = T3.SRGBColorSpace;
   renderer.toneMapping = T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap;
@@ -390,6 +390,7 @@ function cuadro(t, dt, now) {
   const pulse = 0.28 + 0.2 * Math.sin(t * 5);
   for (const mt of mats) { if (!mt.userData.e0) mt.userData.e0 = mt.emissive.clone(); if (hotM.has(mt)) mt.emissive.copy(mt.color).multiplyScalar(pulse); else mt.emissive.copy(mt.userData.e0); }
   letreros(t, dt);
+  if (window.RITMO && RITMO.ligero) { const s = R.renderer.shadowMap; s.autoUpdate = false; if ((R.ns = (R.ns || 0) + 1) % 5 === 1) s.needsUpdate = true; } // en ligero las sombras se refrescan cada 5 cuadros
   R.renderer.render(R.scene, R.camera);
 }
 window.ATLAS_MICRO3D = { scenes, open, close, highlight, norm, isOpen: () => !!(R && R.on), labels: (v) => { if (R) { R.showLabels = v; } },
