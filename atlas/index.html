@@ -783,7 +783,7 @@ float ggxS(vec3 n, vec3 v, vec3 l, float r){
   float F = 0.028 + 0.972 * pow(1.0 - vh, 5.0);
   return D * G * F / (4.0 * nv);
 }
-uniform float uPass; uniform float uPul; uniform vec3 uHi; uniform vec3 uBg; uniform float uSkin;
+uniform float uPass; uniform float uPul; uniform float uFino; uniform vec3 uHi; uniform vec3 uBg; uniform float uSkin;
 uniform sampler2D uEnv; uniform float uEnvOn; uniform sampler2D uHueC; uniform sampler2D uHueR; uniform float uHueOn;
 vec2 envUV(vec3 r){ return vec2(atan(r.z, r.x) / 6.2831853 + 0.5, 1.0 - acos(clamp(r.y, -1.0, 1.0)) / 3.14159265); }
 uniform float uLamp; uniform float uRoom; uniform vec4 uL0; uniform vec4 uL1;
@@ -937,12 +937,12 @@ void main(){
   float brilloPiel = 0.0;
   if (mt == 20) {
     vec4 t = vTint;
-    float fadeP = clamp(1.8 - px * 2600.0, 0.0, 1.0), fadeM = clamp(1.8 - px * 120.0, 0.0, 1.0);
+    float fadeP = clamp(1.8 - px * 2600.0, 0.0, 1.0), fadeM = clamp(1.8 - px * 120.0, 0.0, 1.0); if (uFino < 0.5) fadeM *= clamp(2.6 - px * 900.0, 0.0, 1.0);
     if (uTexOn > 0.5) {
       vec2 uv = vUV;
       vec3 tx = pow(mix(texture(uSkTex, uv).rgb, texture(uSkTexV, uv).rgb, uVejez), vec3(2.2));
       base = tx * mix(vec3(1.0), vec3(1.07, 0.98, 0.96), uNene);
-      base *= mix(1.0, 0.95 + 0.10 * fbm(vP * 110.0), fadeM);
+      if (fadeM > 0.0) base *= mix(1.0, 0.95 + 0.10 * fbm(vP * 110.0), fadeM);
       base = mix(base, base * vec3(1.04, 0.97, 0.97), clamp(t.x, 0.0, 1.0) * 0.5);
     } else {
       base *= mix(1.0, 0.93 + 0.14 * fbm(vP * 60.0), fadeM);
@@ -1062,7 +1062,9 @@ class Body {
     const o = new THREE.Mesh(geo, this.mat(0, L === 'skin')); o.frustumCulled = false; o.renderOrder = 1;
     const t = new THREE.Mesh(geo, this.mat(1, L === 'skin')); t.frustumCulled = false; t.renderOrder = 10;
     o.userData.pick = this.mat(0, L === 'skin', true);
-    for (const m of [o.material, t.material, o.userData.pick]) { m.uniforms.uBias = { value: ({ bone: 0.0024, muscle: 0.0011, organ: 0.0011, vessel: 0.0004 })[L] || 0 }; m.uniforms.uFib = { value: geo.getAttribute('aFib') ? 1 : 0 }; m.uniforms.uFibK = { value: geo.userData.fibK || 1 }; }
+    const z = this.mat(0, L === 'skin'); z.fragmentShader = 'precision highp float; in vec4 vFib; uniform float uFib; out vec4 oc; void main(){ if (uFib > 0.5 && vFib.w > 0.9) discard; oc = vec4(0.0); }'; z.colorWrite = false; z.polygonOffset = true; z.polygonOffsetFactor = 1; z.polygonOffsetUnits = 2;
+    { const q = new THREE.Mesh(geo, z); q.frustumCulled = false; q.renderOrder = 0; q.layers.set(1); o.add(q); } // la capa 1 de la cámara sólo se prende en pinta3D
+    for (const m of [o.material, t.material, o.userData.pick, z]) { m.uniforms.uBias = { value: ({ bone: 0.0024, muscle: 0.0011, organ: 0.0011, vessel: 0.0004 })[L] || 0 }; m.uniforms.uFib = { value: geo.getAttribute('aFib') ? 1 : 0 }; m.uniforms.uFibK = { value: geo.userData.fibK || 1 }; }
     this.group.add(o); this.group.add(t); this.meshes[L] = { o, t, geo };
     this.refreshLayers();
   }
@@ -2799,9 +2801,9 @@ $('#nombres').onclick = () => { NOM.on = !NOM.on; nomBoton(); NOM.firma = ''; if
 nomBoton(); window.__NOM = NOM;
 function nomAvisoMusculos() { if (NOM.pausa || !NOM.on) return; try { if (localStorage.getItem('avisoCapas')) return; localStorage.setItem('avisoCapas', '1'); } catch { return; } setTimeout(() => avisoCorto('«Nombres» te dice cuál es cuál. «Capa muscular» quita los de encima para ver los de abajo.', 7000), 900); } window.__nomCalc = () => { NOM.firma = nomFirma(); NOM.t = performance.now(); nomCalcula(); return window.__nomDbg; };
 // ---------------------------------------------------------------- cuándo se dibuja el 3D: sólo si algo cambió. En ligero va menos fino mientras se mueve y fino al quedar quieto
-const DIB = { f: NaN, n: 0, t: 0, ult: 0, fino: false, listo: false, pr: 0, orilla: null, tope: {}, q: [], ant: 0, rep: false }, sinFirma = new Set([sharedU.uTime, PELO_PX]);
+const DIB = { f: NaN, n: 0, t: 0, prox: 0, fino: false, listo: false, pr: 0, orilla: null, tope: {}, q: [], ant: 0, rep: false }, sinFirma = new Set([sharedU.uTime, PELO_PX]);
 const prFino = () => Math.min(devicePixelRatio, 2, Math.max(1, Math.sqrt(4.2e6 / (LZ.W * LZ.H))));
-{ const g = RITMO.lee('ritmo3d'); DIB.fin = g && g.k === RITMO.llave ? g.p : { sala: 1.5, mueve: 1.25 }; }
+{ const g = RITMO.lee('ritmo3d.2'); DIB.fin = g && g.k === RITMO.llave ? g.p : { sala: 1.5, mueve: 1.25 }; }
 function firma3D() {
   let h = 5381; const n = (v) => { h = (Math.imul(h, 33) ^ Math.round(v * 2e4)) | 0; };
   const nu = (v) => { if (v == null) n(-7); else if (typeof v === 'number') n(v); else if (typeof v === 'boolean') n(v ? 1 : 0); else if (v.isTexture) { n(v.id); n(v.version); } else if (v.isColor) { n(v.r); n(v.g); n(v.b); } else if (v.elements) { for (const e of v.elements) n(e); } else if (v.x !== undefined) { n(v.x); n(v.y); if (v.z !== undefined) n(v.z); if (v.w !== undefined) n(v.w); } };
@@ -2814,21 +2816,23 @@ function firma3D() {
 // lo elegido late; en ligero se queda encendido parejo
 function pulso() { let hay = false; for (const s in bodies) { const b = bodies[s]; if (!b.group.visible) continue; if (b._fv !== b.flTex.version) { b._fv = b.flTex.version; b._hay = false; for (let i = 0; i < b.flags.length; i += 4) if (b.flags[i]) { b._hay = true; break; } } if (b._hay) hay = true; } sharedU.uPul.value = !hay ? 0 : RITMO.ligero ? 0.7 : 0.5 + 0.5 * Math.sin(sharedU.uTime.value * 4); }
 function ponFinura(pr) { DIB.pr = pr; if (Math.abs(renderer.getPixelRatio() - pr) > 0.01) { renderer.setPixelRatio(pr); peloPx(); } lampMat.polvo.uniforms.uPx.value = pr; }
-function pinta3D(mueve) { niveles(mueve); renderer.render(scene, camera); try { bordes(); } catch (e) { BORDE.on = false; console.warn('bordes', e); } mosaico(); if (DIB.orilla) orilla(); DIB.listo = true; }
+function pinta3D(mueve) { niveles(mueve); if (RITMO.ligero) camera.layers.enable(1); renderer.render(scene, camera); camera.layers.disable(1); try { bordes(); } catch (e) { BORDE.on = false; console.warn('bordes', e); } mosaico(); if (DIB.orilla) orilla(); DIB.listo = true; }
 function dibuja(ya) {
   if (DIB.rep) { DIB.rep = false; if (!RITMO.ligero || DIB.fino) ya = true; }
   const f = firma3D(), cambio = f !== DIB.f, ah = performance.now();
   if (!RITMO.ligero) { if (cambio || ya) { DIB.f = f; DIB.fino = true; ponFinura(prFino()); pinta3D(false); } return; }
   const sala = document.body.classList.contains('sala'), solo = ctl.auto && !ptrs.size, cual = sala ? 'sala' : 'mueve';
-  if (cambio) { if (solo && !ya && ah - DIB.ult < 26) return; // cuando gira solito va muy despacio: 30 por segundo se ven igual
-    mideRitmo(ah, cual); DIB.f = f; DIB.t = DIB.ult = ah; DIB.fino = false; ponFinura(Math.min(prFino(), DIB.fin[cual])); pinta3D(true); }
+  if (cambio) { if (solo && !ya) { if (ah < DIB.prox - 5) return; DIB.prox = Math.max(DIB.prox + 33.3, ah + 14); } // cuando gira solito va muy despacio: 30 por segundo se ven igual
+    mideRitmo(ah, cual); DIB.f = f; DIB.t = ah; DIB.fino = false; ponFinura(Math.min(prFino(), DIB.fin[cual])); pinta3D(true); }
   else if ((!DIB.fino && ah - DIB.t > 150) || ya) { DIB.fino = true; DIB.ant = 0; DIB.q.length = 0; ponFinura(prFino()); pinta3D(false); }
 }
 // en ligero: si los cuadros salen tarde baja un poco la finura; si sobran, la sube hasta donde aguante
 function mideRitmo(ah, cual) {
-  const d = ah - DIB.ant, meta = ctl.auto && !ptrs.size ? 33.4 : 16.7; DIB.ant = ah; if (DIB.cual !== cual + meta) { DIB.cual = cual + meta; DIB.q.length = 0; return; } if (d > 220) { DIB.q.length = 0; return; } const Q = DIB.q; Q.push(d); if (Q.length < 24) return; const m = Q.sort((a, b) => a - b)[12]; Q.length = 0; const P = DIB.fin, v = P[cual];
-  if (m > meta * 1.42) { DIB.tope[cual] = v * 0.97; P[cual] = Math.max(0.9, v * 0.86); } else if (m < meta * 1.12 && v < prFino()) P[cual] = Math.min(prFino(), DIB.tope[cual] || 9, v * 1.12);
-  if (P[cual] !== v) RITMO.guarda('ritmo3d', { k: RITMO.llave, p: P });
+  const d = ah - DIB.ant, meta = ctl.auto && !ptrs.size ? 33.4 : 16.7; DIB.ant = ah; if (RITMO.pausa()) { DIB.q.length = 0; return; } if (DIB.cual !== cual + meta) { DIB.cual = cual + meta; DIB.q.length = 0; return; } if (d > 220) { DIB.q.length = 0; return; } const Q = DIB.q; Q.push(d); if (Q.length < 24) return; const m = Q.sort((a, b) => a - b)[12]; Q.length = 0; const P = DIB.fin, v = P[cual];
+  const G = DIB.tope[cual] ||= { alto: 9, bajo: 0.9, de: 0, m: 0 };
+  if (G.de) { const de = G.de; G.de = 0; if (m > G.m * 0.93) { G.bajo = P[cual] = de; return RITMO.guarda('ritmo3d.2', { k: RITMO.llave, p: P }); } } // bajar no ayudó: se queda como estaba
+  if (m > meta * 1.42 && v > G.bajo + 0.02) { G.de = v; G.m = m; G.alto = v * 0.97; P[cual] = Math.max(G.bajo, v * 0.86); } else if (m < meta * 1.12 && v < Math.min(G.alto, prFino()) - 0.02) P[cual] = Math.min(prFino(), G.alto, v * 1.12);
+  if (P[cual] !== v) RITMO.guarda('ritmo3d.2', { k: RITMO.llave, p: P });
 }
 // el cuerpo se desvanece al llegar al menú
 function orilla() {
@@ -3136,14 +3140,17 @@ void main(){ float w[7] = float[7](0.199, 0.176, 0.121, 0.065, 0.027, 0.009, 0.0
   oc = vec4(r, g, b, 1.0); }`;
 function hazPiso() {
   const fs = `precision highp float; in vec3 vW; out highp vec4 oc;
-uniform float uRoom; uniform float uLamp; uniform vec4 uL0; uniform vec4 uL1; uniform sampler2D uSh0; uniform sampler2D uSh1; uniform mat4 uM; uniform vec3 uO0; uniform vec3 uO1; uniform float uA0; uniform float uA1; uniform vec3 uC; uniform float uR;
+uniform float uRoom; uniform float uLamp; uniform float uFino; uniform vec4 uL0; uniform vec4 uL1; uniform sampler2D uSh0; uniform sampler2D uSh1; uniform mat4 uM; uniform vec3 uO0; uniform vec3 uO1; uniform float uA0; uniform float uA1; uniform vec3 uC; uniform float uR;
 float h3(vec3 p){ p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h3(i), h3(i + vec3(1.0, 0.0, 0.0)), f.x), mix(h3(i + vec3(0.0, 1.0, 0.0)), h3(i + vec3(1.0, 1.0, 0.0)), f.x), f.y), mix(mix(h3(i + vec3(0.0, 0.0, 1.0)), h3(i + vec3(1.0, 0.0, 1.0)), f.x), mix(h3(i + vec3(0.0, 1.0, 1.0)), h3(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }
 vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 vec3 sombra(sampler2D t, vec3 O, float a){ vec4 c = uM * vec4(vW - O, 1.0); vec2 uv = c.xy * 0.5 + 0.5; if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return vec3(0.0); return texture(t, uv).rgb * a; }
 void main(){
   vec2 p = vW.xz;
-  float n1 = vn(vec3(p * 1.7, 0.5)) * 0.6 + vn(vec3(p * 5.0, 2.5)) * 0.4, n2 = vn(vec3(p * 38.0, 1.0)), n3 = vn(vec3(p * 140.0, 3.0));
+#ifndef MESA
+  if (length(p - vec2(0.0, 0.1)) > (uRoom < 0.001 ? 3.6 : 6.0)) discard;
+#endif
+  float n1 = vn(vec3(p * 1.7, 0.5)) * 0.6 + vn(vec3(p * 5.0, 2.5)) * 0.4, n2 = 0.5, n3 = 0.5; if (uFino > 0.5) { n2 = vn(vec3(p * 38.0, 1.0)); n3 = vn(vec3(p * 140.0, 3.0)); }
   float mancha = smoothstep(0.55, 0.8, vn(vec3(p * 3.1, 7.0)));
   vec3 noche = vec3(0.19, 0.18, 0.17) * (0.8 + 0.32 * n1) * (0.92 + 0.12 * n2) * (0.95 + 0.08 * n3) * (1.0 - 0.12 * mancha);
   vec3 dia = vec3(0.95, 0.945, 0.935) * (0.985 + 0.02 * n1);
@@ -3182,7 +3189,7 @@ void main(){
 }`;
   const vs = `out vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vs, fragmentShader: fs, transparent: true, depthWrite: false,
-    uniforms: { uRoom: sharedU.uRoom, uLamp: sharedU.uLamp, uL0: sharedU.uL0, uL1: sharedU.uL1, uSh0: { value: null }, uSh1: { value: null }, uM: { value: new THREE.Matrix4().multiplyMatrices(camP.projectionMatrix, camP.matrixWorldInverse) },
+    uniforms: { uRoom: sharedU.uRoom, uLamp: sharedU.uLamp, uFino: sharedU.uFino, uL0: sharedU.uL0, uL1: sharedU.uL1, uSh0: { value: null }, uSh1: { value: null }, uM: { value: new THREE.Matrix4().multiplyMatrices(camP.projectionMatrix, camP.matrixWorldInverse) },
       uO0: { value: new THREE.Vector3() }, uO1: { value: new THREE.Vector3() }, uA0: { value: 0 }, uA1: { value: 0 } } });
   piso = new THREE.Mesh(new THREE.PlaneGeometry(16, 16, 1, 1), m); piso.rotation.x = -Math.PI / 2; piso.position.y = -0.07 - 0.001; piso.renderOrder = -1; world.add(piso);
   // pedestales

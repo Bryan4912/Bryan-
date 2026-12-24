@@ -84,4 +84,5 @@ body.tres .cr-m,body.tres #aro{display:none}
 /* modo ligero (ritmo.js): se ve igual, con menos capas y sin moverse solo */
 :root[data-ritmo=ligero] #crFondo canvas.on{opacity:1}
 :root[data-ritmo=ligero] #app~.cr-m,:root[data-ritmo=ligero] .cr-m{display:none!important}
-:root[data-ritmo=ligero] #panel,:root[data-ritmo=ligero] #panel[data-alto]{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--vb),-2px 1px 0 -.4px rgba(255,255,255,.27),-4px 2px 0 -.8px rgba(255,255,255,.13),0 26px 60px 2px rgba(2,4,8,.42)}
+:root[data-ritmo=ligero] #cuerpo{-webkit-mask:none;mask:none}
+:root[data-ritmo=ligero] #panel,:root[data-ritmo=ligero] #panel[data-alto]{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--luz),var(--ve),var(--vh);box-shadow:var(--vb),-2px 1px 0 -.4px rgba(255,255,255,.27),-4px 2px 0 -.8px rgba(255,255,255,.13),0 26px 60px 2px rgba(2,4,8,.42)}

@@ -293,12 +293,13 @@ body:not(.listo) #salaNom{visibility:hidden}
 :root[data-ritmo=ligero] #crFondo canvas.on{opacity:1}
 :root[data-ritmo=ligero] #stage::after{display:none}
 :root[data-ritmo=ligero] .cr-m{display:none}
-:root[data-ritmo=ligero] #panel{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--vb),-2px 1px 0 -.4px rgba(255,255,255,.27),-4px 2px 0 -.8px rgba(255,255,255,.13),0 26px 60px 2px rgba(2,4,8,.42)}
+:root[data-ritmo=ligero] #panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--luz),var(--ve),var(--vh);box-shadow:var(--vb),-2px 1px 0 -.4px rgba(255,255,255,.27),-4px 2px 0 -.8px rgba(255,255,255,.13),0 26px 60px 2px rgba(2,4,8,.42)}
+:root[data-ritmo=ligero] #panel .view{-webkit-mask:none;mask:none}
 :root[data-bg=blanco][data-ritmo=ligero] #panel{box-shadow:var(--vb),-2px 1px 0 -.4px rgba(150,174,208,.62),-4px 2px 0 -.8px rgba(150,174,208,.34),0 24px 56px rgba(48,66,98,.24)}
 :root[data-ritmo=ligero] .tj{transform-style:flat;box-shadow:var(--b2),0 3px 0 -1.4px var(--canto)}
 :root[data-ritmo=ligero] .tj::before,:root[data-ritmo=ligero] .tj::after{display:none}
 :root[data-ritmo=ligero] .semc{will-change:auto}
 :root[data-ritmo=ligero] .c3v img.kb{animation:none}
-:root[data-ritmo=ligero] .cr-gira .can:nth-child(n+3){display:none}
+:root[data-ritmo=ligero] .cr-gira .can:first-child{display:block}
 :root[data-ritmo=ligero] :is(#avisoCorto,#tour .tip,#expoAyuda){-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-ritmo=ligero]:not([data-bg=blanco]) :is(#avisoCorto,#tour .tip,#expoAyuda){background:linear-gradient(152deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 44%,rgba(255,255,255,.08)),rgba(20,26,37,.94)}
