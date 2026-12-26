@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Atlas del cuerpo humano</title>
-<meta name="description" content="Atlas del cuerpo humano en 3D para estudiar Medicina: gira y toca cada hueso, músculo, órgano, vaso y nervio, con clases por semestre explicadas con voz.">
+<title>Atlas anatómico</title>
+<meta name="description" content="Atlas anatómico en 3D para estudiar Medicina: gira y toca cada hueso, músculo, órgano, vaso y nervio, con clases por semestre explicadas con voz.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0e15">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Atlas del cuerpo humano">
+<meta property="og:title" content="Atlas anatómico">
 <meta property="og:description" content="El cuerpo humano en 3D para estudiar Medicina.">
 <meta property="og:url" content="https://bryan4912.github.io/Bryan-/atlas/">
 <meta property="og:image" content="https://bryan4912.github.io/Bryan-/atlas/portada.jpg">
@@ -458,12 +458,12 @@ body.clase.m3on #c,body.clase.m3on #nombres,body.clase.m3on #nomCapa,body.clase.
 @keyframes claseEntra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="vidrio.css">
-<link rel="stylesheet" href="cristal.css">
+<link rel="stylesheet" href="cristal.css"><link rel="stylesheet" href="nuevo.css">
 
 <div class="vd-fondo cr-luces" id="crFondo" aria-hidden="true"><canvas width="96" height="64"></canvas><canvas width="96" height="64"></canvas><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>
 <div id="app">
   <header>
-    <h1><img class="hlogo" src="logo/dr-negro.webp" alt="DR+">Atlas del cuerpo humano <small id="hsub">Medicina · UAD</small></h1>
+    <h1><img class="hlogo" src="logo/dr-negro.webp" alt="DR+">Atlas anatómico <small id="hsub">Medicina · UAD</small></h1>
     <button class="hb" id="bVoice" title="Voz del doctor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="t">Voz</span></button>
     <button class="hb" id="bHelp" title="Cómo se usa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7M12 17h.01"/></svg><span class="t">Ayuda</span></button>
     <button class="hb" id="bGift" title="Mi regalo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></button>
@@ -489,8 +489,9 @@ body.clase.m3on #c,body.clase.m3on #nombres,body.clase.m3on #nomCapa,body.clase.
       </div>
       <div class="ov" id="loading"><div id="loadTxt">Preparando el cuerpo humano…</div><div class="bar"><i id="loadBar"></i></div></div>
       <button class="ov" id="nombres" aria-pressed="true" title="Ver el nombre de lo que se ve"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 12.5V5a2 2 0 0 1 2-2h7.5l8.5 8.5-9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.6" cy="7.6" r="1.6" fill="currentColor"/></svg><span>Nombres</span></button>
+      <button class="ov" id="nomEn" aria-pressed="false" title="Ver también el nombre en inglés">EN</button>
       <div id="nomCapa" aria-hidden="true"></div>
-      <div id="label"><i class="pin"></i><svg width="30" height="30"><line x1="0" y1="30" x2="28" y2="2" stroke="currentColor" stroke-width="1.5"/><circle cx="0" cy="30" r="3" fill="currentColor"/></svg><div class="box"><span id="lblName"></span><small id="lblSys"></small></div></div>
+      <div id="label"><i class="pin"></i><svg width="30" height="30"><line x1="0" y1="30" x2="28" y2="2" stroke="currentColor" stroke-width="1.5"/><circle cx="0" cy="30" r="3" fill="currentColor"/></svg><div class="box"><span id="lblName"></span><small id="lblEn"></small><small id="lblSys"></small></div></div>
       <div id="micro"><button class="btn x" id="microX">Cerrar</button><button class="btn tog" id="microT">Leer</button><span class="hint">Un dedo gira · dos dedos acercan y mueven</span><div id="microHost"></div><div class="cap" id="microCap"></div></div>
     </section>
     <aside id="panel">
@@ -586,6 +587,10 @@ window.ATLAS_LETTER = {
 <script src="micro3d_core.js"></script><script src="micro3d_a.js"></script><script src="micro3d_b.js"></script><script src="micro3d_c.js"></script>
 <script src="micro3d_d.js"></script>
 <script src="micro3d_e.js"></script>
+<script src="cuerpo.js"></script>
+<script src="sistemas.js"></script>
+<script src="catalogo.js"></script>
+<script src="organos.js"></script>
 <script>
 {
 // ---------------------------------------------------------------- config
@@ -673,6 +678,7 @@ if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = () => Voice
 Voice.init();
 // la grabación de algo que se lee: archivo, de qué segundo a qué segundo y dónde empieza cada frase
 const grabada = (id, k) => { const r = C.audio && C.audio[id], q = r && r.p && r.p[k]; return q ? { src: 'audio/' + (q.f || r.f), a: q.a, b: q.b, marks: q.m } : null; };
+const saludaVoz = () => { const r = grabada('hola', 0); Voice.say(['Aquí estoy para explicarte.'], null, null, r && { ...r, a: Math.max(0, (r.marks[1] || r.a) - 0.04), marks: [r.marks[1] || r.a] }); };
 const splitSentences = (t) => String(t).replace(/\s+/g, ' ').match(/(?:[^.!?]|\.(?=\d))+[.!?]+["»”]?|(?:[^.!?]|\.(?=\d))+$/g)?.map((x) => x.trim()).filter(Boolean) || [String(t)];
 
 // ---------------------------------------------------------------- three setup
@@ -709,14 +715,16 @@ uniform highp sampler2D uMat; uniform float uSkinPart;
 in vec2 aUV; out vec2 vUV;
 uniform highp sampler2D uVis; uniform float uVisOn; out float vVis;
 out vec3 vP; out float vAo; out vec4 vTint; uniform float uRegSel; out float vRegSel; flat out vec4 vMat; out float vCuero; uniform highp sampler2D uCuero; uniform float uCueroOn;
-const vec4 TINT[60] = vec4[60](vec4(0.00, 0.00, 0.00, 0.00), vec4(0.05, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.38, 0.05, 0.00, 0.00), vec4(0.18, 0.14, 0.00, 0.00), vec4(0.28, 0.00, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.30, 0.00, 0.00, 0.00), vec4(0.18, 0.00, 0.00, 0.00), vec4(0.55, 0.28, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.25, 0.55, 0.00, 0.00), vec4(0.00, 0.12, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.06, 0.00, 0.00), vec4(0.00, 0.08, 0.00, 0.00), vec4(0.05, 0.16, 0.00, 0.00), vec4(0.12, 0.26, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.10, 0.10, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.18, -0.30, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.16, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 1.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.12, 0.05, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.18, -0.30, 0.00, 0.00), vec4(0.12, -0.12, 0.00, 0.00), vec4(0.16, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 1.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00));
+const vec4 TINT[60] = vec4[60](vec4(0.00, 0.00, 0.00, 0.00), vec4(0.05, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.38, 0.05, 0.00, 0.00), vec4(0.18, 0.14, 0.00, 0.00), vec4(0.28, 0.00, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.30, 0.00, 0.00, 0.00), vec4(0.18, 0.00, 0.00, 0.00), vec4(0.55, 0.28, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.25, 0.55, 0.00, 0.00), vec4(0.00, 0.12, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.06, 0.00, 0.00), vec4(0.00, 0.08, 0.00, 0.00), vec4(0.05, 0.16, 0.00, 0.00), vec4(0.12, 0.26, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.10, 0.10, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.18, -0.30, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.16, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 1.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.07, 0.03, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.06, 0.00, 0.00, 0.00), vec4(0.18, -0.30, 0.00, 0.00), vec4(0.12, -0.12, 0.00, 0.00), vec4(0.16, 0.00, 0.00, 0.00), vec4(0.00, 0.00, 1.00, 0.00), vec4(0.00, 0.00, 0.00, 0.00));
 out vec3 vN; out vec3 vV; out vec3 vW; flat out vec4 vCol; flat out vec4 vFl;
 #ifdef PICK
 flat out float vId;
 #endif
 vec3 skp(float i){ int k = int(i + 0.5); return texelFetch(uSkP, ivec2(k % 128, k / 128), 0).xyz; }
 vec3 skp0(float i){ int k = int(i + 0.5); return texelFetch(uSkP0, ivec2(k % 128, k / 128), 0).xyz; }
-vec3 dgr(vec3 x){ vec3 g = clamp((x - uGLo) / (uGHi - uGLo), 0.0, 1.0); vec3 uvw = (g * (uGN - 1.0) + 0.5) / uGN; return mix(texture(uAgeA, uvw).xyz, texture(uAgeB, uvw).xyz, uAgeMix); }
+uniform float uJun; float smj(float a, float b, float x){ float t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+vec3 suelta(vec3 q){ if (q.y > 0.92) return q; float s = q.x >= -0.0072 ? 1.0 : -1.0, x = (q.x + 0.0072) * s; if (q.y > 0.64 && x > 0.18) return q; float a = 0.1292 * smj(0.9, 0.735, q.y) * smj(0.0, 0.022, x), c = cos(a), e = sin(a), dx = x - 0.0857, dy = q.y - 0.8326; return vec3((0.0857 + dx * c - dy * e) * s - 0.0072, 0.8326 + dx * e + dy * c, q.z); }
+vec3 dgr(vec3 x){ if (uJun > 0.5) x = suelta(x); vec3 g = clamp((x - uGLo) / (uGHi - uGLo), 0.0, 1.0); vec3 uvw = (g * (uGN - 1.0) + 0.5) / uGN; return mix(texture(uAgeA, uvw).xyz, texture(uAgeB, uvw).xyz, uAgeMix); }
 void main(){
   vVis = 1.0; if (uSkin > 0.5 && uVisOn > 0.5) vVis = texelFetch(uVis, ivec2(gl_VertexID % 128, gl_VertexID / 128), 0).r;
   int id = uSkin > 0.5 ? int(uSkinPart + 0.5) : int(aPos.w + 0.5);
@@ -1020,7 +1028,7 @@ sharedU.uEnv = { value: texUno(40, 40, 42) }; sharedU.uEnvOn = { value: 0 }; sha
 const LUZ = { room: 1, lamp: 0, tRoom: 1, tLamp: 0, seq: null };
 class Body {
   constructor(sex, man) {
-    this.sex = sex; this.man = man; this.parts = man.parts; const N = this.parts.length; this.parts.forEach((p) => (p.sx = sex));
+    CUERPO.juntaPartes(man, sex); this.sex = sex; this.man = man; this.parts = man.parts; const N = this.parts.length; this.parts.forEach((p) => (p.sx = sex));
     this.H = Math.ceil(N / W);
     this.state = new Uint8Array(W * this.H * 4); this.flags = new Uint8Array(W * this.H * 4);
     this.stTex = new THREE.DataTexture(this.state, W, this.H, THREE.RGBAFormat); this.stTex.needsUpdate = true;
@@ -1040,7 +1048,7 @@ class Body {
       uLo: { value: new THREE.Vector3(...man.lo) }, uSc: { value: new THREE.Vector3(...man.sc) }, uState: { value: this.stTex }, uFlags: { value: this.flTex }, uW: { value: W },
       uAgeOn: { value: 0 }, uAgeMix: { value: 0 }, uAgeA: { value: dummy }, uAgeB: { value: dummy },
       uGLo: { value: new THREE.Vector3(...man.age.glo) }, uGHi: { value: new THREE.Vector3(...man.age.ghi) }, uGN: { value: new THREE.Vector3(...man.age.gshape) },
-      uSex: { value: sex === 'm' ? 1 : 2 },
+      uSex: { value: sex === 'm' ? 1 : 2 }, uJun: { value: sex === 'f' ? 1 : 0 },
       uSkP: { value: texVacia() }, uSkF: { value: texVacia() }, uAmarre: { value: 0 }, uSkP0: { value: texVacia() },
       uMat: { value: this.matTex }, uSkinPart: { value: this.skinIdx },
       uSkTex: { value: texBlanca() }, uSkTexV: { value: texBlanca() }, uTexOn: { value: 0 }, uVejez: { value: 0 }, uNene: { value: 0 },
@@ -1252,7 +1260,7 @@ function visExtras(b) {
     const ce = b.ojos.map((o) => o.o.c); b._cerca = []; b._globo = [];
     b.parts.forEach((p, i) => { if (p.dup || !p.vc) return; if (p.layer === 'muscle' && ce.some((c) => Math.hypot(p.c[0] - c[0], p.c[1] - c[1], p.c[2] - c[2]) < 0.045)) b._cerca.push(i);
       if (p.key === 'sentidos' && /sclera|cornea|corneoscleral|\biris\b|pupil|conjunctiva|tarsal plate|aqueous humor|vitreous|choroid|retina|ciliary (body|muscle|processes)|\blens\b|ora serrata|macula|fovea|optic disc|trabecular|scleral venous/i.test(p.en)) b._globo.push(i); }); }
-  if (!op && b.ojos) { let n = 0; for (const i of b._cerca) if (b.alpha[i] >= 0.995) n++; const esc = b._iEsc >= 0 && b.alpha[b._iEsc] > 0.5, hue = b._iFro >= 0 && b.alpha[b._iFro] >= 0.995;
+  if (!op && b.ojos && !b.sinOjos) { let n = 0; for (const i of b._cerca) if (b.alpha[i] >= 0.995) n++; const esc = b._iEsc >= 0 && b.alpha[b._iEsc] > 0.5, hue = b._iFro >= 0 && b.alpha[b._iFro] >= 0.995;
     ojoVis = (n >= 3 && !!(b.meshes.muscle && b.meshes.muscle.o.visible)) || (esc && hue); }
   if (b.ojos && b._globo) { const tapa = ojoVis && !op; let cambio = false; for (const i of b._globo) { const v = tapa ? 0 : Math.round(b.alpha[i] * 255); if (b.state[i * 4 + 3] !== v) { b.state[i * 4 + 3] = v; cambio = true; } } if (cambio) b.stTex.needsUpdate = true; }
   if (b.ojos) { for (const o of b.ojos) o.m.visible = ojoVis; const kq = (ojoVis && !op) ? 0.78 : 1; if (kq !== (b.ojoK || 1)) { b.ojoK = kq; const sk2 = b.meshes && b.meshes.skin; if (sk2) extrasEdad(b, sk2.geo.attributes.aPos.array); } }
@@ -1372,7 +1380,7 @@ async function showRegion(b, code, point, local) {
   code = code & 255; const R = await cargaRegiones(); const key = R.claves[code >> 1]; const inf = R.regiones[key + '|' + b.sex] || R.regiones[key]; if (!inf) { select(b, b.skinIdx); return; }
   clearSel(); const lado = R.pares.includes(key) ? ((code & 1) ? 'lado izquierdo' : 'lado derecho') : '';
   UI.det = { kind: 'region', b, code }; b.group.updateMatrixWorld(true); ponToque(b, local ? b.group.localToWorld(local.clone()) : (point || null)); if (b.U.uRegSel) b.U.uRegSel.value = (code > 127 ? code - 256 : code) + 1000;
-  lbl.style.display = 'block'; $('#lblName').textContent = inf.nombre; $('#lblSys').textContent = 'Piel · región' + (lado ? ' · ' + lado : '');
+  lbl.style.display = 'block'; $('#lblName').textContent = inf.nombre; $('#lblEn').textContent = ''; $('#lblSys').textContent = 'Piel · región' + (lado ? ' · ' + lado : '');
   const F = [['que', 'Qué es'], ['compone', 'Cómo se compone'], ['funciona', 'Cómo funciona'], ['limites', 'Límites'], ['debajo', 'Qué hay debajo']].filter(([k]) => inf[k]);
   $('#v-det').innerHTML = `<button class="back" id="dBack">${ICON.back} Volver</button>
   <div class="det"><h2>${esc(inf.nombre)}</h2><div class="en"><i>${esc(inf.lat)}</i>${lado ? ' · ' + lado : ''}</div>
@@ -1621,13 +1629,14 @@ function cargaPelo(b) {
 function cueroTex(b) {
   const X = b.extra; if (!X || !X.pelo || !b.skinBase) return; const n = b.skinBase.length / 4; const nd = b.skinDup ? b.skinDup.length : 0;
   const H2 = Math.ceil((n + nd) / 128); const D = new Float32Array(128 * H2 * 4);
-  X.pelo.v.forEach((v, k) => { D[v * 4] = X.pelo.w[k]; });
+  X.pelo.v.forEach((v, k) => { D[v * 4] = X.pelo.w[k]; }); CUERPO.cuero(b.sex, D);
   for (let j = 0; j < nd; j++) D[(n + j) * 4] = D[b.skinDup[j] * 4];
   const t = new THREE.DataTexture(D, 128, H2, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true;
   if (b.U.uCuero.value) b.U.uCuero.value.dispose(); b.U.uCuero.value = t; b.U.uCueroOn.value = 1;
 }
 function mallasPelo2(b, D, mesh, mat, col) {
-  const M = D.meta, buf = D.buf, out = []; const n = b.skinBase.length / 4, lo = b.man.lo, sc = b.man.sc;
+  try { CUERPO.sienes(b, D); } catch (e) { console.warn('sienes', e); }
+  const M = D.meta, out = []; const n = b.skinBase.length / 4, lo = b.man.lo, sc = b.man.sc;
   const SP = new Float32Array(n * 3); for (let v = 0; v < n; v++) for (let k = 0; k < 3; k++) SP[v * 3 + k] = lo[k] + b.skinBase[v * 4 + k] * sc[k];
   // rejilla de vértices de la cabeza para buscar el más cercano a cada punto del pelo
   const ye = b.extra.pelo.ye, C = 0.012, grid = new Map(); const key = (i, j, k) => (i * 73856093) ^ (j * 19349663) ^ (k * 83492791);
@@ -1638,7 +1647,7 @@ function mallasPelo2(b, D, mesh, mat, col) {
     return best < 0 ? 0 : best; };
   const O = M.O, qp = M.qp, qs = M.qs;
   for (const st of M.sets) {
-    const N = st.n, S = st.S; const R = new Uint16Array(buf, st.raiz, N * 3), G = new Int8Array(buf, st.seg, N * (S - 1) * 3), Pf = new Uint8Array(buf, st.prof, N * S), Sd = new Uint8Array(buf, st.semilla, N), Gr = new Uint8Array(buf, st.grosor, N);
+    const N = st.n, S = st.S, buf = st.buf || D.buf; const R = new Uint16Array(buf, st.raiz, N * 3), G = new Int8Array(buf, st.seg, N * (S - 1) * 3), Pf = new Uint8Array(buf, st.prof, N * S), Sd = new Uint8Array(buf, st.semilla, N), Gr = new Uint8Array(buf, st.grosor, N);
     const nvt = N * S * 2; const aP = new Float32Array(nvt * 3), aT = new Uint8Array(nvt * 4), aD = new Uint8Array(nvt * 4), aI = new Uint16Array(nvt), aE = new Uint8Array(nvt), idx = new Uint32Array(N * (S - 1) * 6);
     const p = new Float32Array(S * 3); let oi = 0;
     for (let i = 0; i < N; i++) {
@@ -1740,6 +1749,7 @@ async function loadLayer(b, L) {
     const eP = take(h[3]), eN = take(h[4]), eI = take(h[5]);
     const P = new Uint8Array(nv * 8), Nn = new Uint8Array(nv * 4), I = new Uint8Array(ni * 4);
     MeshoptDecoder.decodeVertexBuffer(P, nv, 8, eP); MeshoptDecoder.decodeVertexBuffer(Nn, nv, 4, eN); MeshoptDecoder.decodeIndexBuffer(I, ni, 4, eI);
+    if (L === 'skin') CUERPO.zonas(b.sex, new Int8Array(Nn.buffer)); CUERPO.juntaCapa(b, L, new Uint16Array(P.buffer), new Int8Array(Nn.buffer));
     const geo = new THREE.BufferGeometry();
     const pa = new THREE.BufferAttribute(new Uint16Array(P.buffer), 4); const na = new THREE.BufferAttribute(new Int8Array(Nn.buffer), 4, true);
     if (L === 'skin') { pa.setUsage(THREE.DynamicDrawUsage); na.setUsage(THREE.DynamicDrawUsage); }
@@ -1788,7 +1798,7 @@ function stageOf(y) { let s = STAGES[0][1]; for (const [a, n] of STAGES) if (y >
 async function loadAge(b) {
   if (ageState.data[b.sex]) return ageState.data[b.sex];
   const A = b.man.age; const buf = await fetchBin(`m/${b.sex}/age.bin`);
-  const nSkin = A.skinVerts * 3 * A.frames; const skin = new Uint16Array(buf, 0, nSkin);
+  const nSkin = A.skinVerts * 3 * A.frames; const skin = new Uint16Array(buf, 0, nSkin); CUERPO.juntaEdad(b.sex, b.man, skin, A.skinVerts, A.frames);
   const [nx, ny, nz] = A.gshape; const per = nx * ny * nz * 4; const g = new Uint16Array(buf, nSkin * 2);
   const tex = A.ages.map((_, k) => { const t = new THREE.Data3DTexture(g.slice(k * per, (k + 1) * per), nx, ny, nz); t.format = THREE.RGBAFormat; t.type = THREE.HalfFloatType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; });
   return (ageState.data[b.sex] = { skin, tex });
@@ -2038,6 +2048,7 @@ const CAPM = { n: 0, max: 5, txt: ['Todos los músculos', 'Capa 2: quité los m�
 function capaMusChip() { const b = bodies.m || bodies.f; if (!b || !b.parts.some((p) => p.cm)) return ''; return `<button class="lay capam ${CAPM.n ? 'on' : ''}" style="--dot:#c0504a" title="Quitar los músculos por capas, de afuera hacia adentro" aria-pressed="${CAPM.n > 0}"><i></i>Capa muscular<b class="sw">${CAPM.n + 1}.ª</b></button>`; }
 function capaMusAplica() { for (const s in bodies) { const b = bodies[s]; for (const i of b.byKey.muscular || []) { const p = b.parts[i]; if (p.layer !== 'muscle') continue; b.setAlpha(i, (p.cm || 1) > CAPM.n ? 1 : 0); } b.commit(); } layerChips(); ensureLayers(); }
 function showKeys(keys, opts = {}) {
+  if (window.CATALOGO) CATALOGO.despinta();
   CAPM.n = 0;
   // keys: list of system keys fully visible; skin ghost if opts.ghost
   for (const s in bodies) {
@@ -2057,9 +2068,10 @@ function showKeys(keys, opts = {}) {
 function layerOn(keys) { const b = bodies.m || bodies.f; if (!b) return 0; let on = 0, tot = 0; for (const k of keys) for (const i of b.byKey[k] || []) { tot++; if (b.alpha[i] > 0.5 || (k === 'piel' && b.alpha[i] > 0.1)) on++; } return tot ? on / tot : 0; }
 function avisoCorto(t, ms) { let el = document.getElementById('avisoCorto'); if (!el) { el = document.createElement('div'); el.id = 'avisoCorto'; document.body.appendChild(el); } el.textContent = t; el.classList.add('ver'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('ver'), ms || 2600); }
 function layerChips() {
-  $('#layers').innerHTML = LAYERS.map(([n, c, ks], j) => { const f = layerOn(ks); return `<button class="lay ${f > 0.98 ? 'on' : f > 0 ? 'half' : ''}" style="--dot:${c}" data-j="${j}" aria-pressed="${f > 0.5}"><i></i>${n}</button>`; }).join('') + capaMusChip() + (() => { const menor = false, ver = !tapaIntimas(); return `<button class="lay intim ${ver ? 'on' : ''} ${menor ? 'menor' : ''}" style="--dot:#e07a6a" aria-pressed="${ver}" title="${menor ? 'En menores de 18 años siempre va tapado' : 'Ver o tapar las partes íntimas'}"><i></i>Partes íntimas<b class="sw">${ver ? 'ON' : 'OFF'}</b></button>`; })();
+  $('#layers').innerHTML = LAYERS.map(([n, c, ks], j) => { const f = layerOn(ks); return `<button class="lay ${f > 0.98 ? 'on' : f > 0 ? 'half' : ''}" style="--dot:${c}" data-j="${j}" aria-pressed="${f > 0.5}"><i></i>${n}</button>`; }).join('') + capaMusChip() + (() => { const menor = false, ver = !tapaIntimas(); return `<button class="lay intim ${ver ? 'on' : ''} ${menor ? 'menor' : ''}" style="--dot:#e07a6a" aria-pressed="${ver}" title="${menor ? 'En menores de 18 años siempre va tapado' : 'Ver o tapar las partes íntimas'}"><i></i>Partes íntimas<b class="sw">${ver ? 'ON' : 'OFF'}</b></button>`; })() + '<button class="lay orgch" style="--dot:#7fb0ff" title="Quitar o poner un órgano completo"><i></i>Quitar órganos</button>';
 }
 $('#layers').addEventListener('click', (e) => {
+  if (e.target.closest('.orgch')) { ORGANOS.abre(); return; }
   if (e.target.closest('.expr')) { const L = EXPR.lista; const n = L[(L.indexOf(EXPR.actual) + 1) % L.length]; caraCerca(); exprIr(n); avisoCorto(EXPR.texto[n], 6500); layerChips(); return; }
   if (e.target.closest('.intim')) { TAPA.on = !TAPA.on; try { localStorage.setItem('tapar', TAPA.on ? '1' : '0'); } catch (_) {} layerChips(); return; }
   if (e.target.closest('.capam')) { CAPM.n = (CAPM.n + 1) % CAPM.max; capaMusAplica(); avisoCorto(CAPM.txt[CAPM.n], 3600); return; }
@@ -2074,7 +2086,7 @@ function clearSel() { TQ = null; for (const k in bodies) if (bodies[k].U && bodi
 function select(b, i, o = {}) {
   clearSel(); const p = b.parts[i]; const group = [i];
   sel = { b, i, group, p }; for (const j of group) b.setFlag(j, 1, 0); b.commit();
-  lbl.style.display = 'block'; $('#lblName').textContent = p.es; $('#lblSys').textContent = SYS[p.key][0];
+  lbl.style.display = 'block'; $('#lblName').textContent = p.es; $('#lblSys').textContent = SISTEMAS.nombre(p); $('#lblEn').textContent = NOM.en ? enIngles(p) : '';
   showDetail(b, i); if (o.focus) focusPart(b, i);
 }
 function toqueOculto(w) {
@@ -2113,7 +2125,7 @@ const FIELDS = [['tipo', 'Qué es'], ['desc', 'Descripción'], ['ubic', 'Dónde 
   ['funcion', 'Función'], ['histo', 'Histología'], ['desarrollo', 'Desarrollo (embriología)'], ['osific', 'Osificación'], ['relaciones', 'Relaciones'], ['edad', 'Cambios con la edad']];
 function infoFor(p) { if (!C.info) return null; return (p.sx === 'f' && C.info[p.base + '|f']) || C.info[p.base] || null; }
 function speechFor(p, inf) {
-  const t = [`${p.es}.`]; if (!inf) return t.concat([`Pertenece a: ${SYS[p.key][0]}.`]);
+  const t = [`${p.es}.`]; if (!inf) return t.concat([`Pertenece a: ${SISTEMAS.nombre(p)}.`]);
   const dot = (x) => String(x).replace(/[.\s]+$/, '') + '.';
   for (const [k, lab] of FIELDS) if (inf[k]) t.push(`${lab}: ${dot(Array.isArray(inf[k]) ? inf[k].join('; ') : inf[k])}`);
   if (inf.clinica) t.push('Dato clínico: ' + inf.clinica); if (inf.wow) t.push('Dato sorprendente: ' + inf.wow);
@@ -2165,11 +2177,12 @@ function showDetail(b, i) {
   const same = (b.byBase[p.base] || []).length;
   $('#v-det').innerHTML = `<button class="back" id="dBack">${ICON.back} Volver</button>
   <div class="det"><h2>${esc(p.es)}</h2><div class="en">${esc(p.en)}${inf && inf.lat ? ' · <i>' + esc(inf.lat) + '</i>' : ''}</div>
-  <span class="tag"><i style="background:${SYS[p.key][1]}"></i>${SYS[p.key][0]}</span>${b.sex === 'm' ? '<span class="tag">Cuerpo de hombre</span>' : '<span class="tag">Cuerpo de mujer</span>'}
+  <span class="tag"><i style="background:${SYS[p.key][1]}"></i>${SISTEMAS.nombre(p)}</span>${b.sex === 'm' ? '<span class="tag">Cuerpo de hombre</span>' : '<span class="tag">Cuerpo de mujer</span>'}
   <div class="acts"><button class="btn pri" id="dSay">${ICON.play} Escuchar</button><button class="btn" id="dFocus">Acercar</button><button class="btn" id="dIso">Ver solo esto</button><button class="btn" id="dHide">Ocultar</button><button class="btn" id="dAll">Mostrar todo</button></div>
+  ${ORGANOS.botones(p)}
   ${expoFor(p) ? `<div class="acts"><button class="btn xb" data-x="${expoFor(p).id}">${XICON} Exposición 3D: ${esc(expoFor(p).titulo)}</button></div>` : ''}
   ${mics.length ? `<div class="acts">${mics.map((m) => `<button class="btn m3b" data-m="${m}">${ICON.play} Ver en 3D ${esc(MICRO_T[m] || m)}</button>`).join('')}</div>` : ''}
-  ${fl ? `<div class="fichas">${fl}</div>` : `<p class="muted">Pertenece a ${SYS[p.key][0].toLowerCase()}. ${same > 1 ? 'Hay ' + same + ' piezas con este nombre (derecha e izquierda).' : ''}</p><p class="muted small">La ficha detallada de esta estructura se está escribiendo.</p>`}
+  ${fl ? `<div class="fichas">${fl}</div>` : `<p class="muted">Pertenece a: ${SISTEMAS.nombre(p)}. ${same > 1 ? 'Hay ' + same + ' piezas con este nombre (derecha e izquierda).' : ''}</p><p class="muted small">La ficha detallada de esta estructura se está escribiendo.</p>`}
   ${inf && inf.clinica ? `<div class="clin"><b>Dato clínico.</b> ${esc(inf.clinica)}</div>` : ''}${inf && inf.wow ? `<div class="wow"><b>Dato sorprendente.</b> ${esc(inf.wow)}</div>` : ''}
   </div>`;
   openView('det'); CRISTAL.tinte(SYS[p.key][1]);
@@ -2179,29 +2192,30 @@ function showDetail(b, i) {
   $$('#v-det .m3b').forEach((x) => (x.onclick = () => openMicro(x.dataset.m)));
   $$('#v-det .xb').forEach((x) => (x.onclick = () => openExpo(x.dataset.x)));
   $('#dIso').onclick = () => { for (const s in bodies) { const bb = bodies[s]; bb.parts.forEach((q, j) => bb.setAlpha(j, q.base === p.base && bb === b ? 1 : (q.layer === 'skin' ? 0.1 : 0))); bb.commit(); } layerChips(); focusPart(b, i); };
-  $('#dHide').onclick = () => { for (const j of b.byBase[p.base]) b.setAlpha(j, 0); b.commit(); clearSel(); layerChips(); };
+  ORGANOS.conecta($('#v-det')); $('#dHide').onclick = () => { for (const j of b.byBase[p.base]) b.setAlpha(j, 0); b.commit(); clearSel(); layerChips(); };
   $('#dAll').onclick = () => { showKeys(Object.keys(SYS).filter((k) => k !== 'piel' && k !== 'embarazo')); };
 }
 // ---------------------------------------------------------------- sistemas tab
 function renderSistemas() {
-  const b = bodies.f || bodies.m; if (!b) return;
-  const rows = Object.entries(SYS).map(([k, [n, c]]) => { const cnt = new Set([...(bodies.m?.byKey[k] || []).map((i) => bodies.m.parts[i].base), ...(bodies.f?.byKey[k] || []).map((i) => bodies.f.parts[i].base)]).size; return cnt ? `<button class="item" data-k="${k}"><span class="sw" style="background:${c}"></span><span class="n">${n}</span><span class="c">${cnt} estructuras</span></button>` : ''; }).join('');
-  $('#v-sistemas').innerHTML = `<div class="sec"><h3>Explora por sistema</h3>${rows}</div><p class="muted small">Toca un sistema para verlo solo en el cuerpo y ver la lista completa de sus partes con nombre.</p>`;
+  if (!bodies.m && !bodies.f) return; const fila = (s) => { const n = new Set(); for (const x in bodies) for (const q of bodies[x].parts) if (SISTEMAS.es(s, q) && q.layer !== 'skin') n.add(q.base); return n.size || s.k === 'tegumentario' ? `<button class="item" data-k="${s.k}"><span class="sw" style="background:${s.c}"></span><span class="n">${s.n}<br><small>${s.s}</small></span><span class="c">${n.size || ''}</span></button>` : ''; };
+  $('#v-sistemas').innerHTML = (window.CATALOGO ? CATALOGO.entrada() : '') + `<div class="sec"><h3>Los sistemas del cuerpo</h3>${SISTEMAS.S.map(fila).join('')}</div><div class="sec"><h3>Aparte de los sistemas</h3>${SISTEMAS.APARTE.map(fila).join('')}</div><p class="muted small">Toca uno para verlo solo en el cuerpo y ver la lista de sus partes con nombre. El número dice cuántas estructuras distintas trae.</p>`;
 }
 $('#v-sistemas').addEventListener('click', (e) => {
+  const rg = e.target.closest('[data-region]'); if (rg) { CATALOGO.abre(rg.dataset.region); return; }
   const it = e.target.closest('.item'); if (!it) return;
   if (it.dataset.k) { openSystem(it.dataset.k); return; }
   if (it.dataset.base) { const s = it.dataset.s; const b = bodies[s]; const i = b.byBase[it.dataset.base][0]; if (mode === 'both') setMode(s); for (const j of b.byBase[it.dataset.base]) b.setAlpha(j, 1); b.commit(); if (b.parts[i].layer !== 'skin') ghostSkin([b], false); layerChips(); select(b, i, { focus: true }); }
 });
-function openSystem(k) {
-  CRISTAL.tinte(SYS[k][1]);
-  showKeys(k === 'piel' ? ['piel'] : [k]);
-  const s = mode === 'f' ? 'f' : mode === 'm' ? 'm' : (k === 'reproductor' ? 'f' : 'm');
-  const lists = ['m', 'f'].map((sx) => { const b = bodies[sx]; if (!b) return ''; const seen = new Map(); for (const i of b.byKey[k] || []) { const p = b.parts[i]; if (!seen.has(p.base)) seen.set(p.base, p.es.replace(/ (izquierd|derech)[oa]s?\b/, '')); }
-    const arr = [...seen.entries()].sort((a, c) => a[1].localeCompare(c[1], 'es'));
-    return arr.length ? `<div class="sec"><h3>${sx === 'm' ? 'Hombre' : 'Mujer'} · ${arr.length}</h3>${arr.map(([bs, n]) => `<button class="item" data-base="${esc(bs)}" data-s="${sx}"><span class="sw" style="background:${SYS[k][1]}"></span><span class="n">${esc(n)}</span></button>`).join('')}</div>` : ''; });
-  $('#v-sistemas').innerHTML = `<button class="back" id="sysBack">${ICON.back} Sistemas</button><h2 class="serif" style="font-size:24px;margin-bottom:10px">${SYS[k][0]}</h2>${mode === 'f' ? lists[1] : mode === 'm' ? lists[0] : lists[0] + lists[1]}`;
-  $('#sysBack').onclick = () => { renderSistemas(); };
+function openSystem(k, sub) {
+  const s = SISTEMAS.por(k) || SISTEMAS.por({ piel: 'tegumentario', cardio: 'cardiovascular', arterias: 'cardiovascular', venas: 'cardiovascular' }[k]); if (!s) return;
+  if (s.k === 'cardiovascular' && !sub && SYS[k] && k !== s.k) sub = k; CRISTAL.tinte(s.c); if (s.k === 'embarazo' && mode === 'm') setMode('f');
+  showKeys(sub ? [sub] : s.ver);
+  if (s.k === 'oseo' || s.k === 'articular') { for (const x in bodies) { const b = bodies[x]; b.parts.forEach((q, i) => { if (q.key === 'oseo' || SISTEMAS.hueso(q)) b.setAlpha(i, s.k === 'oseo' ? (SISTEMAS.hueso(q) || SISTEMAS.diente(q) || /costal cartilage/.test(q.base) ? 1 : 0) : SISTEMAS.arti(q) ? 1 : 0.2); }); b.commit(); } layerChips(); }
+  const uno = (b, L, tit, c) => { const seen = new Map(); for (const q of L) if (!seen.has(q.base)) seen.set(q.base, q.es.replace(/ (izquierd|derech)[oa]s?\b/, '')); const arr = [...seen.entries()].sort((a, d) => a[1].localeCompare(d[1], 'es')); return arr.length ? `<div class="sec"><h3>${tit} · ${arr.length}</h3>${arr.map(([bs, n]) => `<button class="item" data-base="${esc(bs)}" data-s="${b.sex}"><span class="sw" style="background:${c}"></span><span class="n">${esc(n)}</span></button>`).join('')}</div>` : ''; };
+  const lista = (x) => { const b = bodies[x]; if (!b) return ''; const L = b.parts.filter((q) => SISTEMAS.es(s, q)), quien = mode === 'both' ? (x === 'm' ? 'Hombre: ' : 'Mujer: ') : ''; if (Array.isArray(s.g)) return s.g.filter((g) => !sub || g[0] === sub).map(([key, n, c]) => uno(b, L.filter((q) => q.key === key), quien + n, c)).join(''); if (s.g === 'zona') return Object.keys(SISTEMAS.REG).map((z) => uno(b, L.filter((q) => SISTEMAS.region(q) === z), quien + SISTEMAS.REG[z], s.c)).join(''); return uno(b, L, quien ? quien.slice(0, -2) : 'Estructuras', s.c); };
+  const iguales = !['reproductor', 'tegumentario', 'embarazo', 'urinario'].includes(s.k), subs = Array.isArray(s.g) ? `<div class="acts subsis"><button class="btn ${sub ? '' : 'pri'}" data-sub="">Todo</button>${s.g.map(([key, n]) => `<button class="btn ${sub === key ? 'pri' : ''}" data-sub="${key}">${n}</button>`).join('')}</div>` : '';
+  $('#v-sistemas').innerHTML = `<button class="back" id="sysBack">${ICON.back} Sistemas</button><h2 class="serif" style="font-size:24px;margin-bottom:2px">${s.n}</h2><p class="muted small" style="margin:0 0 10px">${s.s}.</p>${subs}${mode === 'both' ? (iguales ? lista('m').replace(/Hombre: /g, '') : lista('f') + lista('m')) : lista(mode)}`;
+  if (window.CATALOGO) { CATALOGO.todoCabe(); CATALOGO.arriba($('#v-sistemas')); } $('#sysBack').onclick = () => { renderSistemas(); CATALOGO.arriba($('#v-sistemas')); }; $$('#v-sistemas [data-sub]').forEach((x) => (x.onclick = () => openSystem(s.k, x.dataset.sub)));
 }
 // ---------------------------------------------------------------- search
 let searchIdx = null;
@@ -2478,7 +2492,7 @@ function setBg(v, animado) {
 setBg(store.get('bg', 'negro'));
 $('#luz').onclick = () => setBg(document.documentElement.dataset.bg === 'blanco' ? 'negro' : 'blanco', true);
 $('#bVoice').classList.toggle('on', Voice.on);
-$('#bVoice').onclick = () => { Voice.on = !Voice.on; store.set('voice', Voice.on); $('#bVoice').classList.toggle('on', Voice.on); if (!Voice.on) Voice.stop(); else { Voice.say(splitSentences('Hola, doctora Zárate. Aquí estoy para explicarte.'), null, null, grabada('hola', 0)); } };
+$('#bVoice').onclick = () => { Voice.on = !Voice.on; store.set('voice', Voice.on); $('#bVoice').classList.toggle('on', Voice.on); if (!Voice.on) Voice.stop(); else { saludaVoz(); } };
 $('#bHelp').onclick = () => startTour();
 $('#bGift').onclick = () => openGift();
 document.querySelector('header .hlogo').addEventListener('click', () => openGift());
@@ -2652,7 +2666,12 @@ function resize() {
 new ResizeObserver(resize).observe($('#stage')); addEventListener('resize', resize);
 // ---------------------------------------------------------------- nombres: etiquetas con línea, como en los libros
 const NOM = { on: true, vis: false, firma: '', t: 0, rt: null, buf: null, ojo: null };
-try { NOM.on = localStorage.getItem('nombres') !== '0'; } catch {}
+try { NOM.on = localStorage.getItem('nombres') !== '0'; NOM.en = localStorage.getItem('nombresEn') === '1'; } catch {}
+const enIngles = (p) => { const s = String(p.en || '').replace(/\((left|right)\)/gi, '').replace(/\b(left|right)\b/gi, '').replace(/\s{2,}/g, ' ').trim(); return s ? s[0].toUpperCase() + s.slice(1) : ''; };
+function ubicaEn() { const n = $('#nombres'), e = $('#nomEn'); if (!n || !e || !n.offsetWidth) return; const x = n.offsetLeft - e.offsetWidth - 8, y = n.offsetTop + (n.offsetHeight - e.offsetHeight) / 2; if (e._x !== x || e._y !== y) { e._x = x; e._y = y; e.style.left = x + 'px'; e.style.top = y + 'px'; } }
+setInterval(ubicaEn, 700); addEventListener('resize', () => setTimeout(ubicaEn, 80));
+$('#nomEn').onclick = () => { NOM.en = !NOM.en; $('#nomEn').setAttribute('aria-pressed', NOM.en); try { localStorage.setItem('nombresEn', NOM.en ? '1' : '0'); } catch {} if (NOM.en && !NOM.on) { NOM.on = true; nomBoton(); ctl.auto = false; } NOM.firma = ''; if (sel) $('#lblEn').textContent = NOM.en ? enIngles(sel.p) : ''; };
+$('#nomEn').setAttribute('aria-pressed', !!NOM.en);
 function nomFirma() {
   let a = 0; for (const k in bodies) { const b = bodies[k]; if (!b.group.visible) continue; const al = b.alpha; if (al) for (let i = 0; i < al.length; i++) a += al[i] * ((i % 17) + 1); a += Math.round(b.group.position.x * 400) * 1000; }
   const c = camera.position, t = ctl.target; return [c.x, c.y, c.z, t.x, t.y, t.z].map((v) => v.toFixed(4)).join(',') + '|' + mode + '|' + a.toFixed(2) + '|' + ageState.years + '|' + LZ.w + 'x' + LZ.h;
@@ -2695,7 +2714,7 @@ function nomCalcula() {
   for (const q of ['#sexbar', '#layers', '#luz', '#hint']) { const r = R(q); if (!r) continue; if (r.b - r.t > (r.r - r.l) * 1.3 && r.l < st.width * 0.3) izq = Math.max(izq, r.r + 10); else if (r.t < st.height * 0.45) top = Math.max(top, r.b + 8); }
   for (const q of ['#agebox', '#nombres']) { const r = R(q); if (!r) continue; if (r.t < st.height * 0.4) top = Math.max(top, r.b + 6); else bot = Math.min(bot, r.t - 8); }
   if (document.querySelector('.vf-acc button') && document.body.classList.contains('clase')) { const r = R('.vf-acc'); if (r) bot = Math.min(bot, r.t - 8); }
-  const chico = W0 < 600, LH = chico ? 22 : 24, GAP = chico ? 5 : 6, filas = Math.max(0, Math.floor((bot - top + GAP) / (LH + GAP)));
+  const chico = W0 < 600, LH = NOM.en ? (chico ? 32 : 35) : chico ? 22 : 24, GAP = chico ? 5 : 6, filas = Math.max(0, Math.floor((bot - top + GAP) / (LH + GAP)));
   const enClase = document.body.classList.contains('clase'), NMAX = Math.min(2 * filas, enClase ? (chico ? 4 : 7) : chico ? 6 : 12), minN = Math.max(5, 0.002 * w * h);
   // en la clase van primero las que se están diciendo y luego las que nombra el texto del paso
   const nombrado = new Set(enClase ? FOCUS.flagged.map(([b, i]) => (b.sex === 'm' ? 1 : 2) * 65536 + i) : []), S = enClase && lesson && lesson.L.pasos[lesson.step]; if (S && lesson.menP !== lesson.step) { lesson.menP = lesson.step; lesson.men = new Set(mentioned(S.texto + ' ' + (S.clinica || '')).concat(S.resaltar || [], S.enfoque || [])); }
@@ -2731,7 +2750,7 @@ function nomCalcula() {
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', st.width); svg.setAttribute('height', st.height); capa.appendChild(svg);
   let n = 0;
   for (const [L, iz] of [[L1, true], [L2, false]]) for (const e of L) {
-    const b = document.createElement('button'); b.className = 'nomEt ' + (iz ? 'iz' : 'de'); b.textContent = e.nom; b.title = e.p.es; b.style.top = e.y + 'px';
+    const b = document.createElement('button'); b.className = 'nomEt ' + (iz ? 'iz' : 'de'); b.textContent = e.nom; if (NOM.en) { b.classList.add('ing'); const q = document.createElement('small'); q.textContent = enIngles(e.p); b.appendChild(q); } b.title = e.p.es; b.style.top = e.y + 'px';
     if (iz) b.style.left = izq + 'px'; else b.style.right = (st.width - der) + 'px';
     const d = (n++ * 0.03).toFixed(2) + 's'; b.style.setProperty('--d', d);
     b.onclick = (ev) => { ev.stopPropagation(); if (mode === 'both') setMode(e.b.sex); select(e.b, e.id, { from: 'nombres' }); };
@@ -3027,13 +3046,13 @@ function buscaTodo(qq) {
   const tem = temasIdx.filter((r) => ok(r.n)).slice(0, 10);
   const exp = EXPOS.filter((x) => ok(norm(x.titulo + ' ' + x.sub)));
   const mic = Object.keys(M3T).filter((k) => window.ATLAS_MICRO3D && ATLAS_MICRO3D.scenes[k] && ok(norm(M3T[k] + ' ' + (MICRO_T[k] || '')))).slice(0, 6);
-  const sis = Object.entries(SYS).filter(([k, v]) => ok(norm(v[0]))).slice(0, 4);
+  const sis = SISTEMAS.TODOS.filter((v) => ok(norm(v.n + ' ' + v.s))).slice(0, 4);
   const par = searchIdx.filter((r) => ok(r.t)).slice(0, 60);
   const g = (tit, html) => (html ? `<div class="rg"><h3>${tit}</h3>${html}</div>` : '');
   host.innerHTML = g('Temas', tem.map((r) => `<button class="item" data-tema="${esc(r.id)}"><span class="sw" style="background:${C.lec[r.id] ? 'var(--acc)' : 'var(--line)'}"></span><span class="n">${esc(r.t)}<br><small>${esc(r.m)} · ${esc(r.s)}</small></span></button>`).join(''))
     + g('Exposiciones 3D', exp.map((x) => `<button class="item" data-x="${x.id}"><span class="sw" style="background:#ff8f7a"></span><span class="n">${esc(x.titulo)}</span><span class="c">3D</span></button>`).join(''))
     + g('Por dentro, en 3D', mic.map((k) => `<button class="item" data-m="${k}"><span class="sw" style="background:#7fb0ff"></span><span class="n">${esc(M3T[k])}</span><span class="c">3D</span></button>`).join(''))
-    + g('Sistemas', sis.map(([k, v]) => `<button class="item" data-sis="${k}"><span class="sw" style="background:${v[1]}"></span><span class="n">${esc(v[0])}</span></button>`).join(''))
+    + g('Sistemas', sis.map((v) => `<button class="item" data-sis="${v.k}"><span class="sw" style="background:${v.c}"></span><span class="n">${esc(v.n)}<br><small>${esc(v.s)}</small></span></button>`).join(''))
     + g('Partes del cuerpo', par.map((r) => `<button class="item" data-s="${r.s}" data-i="${r.i}"><span class="sw" style="background:${SYS[r.key][1]}"></span><span class="n">${esc(r.es)}</span><span class="c">${r.s === 'm' ? 'H' : 'M'}</span></button>`).join(''))
     || '<p class="muted">No encontré nada con esa palabra. Prueba con otra.</p>';
 }
@@ -3314,7 +3333,7 @@ async function boot() {
     (async () => { for (const L of ['bone', 'organ', 'muscle', 'vessel', 'nerve']) for (const s of ['m', 'f']) { try { await loadLayer(bodies[s], L); } catch {} } progress(null); })();
   } catch (e) { progress('No se pudo cargar el modelo: ' + e.message); console.error(e); }
 }
-window.ATLAS = { cvP, cvR, LZ, pickAt, regionAt, puntoToque, ponToque, toque: () => TQ, capturaVista, camaraYa, renderer, scene, bordes, clearSel, clearFocus, DIB, niveles, dibuja, store, ICON, splitSentences, ageState, applyAge, ageLabel, salaOff, layerChips, ensureLayers, worldOf, focusPart, UI, avisoCorto, SYS, infoFor, setAlpha: (b, i, a) => b.setAlpha(i, a), nombresPausa: (v) => { NOM.pausa = !!v; if (v) nomQuita(); else NOM.firma = ''; }, set lesson(v) { lesson = v; }, showRegion, pickAt, regionAt, cargaRegiones, tapaIntimas, canvas, ojoTocado, camera, pickRaw, openExpo, closeExpo, EXPOS, bodies, setMode, showKeys, select, startLesson, flyTo, ctl, openMicro, closeMicro, Voice, syncSentence, mentioned, mentionedKeys, renderLesson, runStep, DOC, docAsk, openView, startTour, stepMicro, get lesson() { return lesson; }, get clase() { return VD; }, claseVa, clasePlay, claseSale, get C() { return C; }, get mode() { return mode; } };
+window.ATLAS = { renderSistemas, openSystem, showDetail, SYS,  cvR, LZ, pickAt, regionAt, puntoToque, ponToque, toque: () => TQ, capturaVista, camaraYa, renderer, scene, bordes, clearSel, clearFocus, DIB, niveles, dibuja, store, ICON, splitSentences, ageState, applyAge, ageLabel, salaOff, layerChips, ensureLayers, worldOf, focusPart, UI, avisoCorto, infoFor, setAlpha: (b, i, a) => b.setAlpha(i, a), nombresPausa: (v) => { NOM.pausa = !!v; if (v) nomQuita(); else NOM.firma = ''; }, set lesson(v) { lesson = v; }, showRegion, pickAt, regionAt, cargaRegiones, tapaIntimas, canvas, ojoTocado, camera, pickRaw, openExpo, closeExpo, EXPOS, bodies, setMode, showKeys, select, startLesson, flyTo, ctl, openMicro, closeMicro, Voice, syncSentence, mentioned, mentionedKeys, renderLesson, runStep, DOC, docAsk, openView, startTour, stepMicro, get lesson() { return lesson; }, get clase() { return VD; }, claseVa, clasePlay, claseSale, get C() { return C; }, get mode() { return mode; } };
 boot();
 }
 </script>

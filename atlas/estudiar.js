@@ -401,7 +401,7 @@ function resultado() {
   const col = pct >= 80 ? '#4cc38a' : pct >= 60 ? '#f5b14c' : '#ff7a6b', R = 54, L = 2 * Math.PI * R;
   const h = vista(`<div class="es">${barra('Tu calificación', X.cfg.volver)}
     <div class="esRes"><div class="esAnillo"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)" data-arco/></svg><b>${pct}</b></div>
-      <h3>${pct >= 90 ? '¡Excelente, doctora!' : pct >= 80 ? '¡Muy bien!' : pct >= 60 ? 'Vas bien: repasa lo que fallaste' : 'Hay que repasar: tú puedes'}</h3>
+      <h3>${pct >= 90 ? '¡Excelente!' : pct >= 80 ? '¡Muy bien!' : pct >= 60 ? 'Vas bien: repasa lo que fallaste' : 'Hay que repasar: tú puedes'}</h3>
       <p style="margin-top:4px">${X.ok} de ${N} bien · ${Math.floor(seg / 60)} min ${seg % 60} s</p></div>
     <div class="esRow"><button class="esGo" style="flex:1" data-otra>Otra vez</button>${mal.length ? `<button class="esGo" style="flex:1;background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)" data-fallas>Solo las que fallé (${mal.length})</button>` : ''}</div>
     ${mal.length ? `<div class="esSec"><b>Para repasar</b>${mal.map((r) => `<div class="esExp"><b>${esc(r.q.t === 'toca' ? 'Encontrar: ' + r.q.parte.nombre : r.q.q)}</b>${r.q.o ? `Respuesta: ${esc(r.q.o[r.q.c])}` : ''}${r.q.e ? `<div style="margin-top:4px;color:var(--muted)">${esc(r.q.e)}</div>` : ''}</div>`).join('')}</div>` : ''}
@@ -502,7 +502,7 @@ async function pptx(btn) {
   const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Armando el PowerPoint…';
   try {
     if (!window.PptxGenJS) await cargaScript('lib/pptxgen.bundle.js');
-    const P = new window.PptxGenJS(); P.layout = 'LAYOUT_WIDE'; P.title = DK.titulo; P.author = 'Atlas del cuerpo humano';
+    const P = new window.PptxGenJS(); P.layout = 'LAYOUT_WIDE'; P.title = DK.titulo; P.author = 'Atlas anatómico';
     const fondo = '0C0D0F', tinta = 'F3F0EA', gris = 'B9B6AF', rojo = 'FF6F61';
     let s = P.addSlide(); s.background = { color: fondo };
     if (DK.slides[0]) s.addImage({ data: DK.slides[0].img, x: 5.6, y: 0, w: 7.733, h: 7.5, sizing: { type: 'cover', w: 7.733, h: 7.5 } });
