@@ -14,6 +14,16 @@ La primera letra del id dice de qué tipo es: `c-` caso clínico con reloj, `m-`
 - **TikTok**: 7:00 pm diario del 26 de diciembre al 23 de enero, 1:00 pm del 1 al 20 de enero, y 2:00 pm el 24 de enero.
 - **Facebook**: dos al día (12:00 y 7:00 pm) hasta el 22 de enero, y dos el 23 de enero (1:00 y 4:30 pm).
 
+## Cómo bajar solo lo que toca
+
+```
+git clone -q --depth 1 --filter=blob:none --sparse -b videos https://github.com/Bryan4912/Bryan- dr
+cd dr && git sparse-checkout set --no-cone /LEEME.md /calendario.json /videos.json /tiktok.js /facebook.js
+git sparse-checkout add /mp4/c-rodilla-1.mp4 /mp4/m-sinapsis.mp4   # los ids que toquen
+```
+
+Para subirlos con el navegador, copiarlos primero a una carpeta dentro de donde empezó la sesión (no sirve desde /tmp).
+
 ## Qué hacer cada semana
 
 1. **Ver hasta dónde está lleno.** En la lista de cada red, cuál es el último día programado. Seguir desde el día siguiente con lo que diga `calendario.json`, a las 7:00 pm hora de Ciudad Juárez, hasta donde la red deje: TikTok 30 días adelante, Facebook 29. Si un día ya tiene video, saltarlo. No repetir un video que ya salió en esa red hace menos de dos meses.
