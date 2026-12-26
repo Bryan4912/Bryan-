@@ -1,0 +1,887 @@
+{
+ "o-amigdala": {
+  "titulo": "Le quité el miedo a este cerebro",
+  "texto": "La amígdala prende la alarma. Sin ella ves el peligro y no te asustas. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #neurociencia",
+  "hay": true
+ },
+ "o-hipocampo": {
+  "titulo": "Le quité los recuerdos a este cerebro",
+  "texto": "Sin hipocampo te acuerdas de tu niñez, pero no de lo que pasó hace cinco minutos. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #alzheimer",
+  "hay": true
+ },
+ "o-cerebelo": {
+  "titulo": "Le quité el equilibrio a este cerebro",
+  "texto": "Sin cerebelo te mueves, pero te tambaleas. El alcohol le pega directo. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #neuroanatomia",
+  "hay": true
+ },
+ "o-broca": {
+  "titulo": "Le quité las palabras a este cerebro",
+  "texto": "Sin el área de Broca entiendes, pero no te salen las palabras. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #neurologia",
+  "hay": true
+ },
+ "o-nigra": {
+  "titulo": "La mancha del cerebro que te deja moverte",
+  "texto": "La sustancia negra fabrica dopamina. Sin ella llega el Parkinson. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #parkinson",
+  "hay": true
+ },
+ "o-sa": {
+  "titulo": "Le quité el marcapasos a este corazón",
+  "texto": "El nodo sinoauricular da la chispa. Sin él, otro nodo toma el mando y late más lento. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #corazon #cardiologia",
+  "hay": true
+ },
+ "o-da": {
+  "titulo": "Le quité una sola arteria a este corazón",
+  "texto": "La descendente anterior es la que más se tapa. Sin ella, el frente del corazón se queda sin sangre. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #corazon #infarto",
+  "hay": true
+ },
+ "o-his": {
+  "titulo": "Le corté el cable a este corazón",
+  "texto": "Sin el haz de His, arriba late a un ritmo y abajo a otro más lento. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #corazon #electrocardiograma",
+  "hay": true
+ },
+ "o-cristalino": {
+  "titulo": "Le quité el lente a este ojo",
+  "texto": "El cristalino enfoca. En la cirugía de catarata lo cambian por uno artificial. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ojo #oftalmologia",
+  "hay": true
+ },
+ "o-trabecular": {
+  "titulo": "Le tapé el desagüe a este ojo",
+  "texto": "Si el agua de adentro no sale, la presión sube y daña al nervio óptico: glaucoma. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ojo #glaucoma",
+  "hay": true
+ },
+ "o-rectomed": {
+  "titulo": "Le quité un músculo a este ojo",
+  "texto": "Sin el recto medial, el ojo se va hacia afuera y ves doble. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ojo #musculos",
+  "hay": true
+ },
+ "o-surfactante": {
+  "titulo": "Le quité el jabón a este pulmón",
+  "texto": "El surfactante no deja que los alvéolos se peguen. Les falta a muchos bebés prematuros. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #neonatologia",
+  "hay": true
+ },
+ "o-diafragma": {
+  "titulo": "Le quité el músculo que respira",
+  "texto": "El diafragma baja y jala el aire. Cuando se mueve sin permiso, te da hipo. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #respiracion",
+  "hay": true
+ },
+ "o-epiglotis": {
+  "titulo": "Le quité la tapa a esta garganta",
+  "texto": "La epiglotis cubre la laringe cada vez que tragas. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #garganta #laringe",
+  "hay": true
+ },
+ "o-liquido": {
+  "titulo": "Le quité una capa de agua a este pulmón",
+  "texto": "El líquido pleural mantiene el pulmón pegado al pecho. Sin ese sello, se colapsa. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #pleura",
+  "hay": true
+ },
+ "o-moco": {
+  "titulo": "Por qué tu estómago no se come a sí mismo",
+  "texto": "Una capa de moco lo protege de su propio ácido. Sin ella se abre una úlcera. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #estomago #gastritis",
+  "hay": true
+ },
+ "o-eei": {
+  "titulo": "De aquí salen tus agruras",
+  "texto": "Una puerta entre el esófago y el estómago. Si falla, el ácido sube. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #estomago #reflujo",
+  "hay": true
+ },
+ "o-factor": {
+  "titulo": "Le quité una proteína a este estómago",
+  "texto": "Sin factor intrínseco casi no absorbes la vitamina B12, aunque te la comas. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #estomago #vitaminab12",
+  "hay": true
+ },
+ "o-ascgruesa": {
+  "titulo": "Le quité un tubito a este riñón",
+  "texto": "Sin el asa de Henle no concentras la orina. Ahí trabaja la furosemida. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #riñon #nefrologia",
+  "hay": true
+ },
+ "o-glomerulo": {
+  "titulo": "Le quité el filtro a este riñón",
+  "texto": "El glomérulo cuela tu sangre. Tienes cerca de un millón en cada riñón. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #riñon #dialisis",
+  "hay": true
+ },
+ "c-rodilla": {
+  "titulo": "El tronido de la rodilla | Caso clínico",
+  "texto": "Un tronido, un giro y la rodilla hinchada en una hora. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #rodilla #traumatologia",
+  "hay": true
+ },
+ "c-musculos-ms": {
+  "titulo": "El hormigueo de la costurera | Caso clínico",
+  "texto": "Hormigueo en pulgar, índice y medio que despierta en la noche. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #mano #tuneldelcarpo",
+  "hay": true
+ },
+ "c-pulmones": {
+  "titulo": "El joven alto y delgado | Caso clínico",
+  "texto": "Dolor súbito de un lado del pecho y falta de aire. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #urgencias",
+  "hay": true
+ },
+ "c-cuello": {
+  "titulo": "Despertó ronca | Caso clínico",
+  "texto": "La operan de la tiroides y despierta ronca. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #tiroides #cirugia",
+  "hay": true
+ },
+ "c-caso-3": {
+  "titulo": "El dedo gordo, a las 3 a. m. | Caso clínico",
+  "texto": "Dedo gordo rojo, hinchado y con dolor, después de una fiesta. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #gota #reumatologia",
+  "hay": true
+ },
+ "c-corazon": {
+  "titulo": "Una arteria se tapó | Caso clínico",
+  "texto": "Infarto de la cara anterior. Di qué arteria se tapó antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #corazon #infarto",
+  "hay": true
+ },
+ "c-rinon": {
+  "titulo": "No encuentra acomodo | Caso clínico",
+  "texto": "Dolor de espalda que baja a la ingle y sangre en la orina. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #riñon #urologia",
+  "hay": true
+ },
+ "c-evc": {
+  "titulo": "La boca chueca | Caso clínico",
+  "texto": "Boca chueca, un brazo débil y habla raro. Di qué haces primero antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #evc #urgencias",
+  "hay": true
+ },
+ "c-musculos-cara": {
+  "titulo": "Amaneció con media cara caída | Caso clínico",
+  "texto": "Media cara caída y no cierra el ojo. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #neurologia #nervios",
+  "hay": true
+ },
+ "c-huesos-ms": {
+  "titulo": "La mano caída | Caso clínico",
+  "texto": "Se rompe el húmero y ya no levanta la muñeca. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #huesos #traumatologia",
+  "hay": true
+ },
+ "c-encefalo": {
+  "titulo": "Habla bien, pero no dice nada | Caso clínico",
+  "texto": "Habla fluido, pero nada tiene sentido. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #neurologia",
+  "hay": true
+ },
+ "c-sinapsis": {
+  "titulo": "Se le caen los párpados | Caso clínico",
+  "texto": "Párpados caídos y visión doble que empeoran en la tarde. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #neurologia #miastenia",
+  "hay": true
+ },
+ "c-estomago-anat": {
+  "titulo": "El dolor que camina | Caso clínico",
+  "texto": "Un dolor que empieza en el ombligo y camina a la derecha. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #apendicitis #urgencias",
+  "hay": true
+ },
+ "c-ventriculos": {
+  "titulo": "Un golpe en la sien | Caso clínico",
+  "texto": "Se golpea, despierta bien y horas después empeora. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #urgencias",
+  "hay": true
+ },
+ "m-sinapsis": {
+  "titulo": "Así se hablan tus neuronas",
+  "texto": "Entra calcio, las vesículas sueltan el mensaje y cruza la hendidura. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #neuronas #fisiologia",
+  "hay": true
+ },
+ "m-virus": {
+  "titulo": "Un virus solo no puede hacer nada",
+  "texto": "Se pega a tu célula, entra y ella lo copia miles de veces. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #virus #microbiologia",
+  "hay": true
+ },
+ "m-nefrona": {
+  "titulo": "Tu sangre se lava en este tubo",
+  "texto": "La nefrona filtra unos 180 litros al día y casi todo lo regresa. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #riñon #fisiologia",
+  "hay": true
+ },
+ "m-krebs": {
+  "titulo": "El ciclo de Krebs, sin llorar",
+  "texto": "Pasa adentro de la mitocondria: los protones giran una turbina que hace ATP. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #bioquimica #krebs",
+  "hay": true
+ },
+ "m-adn": {
+  "titulo": "Dos metros de ADN en cada célula",
+  "texto": "A con T, G con C, y el ribosoma arma la proteína. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #adn #genetica",
+  "hay": true
+ },
+ "m-gastrulacion": {
+  "titulo": "A las tres semanas eras tres capas",
+  "texto": "Ectodermo, mesodermo y endodermo: de ahí salió todo tu cuerpo. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #embriologia #embarazo",
+  "hay": true
+ },
+ "m-sarcomero": {
+  "titulo": "Así se aprieta un músculo",
+  "texto": "La miosina jala a la actina. Los filamentos no se encogen, se deslizan. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #musculos #fisiologia",
+  "hay": true
+ },
+ "m-coagulacion": {
+  "titulo": "Así se tapa una herida",
+  "texto": "Plaquetas primero, fibrina después. Si pasa de más, haces un trombo. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #sangre #hematologia",
+  "hay": true
+ },
+ "m-retina": {
+  "titulo": "Con estas células estás viendo el video",
+  "texto": "Conos para el color, bastones para lo oscuro, y un punto donde no ves nada. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ojo #oftalmologia",
+  "hay": true
+ },
+ "m-osteona": {
+  "titulo": "Tu hueso está vivo",
+  "texto": "Por el centro de cada osteona pasan vasos y un nervio. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #huesos #histologia",
+  "hay": true
+ },
+ "m-piel": {
+  "titulo": "Tu piel tiene tres pisos",
+  "texto": "Epidermis, dermis e hipodermis, en 3D. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #piel #dermatologia",
+  "hay": true
+ },
+ "m-mitosis": {
+  "titulo": "Así una célula se hace dos",
+  "texto": "Profase, metafase, anafase y telofase, en movimiento. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #mitosis #biologia",
+  "hay": true
+ },
+ "m-placa": {
+  "titulo": "Así se tapa una arteria",
+  "texto": "Colesterol, placa y coágulo. Si pasa en el corazón, es un infarto. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #corazon #colesterol",
+  "hay": true
+ },
+ "m-primera-semana": {
+  "titulo": "Esta fue tu primera semana",
+  "texto": "De la trompa al útero: dos células, cuatro, ocho, y te implantaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #embriologia #embarazo",
+  "hay": true
+ },
+ "m-auditiva": {
+  "titulo": "Oyes gracias a tres huesitos",
+  "texto": "Martillo, yunque y estribo. El estribo es el hueso más chico de tu cuerpo. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #oido #otorrino",
+  "hay": true
+ },
+ "m-inmune": {
+  "titulo": "Así te defiendes de un microbio",
+  "texto": "Una célula lo captura, el linfocito T da la orden y el B hace anticuerpos. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #inmunologia #defensas",
+  "hay": true
+ },
+ "m-islote": {
+  "titulo": "Sin estas células hay diabetes",
+  "texto": "Las células beta hacen insulina. En la tipo 1, tus defensas las destruyen. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #diabetes #endocrinologia",
+  "hay": true
+ },
+ "m-bacteria": {
+  "titulo": "Una bacteria morada y otra rosa",
+  "texto": "La tinción de Gram ayuda a escoger el antibiótico. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #bacterias #microbiologia",
+  "hay": true
+ },
+ "m-alveolo": {
+  "titulo": "Aquí entra el oxígeno a tu sangre",
+  "texto": "Unos 300 millones de alvéolos, con una pared que el gas cruza solo. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #respiracion",
+  "hay": true
+ },
+ "m-potencial": {
+  "titulo": "Así viaja la electricidad por un nervio",
+  "texto": "Entra sodio y se prende. Sale potasio y se apaga. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #neuronas #fisiologia",
+  "hay": true
+ },
+ "m-farmaco": {
+  "titulo": "Así funciona una pastilla",
+  "texto": "Agonista si prende el receptor, antagonista si solo lo tapa. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #farmacologia #medicamentos",
+  "hay": true
+ },
+ "f-manana": {
+  "titulo": "Tu examen es mañana",
+  "texto": "Pon la clase del tema, haz el examen y repasa solo lo que fallaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #examen #estudiar",
+  "hay": true
+ },
+ "f-plano": {
+  "titulo": "No eres malo para Anatomía",
+  "texto": "Te la enseñaron en plano, y el cuerpo no es plano. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #universidad #estudiar",
+  "hay": true
+ },
+ "f-anfiteatro": {
+  "titulo": "El anfiteatro cierra. Este cuerpo no",
+  "texto": "Más de 2,800 piezas en tu celular, a la hora que quieras. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #anfiteatro #universidad",
+  "hay": true
+ },
+ "f-blanco": {
+  "titulo": "Te señalan una estructura y te quedas en blanco",
+  "texto": "El examen práctico se pasa practicando: te señala la parte y tú dices el nombre. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #examen #universidad",
+  "hay": true
+ },
+ "f-exposicion": {
+  "titulo": "Expones el lunes y no has empezado",
+  "texto": "Escoges el tema y arma las diapositivas con fotos del 3D. Las bajas en PowerPoint. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #exposicion #powerpoint",
+  "hay": true
+ },
+ "f-plan": {
+  "titulo": "Cinco temas, seis días",
+  "texto": "Pones la fecha de tu examen y te arma el plan con repasos y simulacro. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #estudiar #organizacion",
+  "hay": true
+ },
+ "f-camion": {
+  "titulo": "Cinco clases en un viaje de camión",
+  "texto": "Clases de unos dos minutos, en 3D, con voz y sin descargar nada. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #estudiar #universidad",
+  "hay": true
+ },
+ "f-fallas": {
+  "titulo": "Lo que fallas en el examen regresa",
+  "texto": "Te explica por qué fallaste y te la vuelve a preguntar. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #examen #estudiar",
+  "hay": true
+ },
+ "f-subraya": {
+  "titulo": "Subrayar no es estudiar",
+  "texto": "Contestar preguntas sí. Parcial, práctico y casos clínicos. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #estudiar #tecnicasdeestudio",
+  "hay": true
+ },
+ "f-busca": {
+  "titulo": "Escribe el nombre y te lleva",
+  "texto": "Buscas cualquier parte del cuerpo y la ves sola, completa y con su ficha. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #anatomia3d #nervios",
+  "hay": true
+ },
+ "f-ficha": {
+  "titulo": "Origen, inserción, inervación e irrigación",
+  "texto": "Tocas el músculo y ahí está todo, hasta su nombre en inglés. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #musculos #biceps",
+  "hay": true
+ },
+ "f-semestres": {
+  "titulo": "De primer semestre a internado",
+  "texto": "Son 69 materias de la carrera en la misma app. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #universidad #carrerademedicina",
+  "hay": true
+ },
+ "f-precio": {
+  "titulo": "Medicina completa por $75 al mes",
+  "texto": "El semestre cuesta $449, un solo pago. No se renueva solo y tienes 7 días para pedir tu dinero. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #universidad #estudiantes",
+  "hay": true
+ },
+ "f-gratis": {
+  "titulo": "Esto es gratis y no pide tarjeta",
+  "texto": "El cuerpo completo en 3D, el corazón por dentro y seis clases con voz. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #gratis #corazon",
+  "hay": true
+ },
+ "f-edad": {
+  "titulo": "Tu esqueleto de los 25 a los 90",
+  "texto": "El hueso pierde densidad, los discos se adelgazan y la espalda se encorva. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #huesos #geriatria",
+  "hay": true
+ },
+ "f-todo": {
+  "titulo": "Todo esto cabe en tu celular",
+  "texto": "160 clases, seis órganos por dentro, 669 preguntas, plan de estudio y diapositivas. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #universidad #apps",
+  "hay": true
+ },
+ "f-enarm": {
+  "titulo": "El ENARM no pregunta definiciones",
+  "texto": "Pregunta casos. Practica con 97, por tema y con reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #enarm #residencia",
+  "hay": true
+ },
+ "f-noche": {
+  "titulo": "Son las 3 a. m. y sigues en la misma página",
+  "texto": "Cierra el libro y pon la clase en 3D: dos minutos, con voz y en español. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #estudiar #desvelo",
+  "hay": true
+ },
+ "f-grupo": {
+  "titulo": "Mándale esto a tu grupo de Medicina",
+  "texto": "El cuerpo humano completo en 3D, con clases, exámenes y casos clínicos. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #medicinahumana #amigos",
+  "hay": true
+ },
+ "r-craneo": {
+  "titulo": "Tres huesos del cráneo en tres segundos",
+  "texto": "Tres huesos del cráneo en tres segundos. Di el nombre antes de que acabe el reloj. El segundo casi nadie lo saca. Escribe cuántas le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #craneo #huesos",
+  "hay": true
+ },
+ "r-musculos-ms": {
+  "titulo": "Tres partes del brazo en tres segundos",
+  "texto": "Tres partes del brazo en tres segundos. Di el nombre antes de que acabe el reloj. Escribe cuántas le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #brazo #musculos",
+  "hay": true
+ },
+ "r-arterias": {
+  "titulo": "Tres arterias en tres segundos",
+  "texto": "Tres arterias en tres segundos. Di el nombre antes de que acabe el reloj. Escribe cuántas le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #arterias #cardiovascular",
+  "hay": true
+ },
+ "r-huesos-mi": {
+  "titulo": "Tres huesos de la pierna en tres segundos",
+  "texto": "Tres huesos de la pierna en tres segundos. Di el nombre antes de que acabe el reloj. Escribe cuántas le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #huesos #pie",
+  "hay": true
+ },
+ "c-via-auditiva": {
+  "titulo": "Se voltea en la cama y todo gira | Caso clínico",
+  "texto": "Se voltea en la cama y todo le da vueltas. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #vertigo #otorrino",
+  "hay": true
+ },
+ "c-diabetes": {
+  "titulo": "Suda, tiembla y se confunde | Caso clínico",
+  "texto": "Usa insulina y de pronto suda, tiembla y se confunde. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #diabetes #primerosauxilios",
+  "hay": true
+ },
+ "c-torax-oseo": {
+  "titulo": "Las manos van aquí | Caso clínico",
+  "texto": "El lugar exacto para las compresiones de RCP. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #rcp #primerosauxilios",
+  "hay": true
+ },
+ "c-farmaco-sna": {
+  "titulo": "Se le cierra la garganta | Caso clínico",
+  "texto": "Ronchas, falta de aire y la garganta que se cierra: qué va primero. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #anafilaxia #urgencias",
+  "hay": true
+ },
+ "c-rodilla-1": {
+  "titulo": "La rodilla se traba | Caso clínico",
+  "texto": "Se le traba la rodilla y le duele por dentro al girar. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #rodilla #menisco",
+  "hay": true
+ },
+ "c-ojo-1": {
+  "titulo": "Una cortina en el ojo | Caso clínico",
+  "texto": "Destellos, moscas volantes y una cortina que le tapa la vista. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ojo #oftalmologia",
+  "hay": true
+ },
+ "c-caso-2-1": {
+  "titulo": "Después de un vuelo largo | Caso clínico",
+  "texto": "Pantorrilla hinchada después de un vuelo largo y falta de aire súbita. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #urgencias",
+  "hay": true
+ },
+ "c-huesos-mi": {
+  "titulo": "Se cayó y la pierna quedó más corta | Caso clínico",
+  "texto": "Se cae y su pierna queda más corta y volteada hacia afuera. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cadera #traumatologia",
+  "hay": true
+ },
+ "c-hemostasia": {
+  "titulo": "Sangra por dentro de la rodilla | Caso clínico",
+  "texto": "Un niño que sangra dentro de las articulaciones desde chiquito. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #hematologia #pediatria",
+  "hay": true
+ },
+ "c-encefalo-2": {
+  "titulo": "Ve bien, pero no reconoce caras | Caso clínico",
+  "texto": "Ve bien, pero ya no reconoce ninguna cara. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #neurociencia",
+  "hay": true
+ },
+ "c-abp-1": {
+  "titulo": "El pecho apretado | Caso clínico",
+  "texto": "Dolor en el pecho que se va al brazo izquierdo, con sudor. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #infarto #urgencias",
+  "hay": true
+ },
+ "c-higado": {
+  "titulo": "El dolor después de comer grasa | Caso clínico",
+  "texto": "Dolor abajo de las costillas derechas después de comer grasa, con fiebre. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #vesicula #cirugia",
+  "hay": true
+ },
+ "c-caso-2": {
+  "titulo": "La nuca rígida | Caso clínico",
+  "texto": "Fiebre, nuca rígida y puntos rojos en las piernas. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #meningitis #urgencias",
+  "hay": true
+ },
+ "c-musculos-mi": {
+  "titulo": "La cadera que se cae | Caso clínico",
+  "texto": "Al caminar, la cadera se le cae de un lado. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #musculos #fisioterapia",
+  "hay": true
+ },
+ "c-histo-respiratorio": {
+  "titulo": "Nació antes y no puede respirar | Caso clínico",
+  "texto": "Nació a las 28 semanas y respira con mucho esfuerzo. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #bebe #pediatria",
+  "hay": true
+ },
+ "c-columna": {
+  "titulo": "Cargó algo y le duele la pierna | Caso clínico",
+  "texto": "Carga algo pesado y el dolor le baja por la pierna. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #columna #traumatologia",
+  "hay": true
+ },
+ "c-caso-3-0": {
+  "titulo": "Una mariposa en la cara | Caso clínico",
+  "texto": "Una mancha en forma de mariposa en la cara y dolor en las manos. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #lupus #reumatologia",
+  "hay": true
+ },
+ "c-corazon-2": {
+  "titulo": "ST elevado en DII, DIII y aVF | Caso clínico",
+  "texto": "ST elevado en DII, DIII y aVF. Di qué cara del corazón se infarta. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #electrocardiograma #corazon",
+  "hay": true
+ },
+ "c-caso-3-2": {
+  "titulo": "Amanece con los ojos hinchados | Caso clínico",
+  "texto": "Un niño amanece con los párpados hinchados y su orina hace espuma. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pediatria #riñon",
+  "hay": true
+ },
+ "c-musculos-tronco": {
+  "titulo": "El hipo que no se quita | Caso clínico",
+  "texto": "Un hipo que no se quita. Di qué nervio es. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #hipo #nervios",
+  "hay": true
+ },
+ "c-acido-base": {
+  "titulo": "pH en 7.30 y CO2 en 60 | Caso clínico",
+  "texto": "pH en 7.30 y CO2 en 60. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #gasometria #fisiologia",
+  "hay": true
+ },
+ "c-caso-3-3": {
+  "titulo": "Le hormiguean los pies | Caso clínico",
+  "texto": "Pálido, cansado y con hormigueo en los pies. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #anemia #vitaminab12",
+  "hay": true
+ },
+ "c-abcde": {
+  "titulo": "La tráquea de lado | Caso clínico",
+  "texto": "Llega sin aire, con la tráquea de lado y la presión baja. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #trauma #urgencias",
+  "hay": true
+ },
+ "c-arterias": {
+  "titulo": "Algo late en su panza | Caso clínico",
+  "texto": "Algo le late en la panza y le duele la espalda. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #aorta #urgencias",
+  "hay": true
+ },
+ "c-orl": {
+  "titulo": "Le sangra la nariz | Caso clínico",
+  "texto": "A un niño le sangra la nariz por picarse. Di de dónde sale. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #primerosauxilios #otorrino",
+  "hay": true
+ },
+ "c-estomago-2": {
+  "titulo": "El abdomen como tabla | Caso clínico",
+  "texto": "Dolor súbito en todo el abdomen, duro como tabla. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cirugia #urgencias",
+  "hay": true
+ },
+ "c-tiroides": {
+  "titulo": "Tiembla y siente calor | Caso clínico",
+  "texto": "Tiembla, siente calor y trae el corazón acelerado, con la TSH muy baja. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #tiroides #endocrinologia",
+  "hay": true
+ },
+ "c-pelvis-femenina": {
+  "titulo": "El tubo que no debes cortar | Caso clínico",
+  "texto": "El tubo que pasa abajo de la arteria uterina. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ginecologia #cirugia",
+  "hay": true
+ },
+ "c-vias-ascendentes": {
+  "titulo": "Cierra los ojos y se cae | Caso clínico",
+  "texto": "Cierra los ojos y se cae. Di qué vía de la médula falla. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #neurologia #medula",
+  "hay": true
+ },
+ "c-met-lipidos": {
+  "titulo": "El aliento le huele a fruta | Caso clínico",
+  "texto": "Dejó la insulina y el aliento le huele a fruta. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #diabetes #urgencias",
+  "hay": true
+ },
+ "c-caso-2-2": {
+  "titulo": "Parecía apendicitis | Caso clínico",
+  "texto": "Lo operan de apendicitis y el apéndice está sano. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cirugia #embriologia",
+  "hay": true
+ },
+ "c-autonomo": {
+  "titulo": "Pupilas de alfiler | Caso clínico",
+  "texto": "Pupilas de alfiler, sudor y mucha saliva, después de usar insecticida. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #toxicologia #urgencias",
+  "hay": true
+ },
+ "c-encefalo-1": {
+  "titulo": "Cambió su personalidad | Caso clínico",
+  "texto": "Un tumor le cambió la personalidad. Di qué zona es. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cerebro #neurociencia",
+  "hay": true
+ },
+ "c-pulmones-3": {
+  "titulo": "El niño que silba al respirar | Caso clínico",
+  "texto": "Un niño con asma llega silbando y saturando 89. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #asma #pediatria",
+  "hay": true
+ },
+ "c-anatomoclinica-2": {
+  "titulo": "El dolor que se va a la espalda | Caso clínico",
+  "texto": "Dolor de pecho que se va a la espalda y presión distinta en cada brazo. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #aorta #urgencias",
+  "hay": true
+ },
+ "c-caso-4": {
+  "titulo": "El bebé amarillo | Caso clínico",
+  "texto": "Tres días de nacido y amarillo hasta las piernas. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #bebe #pediatria",
+  "hay": true
+ },
+ "c-rinon-2": {
+  "titulo": "El potasio en 7 | Caso clínico",
+  "texto": "Falla renal, potasio en 7 y el electro cambiado: qué va primero. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #riñon #urgencias",
+  "hay": true
+ },
+ "c-exploracion-sistemas": {
+  "titulo": "Suena macizo | Caso clínico",
+  "texto": "Le das golpecitos en la espalda y de un lado suena macizo. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #exploracionfisica #pulmon",
+  "hay": true
+ },
+ "c-irrigacion-encefalo": {
+  "titulo": "De pronto no puede hablar | Caso clínico",
+  "texto": "Cara y brazo derechos dormidos, y ya no puede hablar. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #evc #neurologia",
+  "hay": true
+ },
+ "c-primera-semana": {
+  "titulo": "El útero está vacío | Caso clínico",
+  "texto": "Retraso, dolor y sangrado, con el útero vacío en el ultrasonido. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ginecologia #urgencias",
+  "hay": true
+ },
+ "c-abp-3": {
+  "titulo": "Uñas de cuchara | Caso clínico",
+  "texto": "Cansancio y uñas en forma de cuchara. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #anemia #hematologia",
+  "hay": true
+ },
+ "c-fisio-endocrina": {
+  "titulo": "La cara redonda | Caso clínico",
+  "texto": "Meses con prednisona, la cara redonda y estrías moradas. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #endocrinologia #cushing",
+  "hay": true
+ },
+ "c-infecciones-mexico": {
+  "titulo": "Tres semanas con tos | Caso clínico",
+  "texto": "Tres semanas con tos y sudor en la noche. Di qué estudio va primero. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #tuberculosis #infectologia",
+  "hay": true
+ },
+ "c-hipertension-isquemia": {
+  "titulo": "Infarto, y el hospital está lejos | Caso clínico",
+  "texto": "Un infarto, y el hospital con cateterismo a más de dos horas. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #infarto #cardiologia",
+  "hay": true
+ },
+ "c-ph": {
+  "titulo": "Respira rápido y se le duermen las manos | Caso clínico",
+  "texto": "Respira muy rápido por los nervios y se le duermen las manos. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #fisiologia #gasometria",
+  "hay": true
+ },
+ "c-huesos-mi-1": {
+  "titulo": "La cabeza sin sangre | Caso clínico",
+  "texto": "Se rompe el cuello del fémur y el hueso se mueve. Di qué puede pasar. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cadera #traumatologia",
+  "hay": true
+ },
+ "c-ojo": {
+  "titulo": "Diabetes y ve borroso | Caso clínico",
+  "texto": "Años con diabetes, ve borroso y tiene vasos nuevos en el fondo del ojo. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #diabetes #oftalmologia",
+  "hay": true
+ },
+ "c-abdomen-agudo-1": {
+  "titulo": "Un cinturón de dolor | Caso clínico",
+  "texto": "Dolor en la boca del estómago que se va a la espalda como cinturón. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pancreas #urgencias",
+  "hay": true
+ },
+ "c-craneo": {
+  "titulo": "La mollera abombada | Caso clínico",
+  "texto": "Un bebé con la mollera abombada y tensa. Di qué huesos se unen ahí. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #bebe #pediatria",
+  "hay": true
+ },
+ "c-control-prenatal": {
+  "titulo": "Embarazada y ve lucecitas | Caso clínico",
+  "texto": "Embarazada, presión en 160 y ve lucecitas. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #embarazo #preeclampsia",
+  "hay": true
+ },
+ "c-glaucoma-catarata": {
+  "titulo": "Ojo rojo y ve halos | Caso clínico",
+  "texto": "Un ojo rojo, con mucho dolor y halos alrededor de las luces. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ojo #glaucoma",
+  "hay": true
+ },
+ "c-caso-2-3": {
+  "titulo": "Tos, fiebre y una mancha | Caso clínico",
+  "texto": "Tos, fiebre y una mancha blanca en la placa. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #neumonia",
+  "hay": true
+ },
+ "c-estomago": {
+  "titulo": "Come y se le quita el dolor | Caso clínico",
+  "texto": "Tiene una úlcera, y cuando come se le quita el dolor. Di por qué. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ulcera #gastroenterologia",
+  "hay": true
+ },
+ "c-vias-descendentes": {
+  "titulo": "Le brincan los músculos | Caso clínico",
+  "texto": "Se le adelgazan las manos y le brincan los músculos. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #neurologia #ela",
+  "hay": true
+ },
+ "c-pelvis-masculina": {
+  "titulo": "Se levanta al baño toda la noche | Caso clínico",
+  "texto": "Chorro débil y varias idas al baño en la noche. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #prostata #urologia",
+  "hay": true
+ },
+ "c-corazon-1": {
+  "titulo": "Se desmaya al hacer esfuerzo | Caso clínico",
+  "texto": "Se desmaya al hacer esfuerzo y tiene un soplo que sube al cuello. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #corazon #cardiologia",
+  "hay": true
+ },
+ "c-osteona": {
+  "titulo": "Se cayó de su altura | Caso clínico",
+  "texto": "Se cae de su propia altura y se rompe la muñeca. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #osteoporosis #huesos",
+  "hay": true
+ },
+ "c-abp": {
+  "titulo": "Fiebre y dolor de espalda | Caso clínico",
+  "texto": "Ardor al orinar, fiebre y dolor de espalda. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #riñon #infeccionurinaria",
+  "hay": true
+ },
+ "c-signos-vitales": {
+  "titulo": "Satura 86 | Caso clínico",
+  "texto": "Llega saturando 86 y respirando muy rápido. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #urgencias #enfermeria",
+  "hay": true
+ },
+ "c-abp-2": {
+  "titulo": "Ojos hundidos y mucha sed | Caso clínico",
+  "texto": "Un niño con diarrea, los ojos hundidos y mucha sed. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pediatria #deshidratacion",
+  "hay": true
+ },
+ "c-placenta": {
+  "titulo": "Sangra y no le duele | Caso clínico",
+  "texto": "Embarazada de 34 semanas que sangra sin dolor. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #embarazo #ginecologia",
+  "hay": true
+ },
+ "c-medula-espinal": {
+  "titulo": "Media médula | Caso clínico",
+  "texto": "Pierde la fuerza de una pierna y el dolor de la otra. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #medula #neurologia",
+  "hay": true
+ },
+ "c-caso-4-1": {
+  "titulo": "Toma agua todo el día | Caso clínico",
+  "texto": "Tiene 15 años, toma agua todo el día y orina mucho. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #diabetes #pediatria",
+  "hay": true
+ },
+ "c-pulmones-1": {
+  "titulo": "Sopla y no mejora | Caso clínico",
+  "texto": "Un fumador sale obstruido en la espirometría y no mejora con broncodilatador. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #epoc #pulmon",
+  "hay": true
+ },
+ "c-anatomoclinica": {
+  "titulo": "Ya no le pasa la comida | Caso clínico",
+  "texto": "Primero no le pasaba la carne, y ahora ni el agua. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #gastroenterologia #oncologia",
+  "hay": true
+ },
+ "c-venas": {
+  "titulo": "Cirrosis y sangre | Caso clínico",
+  "texto": "Cirrosis y vómito con sangre. Di de dónde viene. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #higado #urgencias",
+  "hay": true
+ },
+ "c-antibioticos": {
+  "titulo": "Le arde al orinar | Caso clínico",
+  "texto": "Ardor al orinar y muchas idas al baño, sin fiebre. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #infeccionurinaria #microbiologia",
+  "hay": true
+ },
+ "c-abdomen-agudo": {
+  "titulo": "Amarilla, con fiebre y dolor | Caso clínico",
+  "texto": "Fiebre, piel amarilla, dolor y confusión. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #cirugia #higado",
+  "hay": true
+ },
+ "c-higado-1": {
+  "titulo": "Líquido en el abdomen | Caso clínico",
+  "texto": "Años de alcohol, líquido en el abdomen y confusión. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #higado #cirrosis",
+  "hay": true
+ },
+ "c-placenta-1": {
+  "titulo": "El útero duro como tabla | Caso clínico",
+  "texto": "Embarazada con dolor intenso y el útero duro como tabla. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #embarazo #urgencias",
+  "hay": true
+ },
+ "c-caso-4-2": {
+  "titulo": "Casa u hospital | Caso clínico",
+  "texto": "Un adulto mayor con tos, fiebre y confusión: casa u hospital. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #neumonia #geriatria",
+  "hay": true
+ },
+ "c-choque": {
+  "titulo": "La presión se desplomó | Caso clínico",
+  "texto": "Neumonía, la presión en 80 y el corazón en 120. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #sepsis #urgencias",
+  "hay": true
+ },
+ "c-rinon-1": {
+  "titulo": "El filtrado en 25 | Caso clínico",
+  "texto": "Diabetes, presión alta y el filtrado del riñón en 25. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #riñon #nefrologia",
+  "hay": true
+ },
+ "c-pulmones-0": {
+  "titulo": "Se le fue al pulmón | Caso clínico",
+  "texto": "Vomita acostado y se le va al pulmón. Di a qué parte. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #pulmon #neumologia",
+  "hay": true
+ },
+ "c-estomago-1": {
+  "titulo": "La bacteria del estómago | Caso clínico",
+  "texto": "Ardor en el estómago y prueba de aliento positiva. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #gastritis #helicobacterpylori",
+  "hay": true
+ },
+ "c-pelvis-femenina-1": {
+  "titulo": "Reglas muy abundantes | Caso clínico",
+  "texto": "Reglas muy abundantes y el útero grande e irregular. Escribe qué contestaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #ginecologia #miomas",
+  "hay": true
+ },
+ "c-suturas": {
+  "titulo": "La herida y el tétanos | Caso clínico",
+  "texto": "Una herida limpia, y no recuerda su vacuna del tétanos. Contesta antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #suturas #enfermeria",
+  "hay": true
+ },
+ "c-patrones-herencia": {
+  "titulo": "Papá sí, mamá no | Caso clínico",
+  "texto": "El papá tiene acondroplasia y la mamá no. Di qué probabilidad tiene el bebé. Escribe si le atinaste. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #genetica #herencia",
+  "hay": true
+ },
+ "c-proteinas": {
+  "titulo": "Una sola letra cambió | Caso clínico",
+  "texto": "Cambia un solo aminoácido y el glóbulo rojo se dobla. Dilo antes de que acabe el reloj. Pruébala gratis en drmas.app. Voz hecha con IA. #medicina #anatomia #estudiantesdemedicina #bioquimica #genetica",
+  "hay": true
+ },
+ "capas": {
+  "titulo": "Tu cuerpo por dentro, capa por capa",
+  "texto": "Músculos, huesos, órganos, vasos y nervios. Más de 2,800 piezas en 3D y todas se tocan. Pruébalo gratis en drmas.app\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #anatomiahumana #3d",
+  "hay": true
+ },
+ "hioides": {
+  "titulo": "El hueso que no toca a ningún otro: el hioides",
+  "texto": "El hioides cuelga en tu cuello, sostenido por músculos y ligamentos. De él se agarra la lengua.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #hioides #huesos",
+  "hay": true
+ },
+ "coronarias": {
+  "titulo": "Las arterias que se tapan en un infarto",
+  "texto": "Coronaria derecha, circunfleja y descendente anterior. La que más se tapa es la descendente anterior.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #corazon #cardiologia",
+  "hay": true
+ },
+ "recurrente": {
+  "titulo": "El nervio que baja al pecho para subir a la garganta",
+  "texto": "El laríngeo recurrente izquierdo le da la vuelta a la aorta y regresa a las cuerdas vocales. Por eso un problema en el pecho puede dejarte ronco.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #neuroanatomia #nervios",
+  "hay": true
+ },
+ "carpo": {
+  "titulo": "Los 8 huesos de la muñeca en orden",
+  "texto": "Escafoides, semilunar, piramidal y pisiforme. Trapecio, trapezoide, grande y ganchoso. Guárdalo para tu examen.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #carpo #huesos",
+  "hay": true
+ },
+ "clase": {
+  "titulo": "Una clase de Medicina que se mueve sola",
+  "texto": "La voz nombra el hueso y el hueso se prende. 160 clases, de primero a último semestre. Seis son gratis en drmas.app\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #universidad #estudiar",
+  "hay": true
+ },
+ "cubital": {
+  "titulo": "Lo que te pegas en el codo es un nervio",
+  "texto": "Es el nervio cubital. Llega al meñique y a la mitad del anular, por eso el toque te corre hasta allá.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #nervios #sabiasque",
+  "hay": true
+ },
+ "diafragma": {
+  "titulo": "Los 3 hoyos del diafragma: T8, T10 y T12",
+  "texto": "T8 vena cava, T10 esófago, T12 aorta. Guárdalo: siempre viene en el examen.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #diafragma #examen",
+  "hay": true
+ },
+ "sartorio": {
+  "titulo": "El músculo más largo de tu cuerpo: el sartorio",
+  "texto": "Va de la cadera a la cara interna de la rodilla. Su nombre viene de los sastres, que cosían con la pierna cruzada.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #musculos #sartorio",
+  "hay": true
+ },
+ "mitral": {
+  "titulo": "Le quité la válvula mitral a este corazón",
+  "texto": "La sangre se regresa hacia los pulmones en cada latido. En drmas.app quitas la pieza que quieras y ves qué falla. El corazón es gratis.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #corazon #fisiologia",
+  "hay": true
+ },
+ "manguito": {
+  "titulo": "Los 4 músculos del manguito rotador",
+  "texto": "Supraespinoso, infraespinoso, redondo menor y subescapular. El que más se rompe es el supraespinoso.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #hombro #traumatologia",
+  "hay": true
+ },
+ "willis": {
+  "titulo": "La glorieta de tu cerebro: el polígono de Willis",
+  "texto": "Junta las carótidas con las vertebrales. Si una se tapa, la sangre puede rodear por la otra.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #cerebro #neuroanatomia",
+  "hay": true
+ },
+ "ciatico": {
+  "titulo": "El nervio más grueso de tu cuerpo: el ciático",
+  "texto": "Sale de la espalda baja, pasa debajo del piriforme y llega hasta el pie. Por eso una hernia en la espalda te duele en la pierna.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #ciatico #nervios",
+  "hay": true
+ },
+ "examen": {
+  "titulo": "Así se siente el examen práctico de anatomía",
+  "texto": "Te señala una parte del cuerpo y tú dices cuál es. Al final te explica en qué fallaste. Está en drmas.app\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #examen #universidad",
+  "hay": true
+ },
+ "rinones": {
+  "titulo": "Tus riñones no están parejos",
+  "texto": "El derecho va más abajo por el hígado, y los dos están casi en la espalda.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #riñones #sabiasque",
+  "hay": true
+ },
+ "frenico": {
+  "titulo": "C3, C4 y C5 te mantienen vivo: el nervio frénico",
+  "texto": "Sale del cuello, baja a un lado del corazón y mueve el diafragma.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #respiracion #nervios",
+  "hay": true
+ },
+ "apendice": {
+  "titulo": "Aquí está tu apéndice: el punto de McBurney",
+  "texto": "Una línea de la cadera al ombligo: al terminar el primer tercio está el punto. Si el dolor se te va a ese lugar, ve a urgencias.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #apendicitis #urgencias",
+  "hay": true
+ },
+ "mastica": {
+  "titulo": "Los 4 músculos con los que masticas",
+  "texto": "Masetero, temporal y pterigoideo medial cierran la boca. El pterigoideo lateral ayuda a abrirla.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #mandibula #musculos",
+  "hay": true
+ },
+ "ganso": {
+  "titulo": "La pata de ganso de tu rodilla",
+  "texto": "Tres tendones que llegan juntos a la tibia: sartorio, grácil y semitendinoso.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #rodilla #traumatologia",
+  "hay": true
+ },
+ "columna": {
+  "titulo": "Cómo aprenderte las vértebras: 7, 12 y 5",
+  "texto": "Desayunas a las 7, comes a las 12 y cenas a las 5: cervicales, torácicas y lumbares.\n\nVoz hecha con IA.\n#medicina #anatomia #estudiantesdemedicina #columna #huesos",
+  "hay": true
+ }
+}

@@ -1,0 +1,792 @@
+[
+{
+"fecha": "2027-01-24",
+"tiktok": null,
+"facebook": "f-todo"
+},
+{
+"fecha": "2027-01-25",
+"tiktok": "c-rodilla-1",
+"facebook": "c-rodilla-1"
+},
+{
+"fecha": "2027-01-26",
+"tiktok": "m-sinapsis",
+"facebook": "o-broca"
+},
+{
+"fecha": "2027-01-27",
+"tiktok": "c-caso-2-1",
+"facebook": "c-huesos-mi"
+},
+{
+"fecha": "2027-01-28",
+"tiktok": "f-todo",
+"facebook": "c-hemostasia"
+},
+{
+"fecha": "2027-01-29",
+"tiktok": "c-huesos-mi",
+"facebook": "m-adn"
+},
+{
+"fecha": "2027-01-30",
+"tiktok": "o-broca",
+"facebook": "c-encefalo-2"
+},
+{
+"fecha": "2027-01-31",
+"tiktok": "c-hemostasia",
+"facebook": "f-semestres"
+},
+{
+"fecha": "2027-02-01",
+"tiktok": "c-encefalo-2",
+"facebook": "c-abp-1"
+},
+{
+"fecha": "2027-02-02",
+"tiktok": "m-adn",
+"facebook": "o-nigra"
+},
+{
+"fecha": "2027-02-03",
+"tiktok": "c-abp-1",
+"facebook": "c-higado"
+},
+{
+"fecha": "2027-02-04",
+"tiktok": "f-semestres",
+"facebook": "c-caso-2"
+},
+{
+"fecha": "2027-02-05",
+"tiktok": "c-higado",
+"facebook": "m-gastrulacion"
+},
+{
+"fecha": "2027-02-06",
+"tiktok": "o-nigra",
+"facebook": "c-musculos-mi"
+},
+{
+"fecha": "2027-02-07",
+"tiktok": "c-caso-2",
+"facebook": "r-craneo"
+},
+{
+"fecha": "2027-02-08",
+"tiktok": "c-musculos-mi",
+"facebook": "c-histo-respiratorio"
+},
+{
+"fecha": "2027-02-09",
+"tiktok": "m-gastrulacion",
+"facebook": "o-his"
+},
+{
+"fecha": "2027-02-10",
+"tiktok": "c-histo-respiratorio",
+"facebook": "c-columna"
+},
+{
+"fecha": "2027-02-11",
+"tiktok": "r-craneo",
+"facebook": "c-caso-3-0"
+},
+{
+"fecha": "2027-02-12",
+"tiktok": "c-columna",
+"facebook": "m-retina"
+},
+{
+"fecha": "2027-02-13",
+"tiktok": "o-sa",
+"facebook": "c-corazon-2"
+},
+{
+"fecha": "2027-02-14",
+"tiktok": "c-cuello",
+"facebook": "f-exposicion"
+},
+{
+"fecha": "2027-02-15",
+"tiktok": "c-caso-3-0",
+"facebook": "c-caso-3-2"
+},
+{
+"fecha": "2027-02-16",
+"tiktok": "m-retina",
+"facebook": "o-cristalino"
+},
+{
+"fecha": "2027-02-17",
+"tiktok": "c-corazon-2",
+"facebook": "c-musculos-tronco"
+},
+{
+"fecha": "2027-02-18",
+"tiktok": "f-exposicion",
+"facebook": "c-acido-base"
+},
+{
+"fecha": "2027-02-19",
+"tiktok": "c-caso-3-2",
+"facebook": "m-osteona"
+},
+{
+"fecha": "2027-02-20",
+"tiktok": "o-his",
+"facebook": "c-caso-3-3"
+},
+{
+"fecha": "2027-02-21",
+"tiktok": "c-musculos-tronco",
+"facebook": "f-precio"
+},
+{
+"fecha": "2027-02-22",
+"tiktok": "c-acido-base",
+"facebook": "c-abcde"
+},
+{
+"fecha": "2027-02-23",
+"tiktok": "m-osteona",
+"facebook": "o-trabecular"
+},
+{
+"fecha": "2027-02-24",
+"tiktok": "c-caso-3-3",
+"facebook": "c-arterias"
+},
+{
+"fecha": "2027-02-25",
+"tiktok": "f-precio",
+"facebook": "c-orl"
+},
+{
+"fecha": "2027-02-26",
+"tiktok": "c-abcde",
+"facebook": "m-piel"
+},
+{
+"fecha": "2027-02-27",
+"tiktok": "o-cristalino",
+"facebook": "c-estomago-2"
+},
+{
+"fecha": "2027-02-28",
+"tiktok": "c-arterias",
+"facebook": "f-plan"
+},
+{
+"fecha": "2027-03-01",
+"tiktok": "c-orl",
+"facebook": "c-tiroides"
+},
+{
+"fecha": "2027-03-02",
+"tiktok": "m-piel",
+"facebook": "o-rectomed"
+},
+{
+"fecha": "2027-03-03",
+"tiktok": "c-estomago-2",
+"facebook": "c-pelvis-femenina"
+},
+{
+"fecha": "2027-03-04",
+"tiktok": "f-plan",
+"facebook": "c-vias-ascendentes"
+},
+{
+"fecha": "2027-03-05",
+"tiktok": "c-tiroides",
+"facebook": "m-mitosis"
+},
+{
+"fecha": "2027-03-06",
+"tiktok": "o-trabecular",
+"facebook": "c-met-lipidos"
+},
+{
+"fecha": "2027-03-07",
+"tiktok": "c-pelvis-femenina",
+"facebook": "f-fallas"
+},
+{
+"fecha": "2027-03-08",
+"tiktok": "c-vias-ascendentes",
+"facebook": "c-caso-2-2"
+},
+{
+"fecha": "2027-03-09",
+"tiktok": "m-mitosis",
+"facebook": "o-surfactante"
+},
+{
+"fecha": "2027-03-10",
+"tiktok": "c-met-lipidos",
+"facebook": "c-autonomo"
+},
+{
+"fecha": "2027-03-11",
+"tiktok": "f-fallas",
+"facebook": "c-encefalo-1"
+},
+{
+"fecha": "2027-03-12",
+"tiktok": "c-caso-2-2",
+"facebook": "m-placa"
+},
+{
+"fecha": "2027-03-13",
+"tiktok": "o-rectomed",
+"facebook": "c-pulmones-3"
+},
+{
+"fecha": "2027-03-14",
+"tiktok": "c-autonomo",
+"facebook": "r-musculos-ms"
+},
+{
+"fecha": "2027-03-15",
+"tiktok": "c-encefalo-1",
+"facebook": "c-anatomoclinica-2"
+},
+{
+"fecha": "2027-03-16",
+"tiktok": "m-placa",
+"facebook": "o-diafragma"
+},
+{
+"fecha": "2027-03-17",
+"tiktok": "c-pulmones-3",
+"facebook": "c-caso-4"
+},
+{
+"fecha": "2027-03-18",
+"tiktok": "r-musculos-ms",
+"facebook": "c-rinon-2"
+},
+{
+"fecha": "2027-03-19",
+"tiktok": "c-anatomoclinica-2",
+"facebook": "m-primera-semana"
+},
+{
+"fecha": "2027-03-20",
+"tiktok": "o-surfactante",
+"facebook": "c-exploracion-sistemas"
+},
+{
+"fecha": "2027-03-21",
+"tiktok": "c-caso-4",
+"facebook": "f-camion"
+},
+{
+"fecha": "2027-03-22",
+"tiktok": "c-musculos-cara",
+"facebook": "c-irrigacion-encefalo"
+},
+{
+"fecha": "2027-03-23",
+"tiktok": "m-primera-semana",
+"facebook": "o-epiglotis"
+},
+{
+"fecha": "2027-03-24",
+"tiktok": "c-rinon-2",
+"facebook": "c-primera-semana"
+},
+{
+"fecha": "2027-03-25",
+"tiktok": "f-camion",
+"facebook": "c-abp-3"
+},
+{
+"fecha": "2027-03-26",
+"tiktok": "c-exploracion-sistemas",
+"facebook": "m-auditiva"
+},
+{
+"fecha": "2027-03-27",
+"tiktok": "o-diafragma",
+"facebook": "c-fisio-endocrina"
+},
+{
+"fecha": "2027-03-28",
+"tiktok": "c-irrigacion-encefalo",
+"facebook": "f-busca"
+},
+{
+"fecha": "2027-03-29",
+"tiktok": "c-primera-semana",
+"facebook": "c-infecciones-mexico"
+},
+{
+"fecha": "2027-03-30",
+"tiktok": "m-auditiva",
+"facebook": "o-liquido"
+},
+{
+"fecha": "2027-03-31",
+"tiktok": "c-huesos-ms",
+"facebook": "c-hipertension-isquemia"
+},
+{
+"fecha": "2027-04-01",
+"tiktok": "f-busca",
+"facebook": "c-ph"
+},
+{
+"fecha": "2027-04-02",
+"tiktok": "c-abp-3",
+"facebook": "m-inmune"
+},
+{
+"fecha": "2027-04-03",
+"tiktok": "o-epiglotis",
+"facebook": "c-huesos-mi-1"
+},
+{
+"fecha": "2027-04-04",
+"tiktok": "c-fisio-endocrina",
+"facebook": "f-ficha"
+},
+{
+"fecha": "2027-04-05",
+"tiktok": "c-infecciones-mexico",
+"facebook": "c-ojo"
+},
+{
+"fecha": "2027-04-06",
+"tiktok": "m-inmune",
+"facebook": "o-moco"
+},
+{
+"fecha": "2027-04-07",
+"tiktok": "c-hipertension-isquemia",
+"facebook": "c-abdomen-agudo-1"
+},
+{
+"fecha": "2027-04-08",
+"tiktok": "f-grupo",
+"facebook": "c-craneo"
+},
+{
+"fecha": "2027-04-09",
+"tiktok": "c-ph",
+"facebook": "m-islote"
+},
+{
+"fecha": "2027-04-10",
+"tiktok": "o-liquido",
+"facebook": "c-control-prenatal"
+},
+{
+"fecha": "2027-04-11",
+"tiktok": "c-huesos-mi-1",
+"facebook": "f-enarm"
+},
+{
+"fecha": "2027-04-12",
+"tiktok": "c-ojo",
+"facebook": "c-glaucoma-catarata"
+},
+{
+"fecha": "2027-04-13",
+"tiktok": "m-islote",
+"facebook": "o-eei"
+},
+{
+"fecha": "2027-04-14",
+"tiktok": "c-abdomen-agudo-1",
+"facebook": "c-caso-2-3"
+},
+{
+"fecha": "2027-04-15",
+"tiktok": "f-ficha",
+"facebook": "c-estomago"
+},
+{
+"fecha": "2027-04-16",
+"tiktok": "c-sinapsis",
+"facebook": "m-bacteria"
+},
+{
+"fecha": "2027-04-17",
+"tiktok": "o-moco",
+"facebook": "c-vias-descendentes"
+},
+{
+"fecha": "2027-04-18",
+"tiktok": "c-craneo",
+"facebook": "r-arterias"
+},
+{
+"fecha": "2027-04-19",
+"tiktok": "c-control-prenatal",
+"facebook": "c-pelvis-masculina"
+},
+{
+"fecha": "2027-04-20",
+"tiktok": "m-bacteria",
+"facebook": "o-factor"
+},
+{
+"fecha": "2027-04-21",
+"tiktok": "c-glaucoma-catarata",
+"facebook": "c-corazon-1"
+},
+{
+"fecha": "2027-04-22",
+"tiktok": "r-arterias",
+"facebook": "c-osteona"
+},
+{
+"fecha": "2027-04-23",
+"tiktok": "c-caso-2-3",
+"facebook": "m-potencial"
+},
+{
+"fecha": "2027-04-24",
+"tiktok": "o-eei",
+"facebook": "c-abp"
+},
+{
+"fecha": "2027-04-25",
+"tiktok": "c-estomago",
+"facebook": "f-edad"
+},
+{
+"fecha": "2027-04-26",
+"tiktok": "c-vias-descendentes",
+"facebook": "c-signos-vitales"
+},
+{
+"fecha": "2027-04-27",
+"tiktok": "m-alveolo",
+"facebook": "o-ascgruesa"
+},
+{
+"fecha": "2027-04-28",
+"tiktok": "c-pelvis-masculina",
+"facebook": "c-abp-2"
+},
+{
+"fecha": "2027-04-29",
+"tiktok": "f-edad",
+"facebook": "c-placenta"
+},
+{
+"fecha": "2027-04-30",
+"tiktok": "c-corazon-1",
+"facebook": "m-farmaco"
+},
+{
+"fecha": "2027-05-01",
+"tiktok": "o-factor",
+"facebook": "c-medula-espinal"
+},
+{
+"fecha": "2027-05-02",
+"tiktok": "c-osteona",
+"facebook": "f-plano"
+},
+{
+"fecha": "2027-05-03",
+"tiktok": "c-abp",
+"facebook": "c-caso-4-1"
+},
+{
+"fecha": "2027-05-04",
+"tiktok": "m-potencial",
+"facebook": "c-pulmones-1"
+},
+{
+"fecha": "2027-05-05",
+"tiktok": "c-signos-vitales",
+"facebook": "c-anatomoclinica"
+},
+{
+"fecha": "2027-05-06",
+"tiktok": "f-plano",
+"facebook": "c-venas"
+},
+{
+"fecha": "2027-05-07",
+"tiktok": "c-abp-2",
+"facebook": "c-antibioticos"
+},
+{
+"fecha": "2027-05-08",
+"tiktok": "o-ascgruesa",
+"facebook": "c-abdomen-agudo"
+},
+{
+"fecha": "2027-05-09",
+"tiktok": "c-placenta",
+"facebook": "r-huesos-mi"
+},
+{
+"fecha": "2027-05-10",
+"tiktok": "c-medula-espinal",
+"facebook": "c-higado-1"
+},
+{
+"fecha": "2027-05-11",
+"tiktok": "m-farmaco",
+"facebook": "c-placenta-1"
+},
+{
+"fecha": "2027-05-12",
+"tiktok": "c-caso-4-1",
+"facebook": "c-caso-4-2"
+},
+{
+"fecha": "2027-05-13",
+"tiktok": "r-huesos-mi",
+"facebook": "c-choque"
+},
+{
+"fecha": "2027-05-14",
+"tiktok": "c-pulmones-1",
+"facebook": "c-rinon-1"
+},
+{
+"fecha": "2027-05-15",
+"tiktok": "o-glomerulo",
+"facebook": "c-pulmones-0"
+},
+{
+"fecha": "2027-05-16",
+"tiktok": "c-anatomoclinica",
+"facebook": "c-estomago-1"
+},
+{
+"fecha": "2027-05-17",
+"tiktok": "c-venas",
+"facebook": "c-pelvis-femenina-1"
+},
+{
+"fecha": "2027-05-18",
+"tiktok": "c-antibioticos",
+"facebook": "c-suturas"
+},
+{
+"fecha": "2027-05-19",
+"tiktok": "c-abdomen-agudo",
+"facebook": "c-patrones-herencia"
+},
+{
+"fecha": "2027-05-20",
+"tiktok": "c-higado-1",
+"facebook": "c-proteinas"
+},
+{
+"fecha": "2027-05-21",
+"tiktok": "c-placenta-1",
+"facebook": "apendice"
+},
+{
+"fecha": "2027-05-22",
+"tiktok": "c-caso-4-2",
+"facebook": "recurrente"
+},
+{
+"fecha": "2027-05-23",
+"tiktok": "c-choque",
+"facebook": "manguito"
+},
+{
+"fecha": "2027-05-24",
+"tiktok": "c-rinon-1",
+"facebook": "columna"
+},
+{
+"fecha": "2027-05-25",
+"tiktok": "c-pulmones-0",
+"facebook": "sartorio"
+},
+{
+"fecha": "2027-05-26",
+"tiktok": "c-estomago-1",
+"facebook": "mastica"
+},
+{
+"fecha": "2027-05-27",
+"tiktok": "c-pelvis-femenina-1",
+"facebook": "diafragma"
+},
+{
+"fecha": "2027-05-28",
+"tiktok": "c-suturas",
+"facebook": "rinones"
+},
+{
+"fecha": "2027-05-29",
+"tiktok": "c-patrones-herencia",
+"facebook": "carpo"
+},
+{
+"fecha": "2027-05-30",
+"tiktok": "c-proteinas",
+"facebook": "ciatico"
+},
+{
+"fecha": "2027-05-31",
+"tiktok": "hioides",
+"facebook": "frenico"
+},
+{
+"fecha": "2027-06-01",
+"tiktok": "willis",
+"facebook": "ganso"
+},
+{
+"fecha": "2027-06-02",
+"tiktok": "cubital",
+"facebook": "clase"
+},
+{
+"fecha": "2027-06-03",
+"tiktok": "mitral",
+"facebook": "examen"
+},
+{
+"fecha": "2027-06-04",
+"tiktok": "coronarias",
+"facebook": "capas"
+},
+{
+"fecha": "2027-06-05",
+"tiktok": "apendice",
+"facebook": "hioides"
+},
+{
+"fecha": "2027-06-06",
+"tiktok": "recurrente",
+"facebook": "willis"
+},
+{
+"fecha": "2027-06-07",
+"tiktok": "manguito",
+"facebook": "cubital"
+},
+{
+"fecha": "2027-06-08",
+"tiktok": "columna",
+"facebook": "mitral"
+},
+{
+"fecha": "2027-06-09",
+"tiktok": "sartorio",
+"facebook": "coronarias"
+},
+{
+"fecha": "2027-06-10",
+"tiktok": "mastica",
+"facebook": "o-amigdala"
+},
+{
+"fecha": "2027-06-11",
+"tiktok": "diafragma",
+"facebook": "c-rodilla"
+},
+{
+"fecha": "2027-06-12",
+"tiktok": "rinones",
+"facebook": "m-sarcomero"
+},
+{
+"fecha": "2027-06-13",
+"tiktok": "carpo",
+"facebook": "c-musculos-ms"
+},
+{
+"fecha": "2027-06-14",
+"tiktok": "ciatico",
+"facebook": "m-sinapsis"
+},
+{
+"fecha": "2027-06-15",
+"tiktok": "frenico",
+"facebook": "c-pulmones"
+},
+{
+"fecha": "2027-06-16",
+"tiktok": "ganso",
+"facebook": "o-hipocampo"
+},
+{
+"fecha": "2027-06-17",
+"tiktok": "clase",
+"facebook": "m-krebs"
+},
+{
+"fecha": "2027-06-18",
+"tiktok": "examen",
+"facebook": "c-cuello"
+},
+{
+"fecha": "2027-06-19",
+"tiktok": "capas",
+"facebook": "m-coagulacion"
+},
+{
+"fecha": "2027-06-20",
+"tiktok": "o-amigdala",
+"facebook": "f-manana"
+},
+{
+"fecha": "2027-06-21",
+"tiktok": "c-rodilla",
+"facebook": "m-alveolo"
+},
+{
+"fecha": "2027-06-22",
+"tiktok": "m-sarcomero",
+"facebook": "c-evc"
+},
+{
+"fecha": "2027-06-23",
+"tiktok": "c-musculos-ms",
+"facebook": "f-blanco"
+},
+{
+"fecha": "2027-06-24",
+"tiktok": "m-sinapsis",
+"facebook": "c-corazon"
+},
+{
+"fecha": "2027-06-25",
+"tiktok": "c-pulmones",
+"facebook": "f-anfiteatro"
+},
+{
+"fecha": "2027-06-26",
+"tiktok": "o-hipocampo",
+"facebook": "c-encefalo"
+},
+{
+"fecha": "2027-06-27",
+"tiktok": "m-krebs",
+"facebook": "f-noche"
+},
+{
+"fecha": "2027-06-28",
+"tiktok": "c-cuello",
+"facebook": "m-nefrona"
+},
+{
+"fecha": "2027-06-29",
+"tiktok": "m-coagulacion",
+"facebook": "f-subraya"
+},
+{
+"fecha": "2027-06-30",
+"tiktok": "f-manana",
+"facebook": null
+}
+]
