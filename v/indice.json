@@ -1,0 +1,102 @@
+{
+ "cardiologa": {
+  "partes": 2,
+  "bytes": 65105176,
+  "sha": "dea36bf0ae0d7a910ae4459cf1c77725196265aa96c4937faa10d6a6fa118dba"
+ },
+ "neurocirujana": {
+  "partes": 2,
+  "bytes": 50218952,
+  "sha": "8a878ee35c72c90a42909be8d620a88baa4c9a9cba66f127c8244d6ec0f74a3f"
+ },
+ "traumatologa": {
+  "partes": 1,
+  "bytes": 38728455,
+  "sha": "7f8e029a4a1016f619431ec065344e7331bdfceecffd27068cb8d31870c7d725"
+ },
+ "pediatra": {
+  "partes": 2,
+  "bytes": 46709234,
+  "sha": "3a74e0c69ba38a909fc577863581ed896aebedf8c5f693925ab5cfe2d53bdab8"
+ },
+ "oftalmologa": {
+  "partes": 1,
+  "bytes": 35299082,
+  "sha": "2c4e16696d93f3bc879284a7bda69c37e166d6c8929670e18c22364f1e725dc6"
+ },
+ "ginecologa": {
+  "partes": 2,
+  "bytes": 50453511,
+  "sha": "451b8ec722bad0875ba34f039587aeb7df6f0d28012574c282850f9404a6e8d5"
+ },
+ "cirujana": {
+  "partes": 2,
+  "bytes": 59356643,
+  "sha": "215874c3846ff055c5857389b6ce1cfe77c1242aa11265f9e22fbb1ce71189a7"
+ },
+ "tu-cuerpo": {
+  "partes": 2,
+  "bytes": 70791996,
+  "sha": "ecbf2881a339aab5dd147fcc8f0e61bb9b7c5c3eed2a79d5f711c5ffc782f356"
+ },
+ "primera-doctora": {
+  "partes": 2,
+  "bytes": 76078831,
+  "sha": "1dea1c9553139a4710de68c7d459264ff3e207336afeeadf11678a57ae302256"
+ },
+ "tu-firma": {
+  "partes": 1,
+  "bytes": 38308847,
+  "sha": "0b878cf83279ef88883e2ed9f1e2bf151a4e462912473d07ef0e782a8f38efce"
+ },
+ "el-brazo": {
+  "partes": 2,
+  "bytes": 81356612,
+  "sha": "1b698c1fcecaf2035e7f69e21a6885c7194ab67fae46ed8a7add813e71556df2"
+ },
+ "el-examen": {
+  "partes": 2,
+  "bytes": 58525858,
+  "sha": "9b7e99d6ba239c03512ec5e23326f4dc38993df3b014ad46e387ef3c56c0cecd"
+ },
+ "el-maestro": {
+  "partes": 2,
+  "bytes": 49179052,
+  "sha": "2b49dae103a685570259a3bab64aa84b10b991218a65d81cab6d516e78045648"
+ },
+ "la-pagina": {
+  "partes": 2,
+  "bytes": 56253320,
+  "sha": "ed85120fe890eb4d9da32dbd6cbec461e74c9641fa4cb547c64eeac270de787f"
+ },
+ "manana-expones": {
+  "partes": 2,
+  "bytes": 49107212,
+  "sha": "d30204e6d01789a0cb24baeed04205b7e395555686bd84944339ed23802f0830"
+ },
+ "todo-en-una": {
+  "partes": 2,
+  "bytes": 75396133,
+  "sha": "ba506cf5d4a0701bc759b437e0ab1a90a344bd887644dc8ee7cefabf25e8142b"
+ },
+ "uno-h": {
+  "partes": 2,
+  "bytes": 79785405,
+  "sha": "ae001afc843c330f06438726dc9209f1fcedb0914227992b7b0c424a4e05356e"
+ },
+ "uno-v": {
+  "partes": 2,
+  "bytes": 73700600,
+  "sha": "05bd4c59be3b9baa7b3948b7fd463f6a4ad692ff8d82814c7982a54f1ac3bdb9"
+ },
+ "dos-h": {
+  "partes": 3,
+  "bytes": 94034041,
+  "sha": "50764e9c5a2c062ddf98691ac38f29dd533dd12e6a609a9369775cb0aaa714a1"
+ },
+ "dos-v": {
+  "partes": 3,
+  "bytes": 108114323,
+  "sha": "d84bd2aa0bd2784187920d7d5f320ea5b6e93cd2680c54a29ea101c220505ded"
+ }
+}
