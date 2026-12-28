@@ -1,68 +1,88 @@
-# Videos de Dr+ y cómo se programan
+# Dr+: qué se sube a las redes y cómo
 
-Dr+ (https://drmas.app) es una app web de Medicina en 3D, en español, para estudiantes. Aquí están los videos verticales de TikTok y Facebook, sus textos y el calendario.
+Dr+ (https://drmas.app) es una app web de Medicina en 3D, en español, para estudiantes.
 
-- `mp4/<id>.mp4`: el video (menos de 3.8 MB cada uno).
-- `videos.json`: por cada id, `titulo` y `texto` (la descripción, ya con sus etiquetas y el aviso de voz hecha con IA).
-- `calendario.json`: qué video toca cada día en cada red, del 24 de enero al 30 de junio de 2027. `null` = ese día ya tiene video.
-- `tiktok.js` y `facebook.js`: el código que pone la fecha, revisa y programa.
+## Regla de Bryan (28 de diciembre de 2026)
 
-La primera letra del id dice de qué tipo es: `c-` caso clínico con reloj, `m-` escena de microscopio, `o-` «le quité una pieza a un órgano», `f-` función de la app, `r-` reto de nombres; sin letra, los 20 primeros.
+> «si hay anuncios de mala calidad, quítalos, y todos los anuncios que tenemos de 4K en buena calidad, súbelos, pero sube uno cada 2 días o uno cada día»
 
-## Qué ya está programado (al 25 de diciembre de 2026)
+- **Solo se sube material en 4K** (2160×3840 de pie, 3840×2160 acostado), con su portada.
+- **Los videos de la carpeta `mp4/` de esta rama ya NO se suben**, aunque falten días por llenar. Son los viejos de baja calidad; ya se quitaron de TikTok y de Facebook. Se guardan solo como copia. Lo mismo `videos.json` y la carpeta `viejos/`.
+- **Un video al día**, a las 7:00 pm de Ciudad Juárez, el mismo en todas las redes. No poner segundos videos al día.
 
-- **TikTok**: 7:00 pm diario del 26 de diciembre al 23 de enero, 1:00 pm del 1 al 20 de enero, y 2:00 pm el 24 de enero.
-- **Facebook**: dos al día (12:00 y 7:00 pm) hasta el 22 de enero, y dos el 23 de enero (1:00 y 4:30 pm).
+## Cuentas
 
-## Cómo bajar solo lo que toca
+| Red | Cuenta |
+|---|---|
+| TikTok | «Dr+ Medicina en 3D», @drmas.app |
+| Facebook | página «Dr+ Medicina en 3D», facebook.com/drmasapp (asset_id 1491863500683391) |
+| Instagram | drmas.app, cuando Bryan la abra |
+| YouTube | canal Dr+, cuando Bryan verifique la cuenta en YouTube Studio |
 
-```
-git clone -q --depth 1 --filter=blob:none --sparse -b videos https://github.com/Bryan4912/Bryan- dr
-cd dr && git sparse-checkout set --no-cone /LEEME.md /calendario.json /videos.json /tiktok.js /facebook.js
-git sparse-checkout add /mp4/c-rodilla-1.mp4 /mp4/m-sinapsis.mp4   # los ids que toquen
-```
+## Qué está programado
 
-Para subirlos con el navegador, copiarlos primero a una carpeta dentro de donde empezó la sesión (no sirve desde /tmp).
+TikTok y Facebook, los dos igual, 7:00 pm:
+
+| Día | Video | Empieza con |
+|---|---|---|
+| 28 dic | dos-v | El cuerpo humano, en tus manos. |
+| 29 dic | cardiologa | Vas a ser cardióloga. |
+| 30 dic | el-maestro | El maestro señala una pieza y voltea a verte. |
+| 31 dic | tu-firma | Practica tu firma. |
+| 1 ene | primera-doctora | En 1887, México tuvo a su primera doctora |
+| 2 ene | el-brazo | En el libro, el brazo es un dibujo. |
+| 3 ene | traumatologa | Te van a decir que Trauma es para hombres. |
+| 4 ene | todo-en-una | Todo Medicina, en una sola app. |
+| 5 ene | ginecologa | Así empezaste tú. |
+| 6 ene | la-pagina | Leíste la misma página tres veces |
+| 7 ene | neurocirujana | Un día vas a tener un cerebro en tus manos. |
+| 8 ene | uno-v | Explóralo. Gíralo. Sepáralo. Tócalo. |
+| 9 ene | oftalmologa | Así ve una persona con catarata. |
+| 10 ene | tu-cuerpo | En los libros de Medicina, el cuerpo de hombre |
+| 11 ene | pediatra | El corazón de un recién nacido late al doble |
+| 12 ene | manana-expones | Mañana expones y la primera lámina está en blanco. |
+| 13 ene | cirujana | La primera vez en quirófano |
+| 14 ene | el-examen | El examen es el lunes |
 
 ## Qué hacer cada semana
 
-1. **Ver hasta dónde está lleno.** En la lista de cada red, cuál es el último día programado. Seguir desde el día siguiente con lo que diga `calendario.json`, a las 7:00 pm hora de Ciudad Juárez, hasta donde la red deje: TikTok 30 días adelante, Facebook 29. Si un día ya tiene video, saltarlo. No repetir un video que ya salió en esa red hace menos de dos meses.
-2. **Bajar solo lo que toca** (los `mp4` de esos días), no la rama completa.
-3. **Programar** en TikTok y en Facebook con los pasos de abajo.
-4. **Comprobar** en la lista de cada red que cada día tiene su video, con su texto, y que ninguno se repite.
-5. **Poner más de lo que jala.** Con vistas de por lo menos dos semanas: si un tipo de video saca más del doble que los demás, en los días que siguen cambiar el orden para que toque más seguido (siempre con videos que no han salido en esa red). Si hay lugar, un segundo video al día a la 1:00 pm.
+1. Ver en la lista de cada red que los días que faltan de la tabla sigan ahí, con su texto y su portada. Si uno falta, volver a ponerlo con los pasos de abajo.
+2. Ver si en la rama `videos-4k` hay videos nuevos: los que en `v/textos.json` traen un `dia` posterior al último programado. Programarlos.
+3. Si no hay nuevos y quedan **menos de 8 días**, no rellenar con los viejos: decirle a Bryan, en una línea, hasta qué día hay videos y que en el chat donde se hizo Dr+ se pidan más en 4K.
+4. Nunca pagar publicidad ni oprimir «Promocionar», nunca «Publicar ahora», nunca borrar.
 
-Si una página cambió y el código no sirve, hacerlo a mano: subir el archivo, escribir el texto, escoger la fecha y programar. Nunca pagar publicidad ni oprimir «Promocionar», nunca «Publicar ahora», nunca borrar.
+## Dónde están los videos 4K
 
-## Para no pegar el código en cada página
+Rama `videos-4k` del mismo repositorio. Cada video pesa de 50 a 110 MB, por eso está en pedazos de 45 MB:
 
-El código se borra cada vez que la página se abre. Se guarda una vez en el navegador y en cada página se carga con una línea (si no está guardado, se pega completo y ya).
+- `v/<clave>.<i>.bin` y `v/indice.json` (cuántos pedazos, cuántos bytes y su huella)
+- `v/textos.json`: por cada clave, `texto` (la descripción completa), `dia` e `ia` (si la voz es de IA)
+- `p/portada_<clave>.jpg`: portada de 2160×3840
+- `js/`: `baja.js`, `tt4.js`, `tt5.js` (TikTok) y `fb4.js` (Facebook)
 
-- TikTok: guardar con `localStorage.setItem('dr_tt', '<contenido de tiktok.js>')` y cargar con `(0,eval)(localStorage.getItem('dr_tt'))`.
-- Facebook (no deja usar `eval`): guardar con `await (await caches.open('dr')).put('/dr_fb', new Response('<contenido de facebook.js>'))` y cargar con `const t=await(await(await caches.open('dr')).match('/dr_fb')).text(),s=document.createElement('script');s.src=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));document.head.append(s);await new Promise(r=>s.onload=r);`
+No caben por la herramienta de subir archivos (3.8 MB), así que el navegador los baja directo de GitHub, los guarda en su caché `dr4k` y la página los toma de ahí.
 
-## TikTok (cuenta de Dr+)
+### TikTok
 
-Subir: https://www.tiktok.com/tiktokstudio/upload?lang=es · Lista: https://www.tiktok.com/tiktokstudio/content
+1. En una pestaña en `https://www.tiktok.com/robots.txt`: correr `js/baja.js` y luego `await window.__baja(['clave'])`. Ahí mismo guardar el código: `localStorage.setItem('dr_tt4', '<tt4.js>')` y `localStorage.setItem('dr_tt5', '<tt5.js>')`.
+2. Abrir `https://www.tiktok.com/tiktokstudio/upload?lang=es`, esperar 6 s y correr `(0,eval)(localStorage.getItem('dr_tt4')); (0,eval)(localStorage.getItem('dr_tt5')); await window.__v('clave')`.
+3. Clic en la descripción (700, 370), Ctrl+A y teclear el `texto` con un espacio al final.
+4. `await window.__p1('clave')`, esperar 4 s, **tomar una captura** (si no, la portada queda negra) y `await window.__p2()`.
+5. `await window.__a(15, 'Enero', 2027, '19', '00', true)`: marca propia, voz con IA (`true` o `false` según `ia`), fecha y hora.
+6. Esperar a que diga «Cargado» y a que terminen las dos revisiones de abajo; luego `await window.__s('<primeras palabras>')`. Contesta «programado …». Si sale «¿Seguir con la publicación?», Cancelar y esperar.
+7. Revisar en el perfil que la portada quedó. Un video marcado como «Tu marca» no se puede editar en la computadora: si quedó mal, se vuelve a subir y se quita el malo.
 
-1. Abrir la página, esperar 5 s y buscar el campo de archivo (`find "file-input"`; hay que buscarlo cada vez que se abre). Subir `mp4/<id>.mp4` (origen https://www.tiktok.com). Si dice «Un vídeo que estabas editando no se ha guardado», no hacer caso.
-2. Esperar 8 s: debe decir «Cargado».
-3. Clic en la descripción, esperar 1 s, Ctrl+A y teclear el `texto` con un espacio al final. Esperar 2 s.
-4. Correr `tiktok.js` en esa página y luego `await window.__tt('<primeras palabras del texto>', 25, 'Enero', 2027, '19', '00')`. Prende «Contenido generado por IA», pone la fecha y la hora, revisa y programa. Contesta «programado …» o «NO: …» con la razón.
-5. Volver a abrir la página para el que sigue.
+TikTok deja programar 30 días adelante.
 
-Límites: 30 días adelante, contados por hora. Además, a veces contesta «Solo puedes programar hasta 30 publicaciones» (salió el 25 de diciembre después de programar unas 50 el mismo día). Si sale, ya no se puede ese día: dejarlo para la semana siguiente. Para salir de esa página sin guardar, `navigate` con `force: true`.
+### Facebook (Meta Business Suite)
 
-## Facebook (página «Dr+ Medicina en 3D»)
+1. Su `robots.txt` no deja bajar de GitHub, así que se pasa por otra ventana: en `https://business.facebook.com/robots.txt` se pone un `message` que solo acepta `https://drmas.app` y guarda en la caché `dr4k` (`/dr4k/<clave>.mp4`; la portada como `/dr4k/portada-<clave>.mp4`), y con un clic de verdad se abre `https://drmas.app/robots.txt`, que baja los pedazos y los manda con `window.opener.postMessage`.
+2. Guardar `js/fb4.js` en la caché `dr` como `/dr_fb4`.
+3. Abrir `https://business.facebook.com/latest/reels_composer?page_id=1491863500683391&asset_id=1491863500683391`, esperar 8 s, cargar el código como `<script>` desde esa caché y correr `await window.__fbV('clave')`.
+4. Teclear el `texto`, esperar 2 s, **Tab**, esperar 6 s, `await window.__fbP('clave')` (portada).
+5. Cuando `window.__fbE()` diga «prendido»: `await window.__fbB('<primeras palabras>')`. Da dónde están la fecha, la hora y los minutos: triple clic en la fecha y teclear `15/01/2027`, Enter; clic en la hora `19`; clic en los minutos `00`.
+6. `await window.__fbC('15 de enero de 2027', '19', '00')`. Contesta «Tu reel está programado para…».
 
-Subir: https://business.facebook.com/latest/reels_composer?page_id=1491863500683391&asset_id=1491863500683391
-Lista: https://business.facebook.com/latest/posts/scheduled_posts?asset_id=1491863500683391
+Facebook deja programar 29 días adelante.
 
-1. Abrir la página y esperar 7 s. Correr `facebook.js` y luego `await window.__fbA()`: contesta «listo». Buscar el campo de archivo (`find "file-input"`) y subir `mp4/<id>.mp4` (origen https://business.facebook.com). Esperar 3 s.
-2. Con JavaScript, enfocar `[contenteditable=true]`; teclear el `texto` con la herramienta de teclado; esperar 2 s y **oprimir Tab**. Sin el Tab, Facebook guarda el reel sin descripción.
-3. `await window.__fbB('<primeras palabras del texto>')`: pasa los pasos, escoge «Programar» y dice en qué punto están la fecha, la hora y los minutos.
-4. Triple clic en la fecha, escribir `25/01/2027`, Enter, esperar 1 s; clic en la hora y teclear `19`; clic en los minutos y teclear `00`; esperar 1 s.
-5. `await window.__fbC('25 de enero de 2027', '19', '00')`: revisa y programa. Contesta «Tu reel está programado para…».
-6. Al final, en la lista, ninguno debe decir «Tu reel»: eso quiere decir que quedó sin descripción. Para arreglarlo, abrirlo con «…» → Editar publicación, teclear el texto y oprimir «Programar» (no «Promocionar»).
-
-Límite: 29 días adelante, contados por hora.
+Si una página cambió y el código no sirve, no forzarla: decirle a Bryan en una línea qué faltó.
