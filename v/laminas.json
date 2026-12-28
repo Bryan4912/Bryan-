@@ -1,0 +1,38 @@
+{
+ "carpo": {
+  "texto": "Te lo van a preguntar: los 8 huesos del carpo. Primera fila, de afuera hacia adentro: escafoides, semilunar, piramidal y pisiforme. Segunda: trapecio, trapezoide, grande y ganchoso. Guárdala para tu examen práctico. Empieza gratis en drmas.app. #medicina #anatomia #carpo #estudiantesdemedicina #huesos",
+  "imagen": "lamina_carpo.jpg"
+ },
+ "cerebro": {
+  "texto": "El cerebro, por lóbulos: frontal, parietal, temporal y occipital. El giro precentral mueve y el poscentral siente. Guárdala. Empieza gratis en drmas.app. #medicina #neuroanatomia #cerebro #estudiantesdemedicina #anatomia",
+  "imagen": "lamina_cerebro.jpg"
+ },
+ "corazon": {
+  "texto": "El corazón, por fuera. De frente, casi todo lo que ves es ventrículo derecho; el izquierdo apenas se asoma. Guárdala para tu examen práctico. Empieza gratis en drmas.app. #medicina #corazon #anatomia #estudiantesdemedicina #cardiologia",
+  "imagen": "lamina_corazon.jpg"
+ },
+ "craneo": {
+  "texto": "El cráneo, hueso por hueso. Son 22: 8 guardan el cerebro y 14 forman la cara. Aquí tienes nueve. Empieza gratis en drmas.app. #medicina #anatomia #craneo #estudiantesdemedicina #huesos",
+  "imagen": "lamina_craneo.jpg"
+ },
+ "manguito": {
+  "texto": "4 músculos del manguito rotador: supraespinoso, infraespinoso, redondo menor y subescapular. Quitamos el húmero para que los veas llegar a la articulación. Empieza gratis en drmas.app. #medicina #anatomia #hombro #estudiantesdemedicina #ortopedia",
+  "imagen": "lamina_manguito.jpg"
+ },
+ "arco": {
+  "texto": "3 ramas del arco aórtico, en orden: tronco braquiocefálico, carótida común izquierda y subclavia izquierda. Guárdala. Empieza gratis en drmas.app. #medicina #anatomia #aorta #estudiantesdemedicina #cardiologia",
+  "imagen": "lamina_arco.jpg"
+ },
+ "columna": {
+  "texto": "La columna en números: 7 cervicales, 12 torácicas, 5 lumbares, 5 sacras fusionadas y de 3 a 5 coccígeas. Guárdala. Empieza gratis en drmas.app. #medicina #anatomia #columnavertebral #estudiantesdemedicina #huesos",
+  "imagen": "lamina_columna.jpg"
+ },
+ "tarso": {
+  "texto": "7 huesos del tarso: astrágalo, calcáneo, navicular, cuboides y las tres cuñas. Guárdala para tu examen práctico. Empieza gratis en drmas.app. #medicina #anatomia #pie #estudiantesdemedicina #huesos",
+  "imagen": "lamina_tarso.jpg"
+ },
+ "isquios": {
+  "texto": "3 músculos isquiotibiales: bíceps femoral, semitendinoso y semimembranoso. Doblan la rodilla y extienden la cadera. Empieza gratis en drmas.app. #medicina #anatomia #musculos #estudiantesdemedicina #fisioterapia",
+  "imagen": "lamina_isquios.jpg"
+ }
+}
