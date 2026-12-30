@@ -16,7 +16,7 @@
 - En Ciudad Juárez, el equipo de BA Leads va al negocio y la instala
 - De regalo al contratar el plan de $2,500 o el Pro: 4 videos con edición para el negocio, una sola vez
 - Garantía del plan IA: si en el primer mes no llegan 3 citas, el siguiente mes no se cobra
-- Prueba gratis y sin cuenta en https://baleads.app/: escoges tu negocio, pones tu nombre y tu precio, y le escribes a la asistente como si fueras el cliente
+- Prueba gratis y sin cuenta en https://baleads.app/: escoges tu negocio, le cuentas a la asistente cómo es y le escribes como si fueras el cliente
 - Asesores: el titular y 3 más en Básico e IA; el titular y 10 más en Pro
 - Se conecta con WASI y con la API oficial de WhatsApp de Meta. En Pro también con Messenger e Instagram
 - Otros negocios (dentistas, clínicas estéticas, venta de autos y seminuevos, escuelas, consultorios médicos y otros que dan citas): un solo plan de $2,500 MXN al mes con IVA, más $2,000 de instalación una sola vez. Se puede armar y probar gratis, sin cuenta, en https://app.baleads.app/arma

@@ -1,3 +1,4 @@
+/* 30 dic: el cuadro lleva a «Crea tu propia IA» */(()=>{const f=document.getElementById('mf');if(f&&f.dataset.va){const v=e=>{e.preventDefault();e.stopImmediatePropagation();location.href=f.dataset.va};f.addEventListener('submit',v,true);const b=document.getElementById('prb');if(b)b.addEventListener('click',v,true)}})();
 (()=>{// El chat de Diana en el celular en 3D (igual que en la portada; se arma con v27/pinta27.py)
 const D=document,W=window,$=i=>D.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,ancha=matchMedia('(min-width:900px)');
 const E={[D.body.dataset.k]:W.DIANA};
@@ -123,7 +124,7 @@ if(vv)[mn,mp].forEach(i=>i.addEventListener('focus',()=>{if(!ancha.matches)setTi
 // ---- el celular en 3D llega después de que la página ya se puede usar
 // (si la computadora no tiene con qué dibujarlo rápido, se queda la plática normal)
 {let ya=0,g=0;const no=()=>{D.documentElement.classList.remove('ent','p3','v3');foto()};try{const c=D.createElement('canvas');g=D.documentElement.classList.contains('p3')&&c.getContext('webgl2',{failIfMajorPerformanceCaveat:!W.BA3D});if(g){const i=g.getExtension('WEBGL_debug_renderer_info'),q=String(g.getParameter(i?i.UNMASKED_RENDERER_WEBGL:g.RENDERER)),l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();if(!W.BA3D&&/swiftshader|llvmpipe|softpipe|basic render/i.test(q))g=0}}catch(e){}if(!g)no();
-const va3=()=>{if(ya||!g)return;ya=1;import('/js/celular.js?v=a0783a27').then(m=>m.monta(BA)).catch(no)};
+const va3=()=>{if(ya||!g)return;ya=1;import('/js/celular.js?v=c6ef04d1').then(m=>m.monta(BA)).catch(no)};
 ancha.addEventListener('change',()=>{if(!ancha.matches)no()});
 if(D.readyState==='complete')va3();else addEventListener('load',va3);setTimeout(va3,2500)}
 // ---- el anuncio: corre solo y callado cuando se ve; con el botón empieza desde el principio y con sonido
@@ -142,3 +143,5 @@ new IntersectionObserver(L=>{cer=L[0].isIntersecting;if(cer)pon()},{rootMargin:'
 new IntersectionObserver(L=>{ve=L[0].isIntersecting;if(ve){if(!quieto||so)anda()}else v.pause()},{threshold:.3}).observe(m)}}
 
 })();
+
+;(()=>{const f=document.getElementById('mf'),b=document.querySelector('#prb span');if(f&&f.dataset.va&&b){const p=()=>{if(b.textContent!=='Crear mi propia IA')b.textContent='Crear mi propia IA'};p();new MutationObserver(p).observe(b,{childList:true,characterData:true,subtree:true})}})();
