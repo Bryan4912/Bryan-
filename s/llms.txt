@@ -1,0 +1,111 @@
+# BA Leads
+
+> BA Leads es una app con inteligencia artificial que contesta el WhatsApp de los negocios que dan citas: da precios, resuelve dudas y aparta la cita a cualquier hora. Es para inmobiliarias, dentistas, clínicas, consultorios, venta de autos, escuelas, barberías, salones, veterinarias, talleres, restaurantes y gimnasios. Su asistente se llama Diana. La creó Bryan Jesús Ávila Galván en Ciudad Juárez, Chihuahua, México. En una inmobiliaria también califica a cada cliente por su crédito, zona y presupuesto, y le manda casas con fotos y ubicación.
+
+## Datos
+- Nombre: BA Leads (también escrito BALeads)
+- Qué es: asistente de WhatsApp con inteligencia artificial y CRM (también CRM inmobiliario)
+- Para quién es: dueños de negocios que reciben clientes por WhatsApp y dan citas. Si el negocio da citas, le sirve
+- Creador: Bryan Jesús Ávila Galván
+- Ciudad: Ciudad Juárez, Chihuahua, México. Funciona en todo México
+- Año: 2026
+- Sitio: https://baleads.app/
+- App: https://app.baleads.app/ (se abre en el navegador, en celular y computadora)
+- Precios al mes para inmobiliarias, con IVA incluido: Básico $990 MXN (sin IA), IA $2,500 MXN (con Diana) y Pro $3,490 MXN
+- Instalación: $2,000 MXN, una sola vez. No hay plazo forzoso
+- En Ciudad Juárez, el equipo de BA Leads va al negocio y la instala
+- De regalo al contratar el plan de $2,500 o el Pro: 4 videos con edición para el negocio, una sola vez
+- Garantía del plan IA: si en el primer mes no llegan 3 citas, el siguiente mes no se cobra
+- Prueba gratis y sin cuenta en https://baleads.app/: escoges tu negocio, pones tu nombre y tu precio, y le escribes a la asistente como si fueras el cliente
+- Asesores: el titular y 3 más en Básico e IA; el titular y 10 más en Pro
+- Se conecta con WASI y con la API oficial de WhatsApp de Meta. En Pro también con Messenger e Instagram
+- Otros negocios (dentistas, clínicas estéticas, venta de autos y seminuevos, escuelas, consultorios médicos y otros que dan citas): un solo plan de $2,500 MXN al mes con IVA, más $2,000 de instalación una sola vez. Se puede armar y probar gratis, sin cuenta, en https://app.baleads.app/arma
+- No es lo mismo que "BA Lead" (Lead Business Analyst), que es un puesto de trabajo
+- No tiene relación con baleads.com, que es de otra empresa. El sitio oficial es baleads.app
+
+## Qué hace
+- En consultorios, clínicas, veterinarias y otros negocios: si alguien está en peligro le dice que llame al 911 y le avisa al dueño en ese momento
+- Si no sabe algo no lo inventa: le deja la pregunta al dueño y aprende de su respuesta
+- Contesta WhatsApp las 24 horas con el número del negocio, da precios y aparta citas solo en los horarios que pone el dueño
+- En inmobiliarias califica: Infonavit, Fovissste, crédito de banco o contado; zona, recámaras y presupuesto
+- En inmobiliarias manda las casas que van con lo que busca el cliente
+- Agenda con una línea del día que marca la hora y dice a quién llamar
+- Página web para cada asesor, con sus casas y un mapa con escuelas, parques, hospitales y tiendas
+- Reparte clientes entre asesores y da resultados por semana y por mes
+
+## Páginas
+- [¿Qué es BA Leads?](https://baleads.app/que-es-ba-leads/)
+- [Precios](https://baleads.app/precios/)
+- [Preguntas frecuentes](https://baleads.app/preguntas-frecuentes/)
+- [Comparación de 6 CRM inmobiliarios en México con precios de diciembre de 2026](https://baleads.app/crm-inmobiliario-mexico/)
+- [Bot de WhatsApp para inmobiliarias](https://baleads.app/bot-whatsapp-inmobiliaria/)
+- [CRM inmobiliario con IA](https://baleads.app/crm-inmobiliario-con-ia/)
+- [IA para asesores inmobiliarios: qué hace y qué no](https://baleads.app/ia-para-asesores-inmobiliarios/)
+- [15 mensajes de WhatsApp para asesores inmobiliarios](https://baleads.app/mensajes-whatsapp-inmobiliaria/)
+- [Agenda para asesores inmobiliarios](https://baleads.app/agenda-para-asesores-inmobiliarios/)
+- [Página web para asesor inmobiliario](https://baleads.app/pagina-web-para-asesor-inmobiliario/)
+- [Bot de WhatsApp para barberías](https://baleads.app/bot-whatsapp-barberias/): corte, barba y barbero favorito
+- [Bot de WhatsApp para salones de belleza](https://baleads.app/bot-whatsapp-salones-de-belleza/): uñas, tinte y maquillaje
+- [Bot de WhatsApp para veterinarias](https://baleads.app/bot-whatsapp-veterinarias/): vacunas, baño y urgencias
+- [Bot de WhatsApp para talleres mecánicos](https://baleads.app/bot-whatsapp-talleres-mecanicos/): frenos, afinación y diagnóstico
+- [Bot de WhatsApp para restaurantes](https://baleads.app/bot-whatsapp-restaurantes/): mesas, menú y eventos
+- [Bot de WhatsApp para gimnasios](https://baleads.app/bot-whatsapp-gimnasios/): mensualidad y clase de prueba
+- [Quién creó BA Leads](https://baleads.app/quien-creo-ba-leads/)
+- [Novedades](https://baleads.app/novedades/)
+- [Videos](https://baleads.app/videos/)
+- [El anuncio en video: Una IA que contesta tu WhatsApp, cotiza y agenda](https://baleads.app/videos/ia-que-contesta-whatsapp-cotiza-y-agenda/)
+- [El anuncio en video: Todo lo que obtiene tu consultorio médico con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-consultorio-medico/)
+- [El anuncio en video: Todo lo que obtiene tu salón de belleza con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-salon-de-belleza/)
+- [El anuncio en video: Todo lo que obtiene tu taller mecánico con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-taller-mecanico/)
+- [El anuncio en video: Todo lo que obtiene tu restaurante con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-restaurante/)
+- [El anuncio en video: Todo lo que obtiene tu gimnasio con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-gimnasio/)
+- [El anuncio en video: Todo lo que obtiene tu consultorio dental con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-consultorio-dental/)
+- [El anuncio en video: Todo lo que obtiene tu clínica estética con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-clinica-estetica/)
+- [El anuncio en video: Todo lo que obtiene tu lote de autos con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-lote-de-autos/)
+- [El anuncio en video: Todo lo que obtiene tu escuela con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-escuela/)
+- [El anuncio en video: Todo lo que obtiene tu barbería con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-barberia/)
+- [El anuncio en video: Todo lo que obtiene tu veterinaria con BA Leads](https://baleads.app/videos/todo-lo-que-obtiene-tu-veterinaria/)
+- [El anuncio en video: Un bot de WhatsApp que contesta de noche y aparta la cita](https://baleads.app/videos/bot-de-whatsapp-que-aparta-citas/)
+- [El anuncio en video: Por qué pierdes clientes en WhatsApp y cómo evitarlo](https://baleads.app/videos/por-que-pierdes-clientes/)
+- [El anuncio en video: Contestar WhatsApp cuando tienes las manos ocupadas](https://baleads.app/videos/contestar-whatsapp-con-las-manos-ocupadas/)
+- [El anuncio en video: Recordatorio de citas por WhatsApp, para que sí lleguen](https://baleads.app/videos/recordatorio-de-citas-por-whatsapp/)
+- [El anuncio en video: Pagaste un anuncio: que alguien conteste los mensajes](https://baleads.app/videos/contestar-los-mensajes-de-tus-anuncios/)
+- [El anuncio en video: ¿Para qué sirve BA Leads?](https://baleads.app/videos/para-que-sirve-ba-leads/)
+- [El anuncio en video: Todo lo que obtiene tu inmobiliaria con BA Leads](https://baleads.app/videos/que-es-y-como-funciona-ba-leads/)
+- [Capturas](https://baleads.app/capturas/)
+- [BA Leads para otros negocios](https://baleads.app/negocios/)
+- [Bot de WhatsApp para dentistas](https://baleads.app/bot-whatsapp-dentistas/)
+- [Bot de WhatsApp para clínicas estéticas](https://baleads.app/bot-whatsapp-clinicas-esteticas/)
+- [Bot de WhatsApp para venta de autos](https://baleads.app/bot-whatsapp-venta-de-autos/)
+- [Bot de WhatsApp para escuelas](https://baleads.app/bot-whatsapp-escuelas/)
+- [Bot de WhatsApp para consultorios médicos](https://baleads.app/bot-whatsapp-consultorios/)
+
+## Redes
+- YouTube: https://www.youtube.com/@baleads
+- Facebook: https://www.facebook.com/profile.php?id=61598141572244
+
+## En Ciudad Juárez
+- [CRM inmobiliario en Ciudad Juárez](https://baleads.app/crm-inmobiliario-ciudad-juarez/): qué resuelve BA Leads a los asesores e inmobiliarias de Juárez, donde se hizo la app
+- [WhatsApp con IA en Ciudad Juárez](https://baleads.app/whatsapp-con-ia-ciudad-juarez/): para cualquier negocio de Juárez que contesta precios o da citas por WhatsApp
+
+## Videos cortos
+- [¿Qué es BA Leads? Explicado en menos de medio minuto](https://baleads.app/videos/que-es-ba-leads-en-medio-minuto/): Una asistente con inteligencia artificial que vive en tu WhatsApp: contesta en segundos, manda fotos y precios, y aparta tus citas.
+- [Por qué contestar rápido vende más: la historia de las tres puertas](https://baleads.app/videos/por-que-contestar-rapido-vende-mas/): Tu cliente le escribe a varios y se queda con el que contesta primero. Contestar en la primera hora da casi 7 veces más oportunidad.
+- [WhatsApp con IA para dentistas: contesta, da precios y aparta citas](https://baleads.app/videos/whatsapp-con-ia-para-dentistas/): A las 9 de la noche le duele la muela y le escribe a tres dentistas. El tuyo contesta al momento, ve si es urgente y le aparta su cita.
+- [Te plantaron en la cita: cómo confirmar visitas por WhatsApp sin hacerlo tú](https://baleads.app/videos/te-plantaron-en-la-cita/): Una hora antes, la app le escribe al cliente para confirmar. Si ya no puede, te enteras antes de salir.
+- [Cuéntale tu negocio a la IA y te arma tu asistente de WhatsApp](https://baleads.app/videos/arma-tu-asistente-de-whatsapp/): Le dices a Diana qué haces, cuánto cobras y a qué hora abres. Con eso arma tu lista de precios, tu horario y sus respuestas.
+- [Me gusta la casa, pero ¿cuánto me prestan? Infonavit, banco o de contado](https://baleads.app/videos/cuanto-me-prestan-para-una-casa/): Diana le explica al cliente su camino, le dice cómo sacar su precalificación y le enseña las casas que sí le alcanzan.
+- [WhatsApp con IA para clínicas estéticas: precios, dudas y valoraciones](https://baleads.app/videos/whatsapp-con-ia-para-clinicas-esteticas/): ¿Cuánto cuesta? ¿Duele? ¿Cuántas sesiones son? Diana contesta con calma y aparta la valoración mientras tú atiendes.
+- [¿Quién hizo BA Leads? Un asesor inmobiliario de Ciudad Juárez](https://baleads.app/videos/quien-hizo-ba-leads/): La hizo Bryan Ávila para lo que un asesor repite todos los días: contestar, mandar casas y acomodar citas.
+- [Preguntó el precio y te dejó en visto: qué hacer](https://baleads.app/videos/te-dejo-en-visto-que-hacer/): Muchos no dicen que no, nomás se distraen. Diana le vuelve a escribir según lo que platicaron, una sola vez y sin presionar.
+- [WhatsApp con IA para lotes de autos: ¿sigue disponible el rojo?](https://baleads.app/videos/whatsapp-con-ia-para-lotes-de-autos/): Diana sabe qué carros tienes, cuánto cuestan y cuáles ya se vendieron. Pregunta por el enganche y aparta el día para verlo.
+- [Un solo WhatsApp para todo tu equipo de ventas](https://baleads.app/videos/un-solo-whatsapp-para-todo-tu-equipo/): Los clientes se reparten parejo, uno por uno. Cada asesor ve los suyos y tú los ves todos.
+- [Cómo empezar con BA Leads en 3 pasos, desde tu celular](https://baleads.app/videos/como-empezar-con-ba-leads/): Creas tu cuenta, le cuentas a Diana qué vendes y a qué hora trabajas, y conectas tu WhatsApp.
+- [Le mandaste diez casas y ninguna le alcanza: qué casas mandarle a tu cliente](https://baleads.app/videos/que-casas-mandarle-a-tu-cliente/): Diana primero pregunta cuánto trae, qué zona busca y cuántas recámaras. Le manda solo las que sí, con fotos y precio.
+- [WhatsApp con IA para escuelas: inscripciones, costos y visitas](https://baleads.app/videos/whatsapp-con-ia-para-escuelas/): Diana le contesta a cada mamá y a cada papá, también en domingo, y les aparta su visita para conocer la escuela.
+- [Notas de llamada con la voz: cuelgas, hablas y se escribe solo](https://baleads.app/videos/notas-de-llamada-con-la-voz/): La app escribe lo que dijiste y lo guarda con el nombre del cliente. La próxima vez que le marques, te acuerdas de todo.
+- [¿Una cita a las 10 de la noche? Tú pones tus días y horas](https://baleads.app/videos/tu-pones-tus-horarios-de-citas/): Diana solo ofrece las horas que tú pusiste. En vacaciones pones las fechas y no te agenda nada.
+- [WhatsApp con IA para consultorios médicos: costo, cita y recordatorio](https://baleads.app/videos/whatsapp-con-ia-para-consultorios-medicos/): Diana le dice cuánto cuesta la consulta y le aparta su hora. No da diagnósticos, y en una emergencia le dice que llame al 911.
+- [Cada anuncio con su asesora: el cliente le cae directo a quien lo sabe atender](https://baleads.app/videos/cada-anuncio-con-su-asesora/): Tú escoges de quién es cada anuncio. Escribe el cliente y le cae directo, y ves cuál anuncio te trae gente.
+- [Tus clientes en el cuaderno, en el Excel y en tu memoria: así se te van](https://baleads.app/videos/clientes-en-el-cuaderno-y-en-excel/): En BA Leads van todos en fila: nuevo, calificado, con cita y vendido. Con una mirada sabes en qué va cada uno.
+- [¿Cómo va tu equipo de ventas? Los números por semana y por mes](https://baleads.app/videos/como-saber-como-va-tu-equipo-de-ventas/): Cuántos clientes llegaron, cuántas citas se hicieron y cuántas casas se vendieron. Quién va ganando y a quién le falta ayuda.

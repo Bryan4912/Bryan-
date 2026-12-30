@@ -1,0 +1,12 @@
+/favicon.ico
+  Content-Type: image/x-icon
+/site.webmanifest
+  Content-Type: application/manifest+json
+/f/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=86400
+/voz/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
