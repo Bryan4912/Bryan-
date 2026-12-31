@@ -11,15 +11,15 @@
 - Año: 2026
 - Sitio: https://baleads.app/
 - App: https://app.baleads.app/ (se abre en el navegador, en celular y computadora)
-- Precios al mes para inmobiliarias, con IVA incluido: Básico $990 MXN (sin IA), IA $2,500 MXN (con Diana) y Pro $3,490 MXN
+- Precios al mes para inmobiliarias, con IVA incluido: Básico $990 MXN (sin IA, sin catálogo de casas, sin página web y sin reportes), IA $2,500 MXN (con Diana, catálogo, página web, portales, reportes y qué anuncio vende) y Pro $3,490 MXN (todo lo del IA, 3 veces más capacidad y 10 asesores)
 - Instalación: $2,000 MXN, una sola vez. No hay plazo forzoso
 - En Ciudad Juárez, el equipo de BA Leads va al negocio y la instala
 - De regalo al contratar el plan de $2,500 o el Pro: 4 videos con edición para el negocio, una sola vez
-- Garantía del plan IA: si en el primer mes no llegan 3 citas, el siguiente mes no se cobra
+- Garantía de todos los planes con Diana (IA, Pro y el de los demás negocios): si en el primer mes no llegan 3 citas, el siguiente mes no se cobra
 - Prueba gratis y sin cuenta en https://baleads.app/: escoges tu negocio, le cuentas a la asistente cómo es y le escribes como si fueras el cliente
-- Asesores: el titular y 3 más en Básico e IA; el titular y 10 más en Pro
+- Asesores: el titular y 3 más en Básico, 4 más en IA y 10 más en Pro
 - Copia las casas de tu página de Inmuebles24, Vivanuncios, Century 21 o Casas y Terrenos; de KW, Lamudi y otros portales, con capturas
-- Se conecta con WASI y con la API oficial de WhatsApp de Meta. En Pro también con Messenger e Instagram
+- Se conecta con la API oficial de WhatsApp de Meta. En los tres planes de inmobiliaria, también con Messenger e Instagram; en IA y Pro, con WASI
 - Otros negocios (dentistas, clínicas estéticas, venta de autos y seminuevos, escuelas, consultorios médicos y otros que dan citas): un solo plan de $2,500 MXN al mes con IVA, más $2,000 de instalación una sola vez. Se puede armar y probar gratis, sin cuenta, en https://app.baleads.app/arma
 - No es lo mismo que "BA Lead" (Lead Business Analyst), que es un puesto de trabajo
 - No tiene relación con baleads.com, que es de otra empresa. El sitio oficial es baleads.app
@@ -31,8 +31,8 @@
 - En inmobiliarias califica: Infonavit, Fovissste, crédito de banco o contado; zona, recámaras y presupuesto
 - En inmobiliarias manda las casas que van con lo que busca el cliente
 - Agenda con una línea del día que marca la hora y dice a quién llamar
-- Página web para cada asesor, con sus casas y un mapa con escuelas, parques, hospitales y tiendas
-- Reparte clientes entre asesores y da resultados por semana y por mes
+- Página web para cada asesor (planes IA y Pro), con sus casas y un mapa con escuelas, parques, hospitales y tiendas
+- Reparte clientes entre asesores (los tres planes) y da resultados por semana y por mes (IA y Pro)
 
 ## Páginas
 - [¿Qué es BA Leads?](https://baleads.app/que-es-ba-leads/)
