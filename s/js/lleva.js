@@ -1,0 +1,6 @@
+/* Si en la portada le enseñó sus casas a Diana, se van con él a su cuenta aunque contrate desde otra página */
+(async()=>{let D;try{D=JSON.parse(localStorage.getItem('ba_crea')||'{}')||{}}catch(e){return}
+const V=Object.values(D).filter(o=>o&&o.n&&Date.now()-o.t<2592e6).sort((a,b)=>b.t-a.t),o=V.find(o=>o.k==='inmobiliaria');if(!o)return;const S=(o.n.serv||[]).filter(s=>s.on!==0&&!s.v);if(!S.length&&!(o.n.corr||[]).length)return;
+const b=B=>{let s='';for(let i=0;i<B.length;i+=32768)s+=String.fromCharCode.apply(null,B.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};let z='';
+for(const g of[0,1,2]){const t=JSON.stringify({n:{...o.n,serv:S.map(({x,fotos,...s})=>x?{...s,x:g>1?{w:x.w,ll:x.ll,z:x.z}:g?{...x,dx:''}:x}:s)},h:o.h});try{z='#z='+b(new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}catch(e){z='#j='+b(new TextEncoder().encode(t))}if(z.length<6e4)break}
+const R='https://app.baleads.app/registro',pon=()=>document.querySelectorAll('a[href^="'+R+'"]').forEach(a=>{const q=new URL(a.href).searchParams,p=q.get('plan'),g=q.get('giro');if(g&&g!=='inmobiliaria'||!p&&o!==V[0])return;a.href=R+'?plan='+(p||'ia')+'&giro=inmobiliaria'+z});pon();addEventListener('pointerdown',pon,true)})();
