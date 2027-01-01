@@ -73,7 +73,7 @@ D.querySelectorAll('[data-ya]').forEach(a=>a.onclick=e=>{e.preventDefault();$('m
 const negocio=g=>{const e=E[k];apaga();if(!g){mio.p=0;mp.value=''}limpia();$('ml').textContent=BA.que();mp.placeholder=e.p[1].toLocaleString('en-US');rotulo();if($('pla'))$('pla').hidden=k!=='inmobiliaria';BA.av('negocio')};
 BA.pon=q=>{const g=!toco;k=q;toco=1;negocio(g);marca()}; // si ya habían puesto su precio antes de escoger, se queda
 // ---- la página se convierte en su negocio: color, para quién es, cómo le ayuda, su video, su precio y sus preguntas (js/negocios.json, lo arma negocios27.py)
-let N12=0;const trae=()=>N12||(N12=fetch('/js/negocios.json?v=383fafa5').then(r=>r.json()).catch(()=>{N12=0;return null}));
+let N12=0;const trae=()=>N12||(N12=fetch('/js/negocios.json?v=05cccf62').then(r=>r.json()).catch(()=>{N12=0;return null}));
 const suyo=()=>{D.querySelectorAll('[data-n]').forEach(z=>z.textContent=mio.n||E[k].n);D.querySelectorAll('[data-p]').forEach(z=>z.textContent=pes(mio.p||E[k].p[1]))};mn.addEventListener('input',suyo);mp.addEventListener('input',suyo);
 const aviva=()=>{const L=D.querySelectorAll('.zt:not(.ve)');if(!('IntersectionObserver' in W)){L.forEach(z=>z.classList.add('ve'));return}const o=new IntersectionObserver(Q=>Q.forEach(q=>{if(q.isIntersecting){q.target.classList.add('ve');o.unobserve(q.target)}}),{threshold:.28});L.forEach(z=>o.observe(z))};
 let fo=0;const TAM='(min-resolution:1.9dppx) 1500px, 900px',ponle=(i,f)=>{i.sizes=TAM;i.srcset=f[1]+' 1920w, '+f[0]+' 3840w';i.src=f[1]},sinfoto=()=>!ancha.matches||D.documentElement.classList.contains('v3');
